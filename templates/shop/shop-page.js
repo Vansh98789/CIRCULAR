@@ -6,8 +6,41 @@ import { ISSUES, inrRange, daysRange } from "./lib/shop-schema.js";
 import { shopInfo, quoteRepair, hoursText } from "./lib/quote.js";
 import { bookingMessage, whatsappLink } from "./lib/whatsapp.js";
 
-const ROLE_LABEL = { repair: "Laptop repair shop", parts: "Laptop parts seller", recycler: "E-waste recycler" };
-const PART_LABEL = { new: "New", refurbished: "Refurbished", used: "Used", none: "—" };
+const ROLE_LABEL = { repair: "Laptop repair", parts: "Laptop parts", recycler: "Buyback & e-waste" };
+const ROLE_ICON = { repair: "🛠️", parts: "🔩", recycler: "♻️" };
+const PART_LABEL = { new: "New part", refurbished: "Refurbished part", used: "Used part", none: "" };
+const DAY_KEYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
+
+/**
+ * Whether the shop is open now, in India time, and when that changes.
+ *
+ * :param hours: The profile's hours.
+ * :param now: The current time.
+ * :return: {open, text}
+ */
+export function openStatus(hours, now = new Date()) {
+  const parts = Object.fromEntries(new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Kolkata", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+  }).formatToParts(now).map((p) => [p.type, p.value]));
+  const day = parts.weekday.slice(0, 3).toLowerCase();
+  const time = `${parts.hour}:${parts.minute}`;
+  const today = hours?.[day];
+  if (today && today !== "closed" && time >= today.open && time < today.close) {
+    return { open: true, text: `Open now · until ${today.close}` };
+  }
+  if (today && today !== "closed" && time < today.open) {
+    return { open: false, text: `Closed · opens ${today.open}` };
+  }
+  const start = DAY_KEYS.indexOf(day);
+  for (let i = 1; i <= 7; i += 1) {
+    const key = DAY_KEYS[(start + i) % 7];
+    const slot = hours?.[key];
+    if (slot && slot !== "closed") {
+      return { open: false, text: `Closed · opens ${i === 1 ? "tomorrow" : key[0].toUpperCase() + key.slice(1)} ${slot.open}` };
+    }
+  }
+  return { open: false, text: "Hours not listed" };
+}
 
 /**
  * One page object, created at startup, with a state reader and one method per operation.
@@ -121,44 +154,55 @@ class ShopPage {
   render() {
     const s = this.shop;
     const $ = (id) => document.getElementById(id);
+    const el = (tag, props = {}, ...kids) => {
+      const node = Object.assign(document.createElement(tag), props);
+      node.append(...kids.filter(Boolean));
+      return node;
+    };
+    $("shop-icon").textContent = ROLE_ICON[s.role];
     $("shop-tagline").textContent = s.tagline || "";
+    $("shop-tagline").hidden = !s.tagline;
     $("shop-role").textContent = ROLE_LABEL[s.role];
     $("shop-hours").textContent = hoursText(s.hours);
     $("shop-address").textContent = s.address || `${s.area}, ${s.city}`;
     $("shop-languages").textContent = s.languages.join(", ") || "—";
     $("shop-brands").textContent = s.brands.join(", ") || "All common brands";
-    $("shop-pickup").textContent = s.pickup ? "Yes, from home" : "No, visit the shop";
+    $("shop-pickup").textContent = s.pickup ? "Yes, from your home" : "Visit the shop";
     $("shop-warranty").textContent = s.repairWarrantyDays ? `${s.repairWarrantyDays} days on repairs` : "Ask the shop";
+    if (s.repairWarrantyDays) {
+      $("shop-warranty-chip").hidden = false;
+      $("shop-warranty-chip").textContent = `${s.repairWarrantyDays}-day warranty`;
+    }
+    $("shop-pickup-chip").hidden = !s.pickup;
     if (s.certification) {
-      $("cert-label").hidden = false;
-      $("shop-cert").hidden = false;
+      $("cert-row").hidden = false;
       $("shop-cert").textContent = s.certification;
     }
+    const status = openStatus(s.hours);
+    $("open-status").textContent = status.text;
+    $("open-status").classList.toggle("open", status.open);
     const badge = $("data-badge");
     badge.hidden = false;
-    badge.textContent = s.dataStatus === "demo" ? "Demo data" : "Owner-verified data";
+    badge.textContent = s.dataStatus === "demo" ? "Demo listing" : "Verified by owner";
     badge.classList.toggle("demo", s.dataStatus === "demo");
     $("data-footnote").textContent = s.dataStatus === "demo"
-      ? "Demo shop: the name, prices and hours are illustrative and there is no real WhatsApp number. Booking opens WhatsApp without a recipient."
-      : "The shop owner supplied these details. Prices are ranges; the shop confirms the final price.";
+      ? "This is a demo listing: the name, prices and hours are samples, and it has no real WhatsApp number."
+      : "Details supplied by the shop owner.";
     if (s.whatsapp) {
       const cta = $("whatsapp-cta");
-      cta.hidden = false;
       cta.href = whatsappLink(s.whatsapp, `Hello ${s.name}, I found you on CIRCULAR.`);
       cta.target = "_blank";
       cta.rel = "noopener";
     }
 
-    const body = document.querySelector("#services tbody");
-    body.replaceChildren(...s.offers.map((o) => {
-      const tr = document.createElement("tr");
-      for (const text of [o.label, inrRange(o.priceMin, o.priceMax), daysRange(o.daysMin, o.daysMax), PART_LABEL[o.partCondition]]) {
-        const td = document.createElement("td");
-        td.textContent = text;
-        tr.append(td);
-      }
-      return tr;
-    }));
+    $("services").replaceChildren(...s.offers.map((o) => el("li", { className: "svc" },
+      el("div", { className: "svc-top" },
+        el("h3", { textContent: o.label }),
+        el("span", { className: "svc-price", textContent: inrRange(o.priceMin, o.priceMax) })),
+      el("div", { className: "svc-meta" },
+        el("span", { textContent: o.kind === "buyback" || o.kind === "recycle" ? `We pay · ${daysRange(o.daysMin, o.daysMax)}` : `Ready ${daysRange(o.daysMin, o.daysMax)}` }),
+        PART_LABEL[o.partCondition] ? el("span", { className: `part ${o.partCondition}`, textContent: PART_LABEL[o.partCondition] }) : null),
+    )));
 
     const issueSelect = $("quote-issue");
     const listed = new Set(s.offers.map((o) => o.issue));
@@ -182,16 +226,19 @@ class ShopPage {
       p.textContent = result.reason;
       box.append(p);
     }
-    const list = document.createElement("ul");
     for (const q of result.status === "quoted" ? result.quotes : result.alternatives) {
-      const li = document.createElement("li");
-      li.textContent = `${q.label}: ${q.price}, ${q.turnaround}`;
-      list.append(li);
+      const line = document.createElement("div");
+      line.className = "price-line";
+      const label = document.createElement("span");
+      label.textContent = `${q.label} · ${q.turnaround}`;
+      const price = document.createElement("b");
+      price.textContent = q.price;
+      line.append(label, price);
+      box.append(line);
     }
-    if (list.children.length) box.append(list);
     for (const note of result.notes || []) {
       const n = document.createElement("p");
-      n.className = "hint";
+      n.className = "fine";
       n.textContent = note;
       box.append(n);
     }
@@ -202,10 +249,10 @@ class ShopPage {
     box.replaceChildren();
     const p = document.createElement("p");
     p.textContent = opened
-      ? "WhatsApp opened in a new tab. Send the message there; the shop confirms the price and time."
+      ? "WhatsApp is open. Send the message, and we'll confirm the price and a time."
       : "Your message is ready.";
     const a = document.createElement("a");
-    a.className = "button";
+    a.className = "btn btn-wa";
     a.href = check.link;
     a.target = "_blank";
     a.rel = "noopener";
@@ -216,8 +263,8 @@ class ShopPage {
     box.append(p, a, pre);
     if (check.demo) {
       const d = document.createElement("p");
-      d.className = "hint";
-      d.textContent = "Demo shop: WhatsApp will ask you to choose a recipient.";
+      d.className = "fine";
+      d.textContent = "Demo listing: WhatsApp will ask you to pick a contact.";
       box.append(d);
     }
   }

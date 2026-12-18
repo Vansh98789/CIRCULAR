@@ -3,14 +3,14 @@
 import { App } from "./shop-page.js";
 
 export class AssistantMount {
-  static GREETING = "Hi! I can give price ranges and turnaround for laptop problems, tell you our hours, and open WhatsApp with a booking message for you.";
+  static GREETING = "Hi! What's wrong with your laptop? I can tell you our price, how long it takes, and book you in on WhatsApp.";
 
   static DIALOGS = {
     book_on_whatsapp: {
-      title: "Open WhatsApp with this booking message?",
-      sentence: "WhatsApp opens with the message below. You send it yourself, and nothing is booked until the shop replies.",
+      title: "Message us on WhatsApp?",
+      sentence: "WhatsApp opens with this message ready. You send it, and we confirm the price and a time.",
       confirm: "Open WhatsApp",
-      decline: "Don't open WhatsApp",
+      decline: "Not now",
     },
   };
 
@@ -29,15 +29,23 @@ export class AssistantMount {
       AssistantMount.defaultConsent = booted.engine.onConsent;
       booted.engine.onConsent = AssistantMount.consent;
       const needsKey = AssistantMount.needsKey(booted.engine);
-      status.textContent = needsKey
-        ? "The assistant needs your AI provider key (Google AI Studio and Groq have free tiers). Add it in AI model settings below."
-        : "Assistant connected to this page.";
-      if (!needsKey) {
+      const input = document.querySelector("#ns-input");
+      if (input) {
+        input.placeholder = "Ask about a repair…";
+        input.setAttribute("enterkeyhint", "send");
+      }
+      if (needsKey) {
+        status.className = "assistant-alert";
+        status.textContent = "To chat with this shop's assistant, add your own AI key below. You can still see prices and book above.";
+        document.querySelector("#agent-app .byok")?.setAttribute("open", "");
+      } else {
+        status.textContent = "Assistant ready.";
         AssistantMount.greet();
       }
       return booted.engine;
     } catch (error) {
-      status.textContent = "The assistant could not load. You can still use the page directly.";
+      status.className = "assistant-alert";
+      status.textContent = "The assistant couldn't load. You can still see prices and book above.";
       console.error("Assistant startup failed", error);
       return null;
     }
