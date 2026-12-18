@@ -150,9 +150,10 @@ function escapeHtml(s) {
  * :param readLib: (name) => Promise<string>, for files in packages/core/.
  * :return: A promise of a Map from site-relative path to file text.
  */
-export async function generateShopSite(profile, readTemplate, readLib) {
+export async function generateShopSite(profile, readTemplate, readLib, options = {}) {
   const config = shopNetwork(profile);
   const manifest = buildManifest({
+    proxy: options.proxy || null,
     brand: `${profile.name} Assistant`,
     networkName: profile.slug,
     frontMan: `${profile.slug}_desk`,

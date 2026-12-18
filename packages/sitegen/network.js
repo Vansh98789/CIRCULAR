@@ -36,11 +36,20 @@ export function buildManifest(o) {
         sample_queries: o.sampleQueries,
       },
     ],
-    llm_router: {
-      base_url: o.router || DEFAULT_ROUTER,
-      mock: false,
-      byok_router: o.router || DEFAULT_ROUTER,
-    },
+    // With a proxy, the site pays for model calls and visitors need no key. A visitor who
+    // adds their own key goes to byok_router instead, and their key never reaches the proxy.
+    llm_router: o.proxy
+      ? {
+        base_url: o.proxy,
+        publisher_funded: true,
+        mock: false,
+        byok_router: DEFAULT_ROUTER,
+      }
+      : {
+        base_url: DEFAULT_ROUTER,
+        mock: false,
+        byok_router: DEFAULT_ROUTER,
+      },
     allowed_peers: o.allowedPeers || [],
     peer_policy: {
       mode: "closed",

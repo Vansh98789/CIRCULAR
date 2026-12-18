@@ -20,6 +20,7 @@ const ROLE_ASK = {
 
 export const FRONT_STATIC_FILES = [
   "index.html",
+  "dialog.js",
   "styles.css",
   "assistant.css",
   "favicon.svg",
@@ -129,7 +130,7 @@ How to work:
 - Call website_check_warranty.
 - Ask each site once: "CIRCULAR request: HP laptop, 3 yrs, issue=not_charging. Quote price range and days." The recycler gets issue=buyback. Sites:
 ${partnerLines}
-- Call website_rank_options with the device, the warranty result and every QUOTE line, numbers copied exactly. Never rank yourself.
+- Call website_rank_options with the device, the problem, the warranty result and every QUOTE line, numbers copied exactly. Never rank yourself.
 - Reply in 3 to 5 short lines from its result: verdict, why, cost, time, CO2e. Prices are ranges; the shop confirms on WhatsApp. Mention demo data.
 - Call website_book_on_whatsapp only when the visitor asks to book a bookable option.
 {partner_rules}
@@ -153,6 +154,7 @@ export async function generateFrontSite(o) {
   const config = frontNetwork(directory);
   const peers = [...new Set(o.shops.map((s) => s.origin))];
   const manifest = buildManifest({
+    proxy: o.proxy || null,
     brand: "CIRCULAR",
     networkName: FRONT_NETWORK,
     frontMan: FRONT_AGENT,

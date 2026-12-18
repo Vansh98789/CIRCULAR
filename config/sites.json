@@ -1,8 +1,9 @@
 {
-  "note": "Where each site is served. Every site gets its own origin, so the sites stay independent. Local: three loopback host names keep the runtime's key cookie apart from the front site. Prod: replace each origin with the real one before deploying (one Cloudflare Pages or Netlify project per site).",
+  "note": "Where each site is served. Every site gets its own origin, so the sites stay independent. 'proxy' is CIRCULAR's model proxy, which pays for visitors' AI calls; without it, sites ask visitors for their own key. Prod: set each origin, and set proxy to the deployed Worker's URL plus /v1.",
   "front": "front",
   "envs": {
     "local": {
+      "proxy": "http://127.0.0.1:8787/v1",
       "front": "http://127.0.0.1:8090",
       "fixpoint_koramangala": "http://localhost:8081",
       "chipchassis_sp_road": "http://localhost:8082",
@@ -10,6 +11,7 @@
       "greenloop_peenya": "http://[::1]:8084"
     },
     "prod": {
+      "proxy": null,
       "front": "https://circular-india.pages.dev",
       "fixpoint_koramangala": "https://fixpoint-koramangala.pages.dev",
       "chipchassis_sp_road": "https://chipchassis-sp-road.pages.dev",

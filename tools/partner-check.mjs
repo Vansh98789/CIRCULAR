@@ -15,7 +15,7 @@ const origins = config.envs[env];
 const script = path.join(skillDir(), "scripts", "check_partner.mjs");
 let failures = 0;
 for (const [slug, origin] of Object.entries(origins)) {
-  if (only && slug !== only) continue;
+  if (slug === "proxy" || (only && slug !== only)) continue;
   const network = slug === config.front ? "circular" : slug;
   const targets = slug === config.front ? [[]] : [["--origin", origins[config.front]], []];
   for (const extra of targets) {

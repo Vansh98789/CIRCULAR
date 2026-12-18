@@ -20,6 +20,10 @@ if (!origins) {
 }
 const out = path.join(DIST, env);
 await rm(out, { recursive: true, force: true });
+const proxy = origins.proxy || null;
+if (!proxy) {
+  console.log(`note: envs.${env}.proxy is not set, so these sites ask visitors for their own AI key.`);
+}
 
 const readText = (dir) => (name) => readFile(path.join(dir, name), "utf8");
 
@@ -49,7 +53,7 @@ for (const file of (await readdir(shopDir)).filter((f) => f.endsWith(".json")).s
     console.error(`ERROR: ${file}: no origin for ${profile.slug} in config/sites.json envs.${env}.`);
     continue;
   }
-  const files = await generateShopSite(profile, readText(path.join(ROOT, "templates", "shop")), readText(path.join(ROOT, "packages", "core")));
+  const files = await generateShopSite(profile, readText(path.join(ROOT, "templates", "shop")), readText(path.join(ROOT, "packages", "core")), { proxy });
   await writeSite(path.join(out, profile.slug), files);
   directory.push({ profile, origin: origins[profile.slug] });
   console.log(`built ${profile.slug} -> ${origins[profile.slug]}/${profile.slug}`);
@@ -60,6 +64,7 @@ if (args.includes("--shops-only")) process.exit(0);
 // Front -----------------------------------------------------------------------------
 const { generateFrontSite } = await import("../packages/sitegen/front-site.js");
 const front = await generateFrontSite({
+  proxy,
   origin: origins[config.front],
   shops: directory,
   readSite: readText(path.join(ROOT, "sites", "front")),
