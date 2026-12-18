@@ -126,7 +126,7 @@ export function frontNetwork(directory) {
 {grounding_rules}
 How to work:
 - First call website_get_case: the sites, issue keys, photo notes and latest decision.
-- Know the brand, rough age, problem, and if it was dropped or got wet. Ask what is missing in one message, at most two questions.
+- You need the brand, rough age and problem. If one is missing, ask one short plain-text question. Never ask for prices, and never ask with a table or form. Unsure of damage type: unknown.
 - Call website_check_warranty.
 - Ask each site once: "CIRCULAR request: HP laptop, 3 yrs, issue=not_charging. Quote price range and days." The recycler gets issue=buyback. Sites:
 ${partnerLines}
