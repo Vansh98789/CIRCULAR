@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Join CIRCULAR · Put your repair shop on the agentic web</title>
+    <meta name="description" content="A free, no-code starter kit: fill in your shop's services, prices and WhatsApp number, and get your own open agentic website to host for free.">
+    <meta name="theme-color" content="#14532d">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="kit.css">
+    <script type="module" src="kit.js"></script>
+  </head>
+  <body>
+    <header class="kit-top">
+      <div class="wrap">
+        <a class="logo" href="../">◎ CIRCULAR</a>
+        <h1>Put your shop on the agentic web</h1>
+        <p>No website or coding needed. Fill this in on your phone, download your site, and host it free. Then AI assistants, starting with CIRCULAR's, can ask your shop for quotes, and customers reach you on WhatsApp.</p>
+        <p class="pill-row"><span class="pill">Free</span><span class="pill">You own the site</span><span class="pill">Customers pay for AI, not you</span></p>
+        <button id="load-example" type="button" class="ghost">Fill with an example shop</button>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <form id="kit" novalidate>
+        <fieldset>
+          <legend><span class="n">1</span> Your shop</legend>
+          <label>Shop name <input name="name" maxlength="60" required autocomplete="organization"></label>
+          <label>What do you do?
+            <select name="role">
+              <option value="repair">Laptop repair shop</option>
+              <option value="parts">Laptop parts seller</option>
+              <option value="recycler">E-waste recycler or buyback</option>
+            </select>
+          </label>
+          <div class="two">
+            <label>Area <input name="area" maxlength="60" required placeholder="Koramangala"></label>
+            <label>City <input name="city" maxlength="40" required placeholder="Bengaluru"></label>
+          </div>
+          <label>Address (optional) <input name="address" maxlength="160" autocomplete="street-address"></label>
+          <label>One line about your shop (optional) <input name="tagline" maxlength="120" placeholder="Same-day charging fixes"></label>
+          <label>WhatsApp number <input name="whatsapp" inputmode="tel" maxlength="16" placeholder="98765 43210" autocomplete="tel"></label>
+          <label>Brands you service (optional, comma separated) <input name="brands" maxlength="200" placeholder="HP, Dell, Lenovo"></label>
+          <fieldset class="inline">
+            <legend>Languages</legend>
+            <label><input type="checkbox" name="lang" value="English" checked> English</label>
+            <label><input type="checkbox" name="lang" value="Hindi"> Hindi</label>
+            <label><input type="checkbox" name="lang" value="Kannada"> Kannada</label>
+            <label><input type="checkbox" name="lang" value="Tamil"> Tamil</label>
+            <label><input type="checkbox" name="lang" value="Telugu"> Telugu</label>
+            <label><input type="checkbox" name="lang" value="Marathi"> Marathi</label>
+            <label><input type="checkbox" name="lang" value="Bengali"> Bengali</label>
+          </fieldset>
+          <div class="two">
+            <label class="check"><input type="checkbox" name="pickup"> Home pickup available</label>
+            <label>Your repair warranty, days <input name="repairWarrantyDays" type="number" min="0" max="730" inputmode="numeric" placeholder="90"></label>
+          </div>
+          <label id="cert-field" hidden>CPCB registration or authorisation number <input name="certification" maxlength="120"></label>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="n">2</span> Opening hours</legend>
+          <div class="two">
+            <label>Opens <input name="open" type="time" value="10:00" required></label>
+            <label>Closes <input name="close" type="time" value="20:00" required></label>
+          </div>
+          <fieldset class="inline">
+            <legend>Closed on</legend>
+            <label><input type="checkbox" name="closed" value="mon"> Mon</label>
+            <label><input type="checkbox" name="closed" value="tue"> Tue</label>
+            <label><input type="checkbox" name="closed" value="wed"> Wed</label>
+            <label><input type="checkbox" name="closed" value="thu"> Thu</label>
+            <label><input type="checkbox" name="closed" value="fri"> Fri</label>
+            <label><input type="checkbox" name="closed" value="sat"> Sat</label>
+            <label><input type="checkbox" name="closed" value="sun" checked> Sun</label>
+          </fieldset>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="n">3</span> Services and price ranges</legend>
+          <p class="hint">Tick what you do and give your usual price range in rupees. Customers always see these as ranges and confirm the final price with you on WhatsApp.</p>
+          <div id="services"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="n">4</span> Publish</legend>
+          <label class="check"><input type="checkbox" name="owner" id="owner"> I own or run this shop and agree to publish these details, including the WhatsApp number, on a public website.</label>
+          <p class="hint">Leave this unticked to make a practice site. It is labelled <strong>Demo data</strong> and has no number.</p>
+          <div id="errors" class="errors" role="alert" hidden></div>
+          <button id="generate" type="submit" class="big">Download my website</button>
+          <p id="progress" class="hint" aria-live="polite"></p>
+        </fieldset>
+      </form>
+
+      <section id="done" class="panel" hidden aria-labelledby="done-heading">
+        <h2 id="done-heading">Your site is ready</h2>
+        <p>You downloaded <strong id="zip-name"></strong>. It is a complete open agentic website with your own assistant, made for <span id="done-slug"></span>.</p>
+        <h3>Put it online for free (about 5 minutes)</h3>
+        <ol class="host">
+          <li><strong>Netlify Drop:</strong> open <a href="https://app.netlify.com/drop" target="_blank" rel="noopener">app.netlify.com/drop</a>, unzip the file, and drop the folder. Sign in with a free account to keep the site. Netlify reads the included <code>_headers</code> file, which lets other agent sites read your shop's files.</li>
+          <li><strong>Cloudflare Pages:</strong> Workers &amp; Pages → Create → Pages → Upload assets, then upload the unzipped folder. It also reads <code>_headers</code>.</li>
+          <li><strong>GitHub Pages:</strong> make a public repository, upload the unzipped files, and turn on Pages. GitHub Pages already sends the header other sites need.</li>
+        </ol>
+        <h3>Join the CIRCULAR directory</h3>
+        <p>Send this entry, with your site's address, so CIRCULAR's assistant can ask your shop:</p>
+        <pre id="directory-entry"></pre>
+        <p class="row"><button id="copy-entry" type="button">Copy entry</button> <a id="share-entry" class="button ghost-dark" target="_blank" rel="noopener">Send on WhatsApp</a></p>
+        <h3>Check it</h3>
+        <p class="hint">Developers can run the Open Agentic Web conformance check: <code>node conformance/check_site.mjs https://your-site/</code> in the agentic-web repo.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="what-heading">
+        <h2 id="what-heading">What you get</h2>
+        <ul>
+          <li>A mobile web page with your services, price ranges, hours and a WhatsApp button.</li>
+          <li>Your own AI assistant that answers from your prices and never invents any. Customers use their own AI key, so it costs you nothing.</li>
+          <li>A public agent network file, so CIRCULAR and other assistants can ask your shop for a quote, after the customer agrees.</li>
+          <li>No database, no login, no server. You can edit and upload it again any time.</li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>
