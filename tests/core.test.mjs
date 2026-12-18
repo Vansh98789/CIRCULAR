@@ -203,6 +203,7 @@ test("rankOptions: a cheap repair beats replacing", () => {
   assert.equal(r.options[0].years_of_use, 3);
   assert.ok(r.options.some((o) => o.kind === "replace"));
   assert.ok(r.options[0].flags.includes("demo_data"));
+  assert.match(r.demo_note, /demo listings/);
   // Score by hand: ₹1,650 mid over 3 years against ₹55,000 over 6 years, 0.5 days of 14,
   // and half the avoided carbon.
   const costScore = 1 - (1650 / 3) / (55000 / 6);
@@ -298,9 +299,11 @@ test("rankOptions reads quotes from the shops' replies, so nothing is copied by 
     ],
   }, DIRECTORY);
   assert.deepEqual(fromText.options.map((o) => o.option_id), listed.options.map((o) => o.option_id));
-  // A quote both listed and in the text counts once.
-  const both = rankOptions({ device: { brand: "HP", age_years: 3 }, quote_text: replies, quotes: [{ shop_id: "fixpoint", kind: "repair", price_min_inr: 800, price_max_inr: 2500, days_min: 0, days_max: 1 }] }, DIRECTORY);
-  assert.equal(both.options.filter((o) => o.kind === "repair").length, 1);
+  // With replies given, a hand-typed list is ignored, so its typo never reaches the ranking.
+  const typo = rankOptions({ device: { brand: "HP", age_years: 3 }, quote_text: replies, quotes: [{ shop_id: "fixpoint", kind: "repair", price_min_inr: 800, price_max_inr: 2500, days_min: 0, days_max: 9 }] }, DIRECTORY);
+  const repair = typo.options.filter((o) => o.kind === "repair");
+  assert.equal(repair.length, 1);
+  assert.equal(repair[0].days_max, 1);
 });
 
 test("rankOptions is deterministic", () => {

@@ -23,13 +23,17 @@ export function quoteKey(q) {
 }
 
 /**
- * Join quotes from both sources, each once: ones the model listed, and ones read from
- * the shops' replies.
+ * The quotes to rank. When the shops' replies are given, only the quotes read from them
+ * count: a list typed by hand is ignored, so a mis-copied number can't reach the ranking
+ * (eval run 03, dev-21). A hand-made list is used only when there are no replies, as for
+ * a caller that has quotes from elsewhere. Each quote counts once.
  */
 export function mergeQuotes(listed, text) {
+  const parsed = parseQuoteLines(text);
+  const source = parsed.length ? parsed : (Array.isArray(listed) ? listed : []);
   const seen = new Set();
   const out = [];
-  for (const q of [...parseQuoteLines(text), ...(Array.isArray(listed) ? listed : [])]) {
+  for (const q of source) {
     const k = quoteKey(q);
     if (seen.has(k)) continue;
     seen.add(k);

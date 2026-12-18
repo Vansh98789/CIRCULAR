@@ -295,5 +295,9 @@ export function rankOptions(rawInput, directory) {
     assumptions,
     sources: [SOURCES.dell_pcf, SOURCES.ewaste_rules, SOURCES.assumption_mass],
     honesty: "Prices are the shops' published ranges. The final price is confirmed with the shop on WhatsApp.",
+    // The sentence to repeat to the visitor when any quoted shop is a demo listing.
+    demo_note: options.some((o) => o.data_status === "demo")
+      ? "Note: these shops are demo listings, so the prices are samples."
+      : null,
   };
 }
