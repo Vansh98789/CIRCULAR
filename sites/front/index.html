@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CIRCULAR · Give every broken laptop a second chance</title>
+    <meta name="description" content="Describe a broken laptop. CIRCULAR asks independent repair, parts and recycling sites for quotes and ranks repair, reuse, resell or recycle by cost, time and carbon.">
+    <meta name="theme-color" content="#14532d">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="agent-manifest" href="agent-manifest.json">
+    <link rel="stylesheet" href="assistant.css">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="front-page.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="wrap nav">
+        <a class="logo" href="./"><span aria-hidden="true">◎</span> CIRCULAR</a>
+        <a class="nav-link" href="join/">Join as a shop</a>
+      </nav>
+      <div class="wrap hero-body">
+        <h1>Give every broken laptop a second chance.</h1>
+        <p class="lede">Describe what's wrong. CIRCULAR asks independent repair, parts and recycling shops for quotes, then ranks <strong>repair, reuse, resell or recycle</strong> by cost, time and carbon, and shows its reasoning.</p>
+        <ol class="steps">
+          <li><strong>Describe</strong> the laptop, and add a photo if you like.</li>
+          <li><strong>Approve</strong> each shop site before anything is sent.</li>
+          <li><strong>Compare</strong> ranked options with their reasons.</li>
+          <li><strong>Book</strong> on WhatsApp, after you confirm.</li>
+        </ol>
+      </div>
+    </header>
+
+    <main class="wrap layout">
+      <div class="col-main">
+        <section id="assistant" class="assistant panel" aria-labelledby="assistant-heading">
+          <h2 id="assistant-heading">Ask CIRCULAR</h2>
+          <p class="assistant-note">Runs in your browser on your own AI key, which goes only to the provider you pick. Your messages go to that provider. Each shop site sees only the short request on its consent card, never this chat or your key.</p>
+          <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still browse the network below.</p>
+          <div id="agent-app">
+            <div data-ns-slot="header"></div>
+            <div class="assistant-panels">
+              <div data-ns-slot="chat"></div>
+              <div data-ns-slot="agents"></div>
+            </div>
+            <div data-ns-slot="settings"></div>
+          </div>
+        </section>
+
+        <section id="decision" class="panel decision" aria-labelledby="decision-heading" hidden>
+          <h2 id="decision-heading">Your decision</h2>
+          <p id="decision-verdict" class="verdict"></p>
+          <ul id="decision-why" class="why"></ul>
+          <ol id="decision-options" class="options"></ol>
+          <div id="booking-result" aria-live="polite"></div>
+          <details class="how">
+            <summary>How this was ranked</summary>
+            <p>Plain code, not the AI, ranks the options: 50% cost per year of use, 20% time, 30% carbon. Repairs that cost more than half a new laptop, more than the laptop is worth, or that may void a warranty are marked down.</p>
+            <h3>Assumptions</h3>
+            <ul id="decision-assumptions"></ul>
+            <h3>Sources</h3>
+            <ul id="decision-sources"></ul>
+          </details>
+        </section>
+      </div>
+
+      <aside class="col-side">
+        <section class="panel" aria-labelledby="photo-heading">
+          <h2 id="photo-heading">Add a photo <span class="opt">optional</span></h2>
+          <p class="hint">Your own vision model describes the damage. Only that text joins your case; shops never get the photo.</p>
+          <label class="file">
+            <input id="photo-input" type="file" accept="image/*" capture="environment">
+            <span>Choose or take a photo</span>
+          </label>
+          <img id="photo-preview" alt="Your laptop photo" hidden>
+          <label class="small">Vision model
+            <input id="photo-model" maxlength="80" autocomplete="off" placeholder="models/gemini-3.8-flash">
+          </label>
+          <button id="photo-describe" type="button">Describe the damage</button>
+          <p id="photo-status" class="hint" aria-live="polite"></p>
+          <p id="photo-notes" class="notes" hidden></p>
+        </section>
+
+        <section class="panel" aria-labelledby="network-heading">
+          <h2 id="network-heading">The network</h2>
+          <p class="hint">Independent sites, each on its own web address, with its own agent network. CIRCULAR only connects them.</p>
+          <ul id="network-list" class="sites"></ul>
+          <p><a class="button wide" href="join/">Run a repair shop? Join in five minutes</a></p>
+        </section>
+
+        <section class="panel honest" aria-labelledby="honest-heading">
+          <h2 id="honest-heading">What's real here</h2>
+          <ul>
+            <li>Every site is a real, separately hosted open agentic website.</li>
+            <li>Shops marked <span class="badge demo">Demo data</span> have illustrative prices and no real WhatsApp number.</li>
+            <li>Prices are ranges. The shop confirms the final price on WhatsApp.</li>
+            <li>Warranty answers are guidance. The brand's page and your invoice decide.</li>
+          </ul>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap">
+        <p><strong>CIRCULAR</strong> is an open agentic website: its agent network is public at <a href="agent-manifest.json">agent-manifest.json</a>, runs in your browser and follows the Open Agentic Web spec. Other agent sites can call it to rank a laptop's options.</p>
+      </div>
+    </footer>
+  </body>
+</html>
