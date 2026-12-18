@@ -30,22 +30,9 @@ export function resultText(content) {
   return raw;
 }
 
-const QUOTE_RE = /QUOTE\s+shop_id=(\S+)\s+kind=(\S+)\s+offer=\S+\s+price_min=(\d+)\s+price_max=(\d+)\s+days_min=(\d+)\s+days_max=(\d+)/g;
-
-/**
- * Every QUOTE line in some text, as rank_options quotes.
- */
-export function quoteLines(text) {
-  const out = [];
-  for (const m of String(text).matchAll(QUOTE_RE)) {
-    out.push({ shop_id: m[1], kind: m[2], price_min_inr: Number(m[3]), price_max_inr: Number(m[4]), days_min: Number(m[5]), days_max: Number(m[6]) });
-  }
-  return out;
-}
-
-export function quoteKey(q) {
-  return `${q.shop_id}|${q.kind}|${q.price_min_inr}|${q.price_max_inr}|${q.days_min}|${q.days_max}`;
-}
+// The same parser the site uses, so the grader and the product read QUOTE lines alike.
+export { parseQuoteLines as quoteLines, quoteKey, mergeQuotes } from "../../packages/core/quote-lines.js";
+import { parseQuoteLines as quoteLines, quoteKey } from "../../packages/core/quote-lines.js";
 
 /**
  * Summarize a case's trace.

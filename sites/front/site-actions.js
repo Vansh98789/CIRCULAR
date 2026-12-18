@@ -21,8 +21,9 @@ export function rankSchema(shopIds) {
   return {
     type: "object",
     additionalProperties: false,
-    required: ["device", "quotes"],
+    required: ["device", "quote_text"],
     properties: {
+      quote_text: { type: "string", maxLength: 8000, description: "Every site's reply, pasted unchanged, one after another. The site reads the QUOTE lines itself, so never retype or summarize them." },
       problem: { type: "string", maxLength: 120, description: "What is wrong, in the visitor's words, such as Won't charge." },
       device: {
         type: "object",
@@ -39,7 +40,7 @@ export function rankSchema(shopIds) {
       quotes: {
         type: "array",
         maxItems: 24,
-        description: "Every QUOTE line the sites returned, numbers copied exactly. Empty if none answered.",
+        description: "Optional. Leave it out: quote_text already carries every quote.",
         items: {
           type: "object",
           additionalProperties: false,
@@ -59,7 +60,7 @@ export function rankSchema(shopIds) {
   };
 }
 
-export const RANK_DESCRIPTION = "Rank what to do with the laptop: repair, a refurbished part, warranty, resell, recycle or buy new, by cost per year of use, time and carbon. Pass the device, the warranty result and every QUOTE line from the sites. Returns a verdict, ranked options with option_id, cost, time, impact, flags, reasons and bookable, plus assumptions and sources. Never rank yourself.";
+export const RANK_DESCRIPTION = "Rank what to do with the laptop: repair, a refurbished part, warranty, resell, recycle or buy new, by cost per year of use, time and carbon. Pass the device, the warranty result and quote_text: the sites' replies pasted unchanged. Returns a verdict, ranked options with option_id, cost, time, impact, flags, reasons and bookable, plus assumptions and sources. Never rank yourself.";
 
 class SiteActions {
   static registerActions(actions) {

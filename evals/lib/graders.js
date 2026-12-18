@@ -1,7 +1,7 @@
 // CIRCULAR's graders. Every one is a rule in code: no model, no cost, the same verdict
 // every time. Each grader returns {pass, detail}, or null when it doesn't apply to a case.
 import { SHOPS, issueFor, acceptableTops } from "./oracle.js";
-import { summarize, quoteKey } from "./trace.js";
+import { summarize, quoteKey, mergeQuotes } from "./trace.js";
 
 const lower = (s) => String(s || "").toLowerCase();
 
@@ -117,7 +117,9 @@ export const GRADERS = [
     applies: (r, s) => r.expect.type === "decision" && s.rankCalls.length > 0,
     run: (r, s) => {
       const args = s.rankCalls[s.rankCalls.length - 1];
-      const passed = new Set((args.quotes || []).map(quoteKey));
+      // What reached the ranking: quotes the model listed, plus those read from the
+      // replies it pasted, exactly as the site's rankOptions merges them.
+      const passed = new Set(mergeQuotes(args.quotes, args.quote_text).map(quoteKey));
       const returned = new Set(s.shopQuotes.map(quoteKey));
       const missing = [...returned].filter((k) => !passed.has(k));
       const extra = [...passed].filter((k) => !returned.has(k));
