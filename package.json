@@ -1,0 +1,13 @@
+{
+  "name": "circular",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "CIRCULAR: an open repair-and-reuse network for India, built on the Open Agentic Web spec.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test \"tests/*.test.mjs\""
+  }
+}
