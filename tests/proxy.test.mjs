@@ -74,6 +74,21 @@ test("busy providers and a refused key say busy, not 'couldn't handle'", async (
   assert.ok(logs.some((l) => /refused CIRCULAR's key.*GEMINI_API_KEY/.test(l)));
 });
 
+test("a model that never answers is abandoned after the attempt timeout", async () => {
+  const calls = [];
+  const fetch = (url, init) => {
+    calls.push(JSON.parse(init.body).model);
+    if (calls.length === 1) {
+      return new Promise((resolve, reject) => init.signal.addEventListener("abort", () => reject(new Error("aborted"))));
+    }
+    return Promise.resolve(new Response("data: ok\n\n", { status: 200 }));
+  };
+  const proxy = createProxy({ ...ENV, ATTEMPT_TIMEOUT_MS: "50" }, { fetch, log: () => {} });
+  const res = await proxy.handle(req());
+  assert.equal(res.status, 200);
+  assert.deepEqual(calls, ["models/gemini-3.5-flash-lite", "models/gemini-flash-lite-latest"]);
+});
+
 test("a retired model is skipped from then on", async () => {
   const fetch = fakeFetch([{ status: 404, body: "The model `openai/gpt-oss-120b` does not exist" }, { status: 200 }, { status: 200 }]);
   const proxy = createProxy(GROQ_FIRST, { fetch, log: () => {} });
@@ -110,13 +125,21 @@ test("answers the CORS preflight only for allowed origins", async () => {
 
 test("falls back to the second provider when the first is busy", async () => {
   const fetch = fakeFetch([{ status: 429, body: "slow down" }, { status: 200, body: "data: groq\n\n" }]);
-  // Gemini has no fallback models, so the next attempt is Groq's first model.
-  const proxy = createProxy(ENV, { fetch, log: () => {} });
+  // No Gemini fallbacks here, so the next attempt is Groq's first model.
+  const proxy = createProxy({ ...ENV, GEMINI_FALLBACK_MODELS: "" }, { fetch, log: () => {} });
   const res = await proxy.handle(req());
   assert.equal(res.status, 200);
   assert.equal(res.headers.get("X-Circular-Provider"), "groq");
   assert.equal(fetch.calls[1].body.model, "openai/gpt-oss-120b");
   assert.equal(fetch.calls[1].init.headers.Authorization, "Bearer q-key");
+});
+
+test("an overloaded Gemini model falls back to the next Gemini model", async () => {
+  const fetch = fakeFetch([{ status: 503, body: "high demand" }, { status: 200, body: "data: ok\n\n" }]);
+  const proxy = createProxy(ENV, { fetch, log: () => {} });
+  const res = await proxy.handle(req());
+  assert.equal(res.status, 200);
+  assert.deepEqual(fetch.calls.map((c) => c.body.model), ["models/gemini-3.5-flash-lite", "models/gemini-flash-lite-latest"]);
 });
 
 test("falls back to the second provider when the first refuses our key", async () => {

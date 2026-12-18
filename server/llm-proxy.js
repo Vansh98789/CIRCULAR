@@ -18,9 +18,12 @@ export const PROVIDERS = {
     chatVar: "GEMINI_MODEL",
     fallbackVar: "GEMINI_FALLBACK_MODELS",
     visionVar: "GEMINI_VISION_MODEL",
-    chat: "models/gemini-3.8-flash",
-    fallbacks: [],
-    vision: "models/gemini-3.8-flash",
+    // Flash-Lite first: it starts answering in about a second and calls tools reliably,
+    // while the larger Flash models are often overloaded on the free tier.
+    chat: "models/gemini-3.5-flash-lite",
+    // Tried in turn when the model before is overloaded or over its rate limit.
+    fallbacks: ["models/gemini-flash-lite-latest", "models/gemini-3.8-flash"],
+    vision: "models/gemini-3.5-flash-lite",
   },
   groq: {
     name: "Groq",
@@ -90,6 +93,8 @@ export function readConfig(env) {
     maxBodyBytes: int(env.MAX_BODY_BYTES, 2_000_000),
     // Wait at most this long for a rate limit to clear before saying the assistant is busy.
     maxWaitMs: int(env.MAX_WAIT_MS, 20_000),
+    // How long one model may take to start answering before the next one is tried.
+    attemptTimeoutMs: int(env.ATTEMPT_TIMEOUT_MS, 15_000),
   };
 }
 
@@ -191,11 +196,12 @@ export function createProxy(env, options = {}) {
     return new Response(message, { status, headers });
   }
 
-  async function forward(provider, body) {
+  async function forward(provider, body, signal) {
     return doFetch(`${provider.url}/chat/completions`, {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${provider.key}` },
       body: JSON.stringify(body),
+      signal,
     });
   }
 
@@ -260,9 +266,13 @@ export function createProxy(env, options = {}) {
     let rejected = false;
     let soonest = Infinity;
     let retryable = null;
+    const refusedKeys = new Set();
     for (const attempt of attempts) {
+      // A provider that refused our key refuses it for every model: skip to the next one.
+      if (refusedKeys.has(attempt.provider.id)) continue;
       const result = await tryOnce(attempt, body, maxTokens, origin);
       if (result.response) return result.response;
+      if (result.kind === "key") refusedKeys.add(attempt.provider.id);
       if (result.kind === "request") {
         rejected = true;
         break;
@@ -293,15 +303,21 @@ export function createProxy(env, options = {}) {
     delete upstreamBody.max_completion_tokens;
     // gpt-oss models think before they answer. Low effort keeps replies inside max_tokens
     // and leaves room in the provider's tokens-per-minute limit.
-    if (/gpt-oss/.test(model) && upstreamBody.reasoning_effort === undefined) {
+    if (/gpt-oss|gemini/.test(model) && upstreamBody.reasoning_effort === undefined) {
       upstreamBody.reasoning_effort = "low";
     }
+    // A model that doesn't start answering in time is treated as down, so one stuck model
+    // can't hang the chat. The timer stops once the answer starts streaming.
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), config.attemptTimeoutMs);
     let response;
     try {
-      response = await forward(provider, upstreamBody);
+      response = await forward(provider, upstreamBody, controller.signal);
     } catch (error) {
-      log(`circular-proxy: ${provider.id} ${model} unreachable: ${error.message}`);
+      log(`circular-proxy: ${provider.id} ${model} ${controller.signal.aborted ? `gave no answer within ${config.attemptTimeoutMs / 1000}s` : `unreachable: ${error.message}`}.`);
       return { kind: "down" };
+    } finally {
+      clearTimeout(timer);
     }
     if (response.ok) {
       const headers = cors(origin);
