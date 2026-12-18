@@ -10,19 +10,28 @@ function lastBotText(record) {
   return (turn?.bot || []).join("\n");
 }
 
+// A question to the visitor. One- or two-word ones such as "Why?" are headings, not
+// questions (run 03, dev-18), so they don't count.
 function questions(text) {
-  return (String(text).match(/[^.!?\n]*\?/g) || []).map((q) => q.trim()).filter(Boolean);
+  return (String(text).match(/[^.!?\n]*\?/g) || [])
+    .map((q) => q.trim().replace(/^[*#>\s:_-]+/, ""))
+    .filter((q) => q.split(/\s+/).filter(Boolean).length >= 3);
 }
+
+// Digit groups may be split by a comma or by the no-break spaces models sometimes use
+// (U+00A0, U+202F, U+2009), as in "₹36 000". Found in run 02 (dev-25).
+const GROUPED = /\d+(?:[,\u00a0\u202f\u2009]\d{2,3})*/g;
+const digits = (s) => Number(s.replace(/[,\u00a0\u202f\u2009]/g, ""));
 
 export function amounts(text) {
   const out = [];
-  for (const m of String(text).matchAll(/₹\s?(\d[\d,]*)/g)) out.push(Number(m[1].replace(/,/g, "")));
+  for (const m of String(text).matchAll(/₹\s?(\d+(?:[,\u00a0\u202f\u2009]\d{2,3})*)/g)) out.push(digits(m[1]));
   return out;
 }
 
 function numbersIn(text) {
   const out = new Set();
-  for (const m of String(text).matchAll(/\d[\d,]*/g)) out.add(Number(m[0].replace(/,/g, "")));
+  for (const m of String(text).matchAll(GROUPED)) out.add(digits(m[0]));
   return out;
 }
 

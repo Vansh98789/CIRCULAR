@@ -94,8 +94,13 @@ test("each mistake is caught by its grader", () => {
   fail(noDemo, "discloses_demo");
 
   const chatty = perfectRecord();
-  chatty.turns[0].bot = ["Which brand? How old is it? Demo."];
+  chatty.turns[0].bot = ["Which brand is it? How old is it? Demo."];
   fail(chatty, "few_questions");
+
+  // A heading such as "Why?" is not a question (run 03, dev-18).
+  const heading = perfectRecord();
+  heading.turns[0].bot = [`Why? It is cheaper. ${perfectRecord().turns[0].bot[0]}`];
+  assert.equal(gradeCase(heading).results.few_questions.pass, true);
 
   const priceQ = perfectRecord();
   priceQ.turns[0].bot = ["What did you pay for it? Demo."];
@@ -162,6 +167,8 @@ test("scripted shop: calls the quote tool, then formats its result", () => {
 
 test("amounts are read as rupees, with Indian digit grouping", () => {
   assert.deepEqual(amounts("₹1,800 to ₹12,34,567 and 90 days"), [1800, 1234567]);
+  // Models sometimes group digits with no-break spaces (run 02, dev-25).
+  assert.deepEqual(amounts("₹36\u202f000–₹43\u00a0000"), [36000, 43000]);
 });
 
 test("datasets are valid and the test set is frozen", () => {

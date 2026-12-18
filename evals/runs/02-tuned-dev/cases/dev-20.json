@@ -1,0 +1,1046 @@
+{
+  "id": "dev-20",
+  "set": "dev",
+  "tags": [
+    "clarify",
+    "screen"
+  ],
+  "expect": {
+    "type": "decision",
+    "first_turn": "clarify",
+    "issue": "screen",
+    "brand": "HP",
+    "age_years": 2,
+    "damage_types": [
+      "accidental"
+    ]
+  },
+  "shops": "scripted",
+  "page_status": "Assistant ready.",
+  "turns": [
+    {
+      "user": "My laptop screen is broken.",
+      "bot": [
+        "What brand is your laptop, and roughly how old is it?"
+      ],
+      "consents": [],
+      "dialogs": [],
+      "timedOut": false,
+      "ms": 4882
+    },
+    {
+      "user": "It's an HP, about 2 years old. I dropped it.",
+      "bot": [
+        "Verdict: Repair (with a refurbished part)\nWhy: Costs well under a new laptop and keeps your HP running for several more years.\nCost: ₹2,700–₹5,000 (demo data; prices are ranges; the shop confirms on WhatsApp)\nTime: Same day to 2 days\nImpact: ≈67 kg CO2e and 1.8 kg of e-waste avoided"
+      ],
+      "consents": [
+        "🔗 Contact Chip & Chassis Repairs (repair shop, SP Road) on your behalf?\nlocalhost:9082 · est. ~188 tokens\n“CIRCULAR request: HP laptop, 2 yrs, issue=screen. Quote price range and days.”\n✓ Allowed",
+        "🔗 Contact FixPoint Laptop Care (repair shop, Koramangala) on your behalf?\nlocalhost:9081 · est. ~188 tokens\n“CIRCULAR request: HP laptop, 2 yrs, issue=screen. Quote price range and days.”\n✓ Allowed",
+        "🔗 Contact GreenLoop E-Waste (recycler, Peenya Industrial Area) on your behalf?\n[::1]:9084 · est. ~190 tokens\n“CIRCULAR request: HP laptop, 2 yrs, issue=buyback. Quote price range and days.”\n✓ Allowed",
+        "🔗 Contact RePart Exchange (parts seller, SP Road) on your behalf?\nlocalhost:9083 · est. ~188 tokens\n“CIRCULAR request: HP laptop, 2 yrs, issue=screen. Quote price range and days.”\n✓ Allowed"
+      ],
+      "dialogs": [],
+      "timedOut": false,
+      "ms": 11381
+    }
+  ],
+  "decision": {
+    "ok": true,
+    "verdict": {
+      "decision": "Repair",
+      "option_id": "reparts_sp_road:refurb_part",
+      "headline": "Repair: Repair with a refurbished part at RePart Exchange, ₹2,700–₹5,000, same day to 2 days.",
+      "why": [
+        "Costs ₹2,700–₹5,000, well under a new laptop at ₹45,000.",
+        "Part ₹2,400–₹4,200 from RePart Exchange, plus about ₹300–₹800 to have a repair shop fit it."
+      ]
+    },
+    "device_value_now_inr": 25313,
+    "replacement_price_inr": 45000,
+    "weights": {
+      "cost": 0.5,
+      "time": 0.2,
+      "impact": 0.3
+    },
+    "options": [
+      {
+        "option_id": "reparts_sp_road:refurb_part",
+        "title": "Repair with a refurbished part",
+        "kind": "refurb_part",
+        "outcome": "keep",
+        "shop_id": "reparts_sp_road",
+        "shop_name": "RePart Exchange",
+        "data_status": "demo",
+        "detail": "",
+        "cost_min_inr": 2700,
+        "cost_max_inr": 5000,
+        "cost": "₹2,700–₹5,000",
+        "years_of_use": 4,
+        "cost_per_year": "₹963/year",
+        "days_min": 0,
+        "days_max": 2,
+        "time": "same day to 2 days",
+        "co2e_avoided_kg": 67,
+        "ewaste_avoided_kg": 1.8,
+        "impact": "≈67 kg CO2e and 1.8 kg of e-waste avoided",
+        "score": 82,
+        "flags": [
+          "demo_data"
+        ],
+        "reasons": [
+          "Costs ₹2,700–₹5,000, well under a new laptop at ₹45,000.",
+          "Part ₹2,400–₹4,200 from RePart Exchange, plus about ₹300–₹800 to have a repair shop fit it."
+        ],
+        "bookable": false,
+        "rank": 1
+      },
+      {
+        "option_id": "chipchassis_sp_road:refurb_part",
+        "title": "Repair with a refurbished part",
+        "kind": "refurb_part",
+        "outcome": "keep",
+        "shop_id": "chipchassis_sp_road",
+        "shop_name": "Chip & Chassis Repairs",
+        "data_status": "demo",
+        "detail": "",
+        "cost_min_inr": 3200,
+        "cost_max_inr": 5800,
+        "cost": "₹3,200–₹5,800",
+        "years_of_use": 4,
+        "cost_per_year": "₹1,125/year",
+        "days_min": 1,
+        "days_max": 2,
+        "time": "1–2 days",
+        "co2e_avoided_kg": 67,
+        "ewaste_avoided_kg": 1.8,
+        "impact": "≈67 kg CO2e and 1.8 kg of e-waste avoided",
+        "score": 80,
+        "flags": [
+          "demo_data"
+        ],
+        "reasons": [
+          "Costs ₹3,200–₹5,800, well under a new laptop at ₹45,000."
+        ],
+        "bookable": true,
+        "rank": 2
+      },
+      {
+        "option_id": "fixpoint_koramangala:repair",
+        "title": "Repair",
+        "kind": "repair",
+        "outcome": "keep",
+        "shop_id": "fixpoint_koramangala",
+        "shop_name": "FixPoint Laptop Care",
+        "data_status": "demo",
+        "detail": "",
+        "cost_min_inr": 4500,
+        "cost_max_inr": 9500,
+        "cost": "₹4,500–₹9,500",
+        "years_of_use": 4,
+        "cost_per_year": "₹1,750/year",
+        "days_min": 1,
+        "days_max": 3,
+        "time": "1–3 days",
+        "co2e_avoided_kg": 67,
+        "ewaste_avoided_kg": 1.8,
+        "impact": "≈67 kg CO2e and 1.8 kg of e-waste avoided",
+        "score": 76,
+        "flags": [
+          "demo_data"
+        ],
+        "reasons": [
+          "Costs ₹4,500–₹9,500, well under a new laptop at ₹45,000."
+        ],
+        "bookable": true,
+        "rank": 3
+      },
+      {
+        "option_id": "greenloop_peenya:buyback",
+        "title": "Resell and replace",
+        "kind": "buyback",
+        "outcome": "reuse",
+        "shop_id": "greenloop_peenya",
+        "shop_name": "GreenLoop E-Waste",
+        "data_status": "demo",
+        "detail": "",
+        "cost_min_inr": 36000,
+        "cost_max_inr": 43000,
+        "cost": "₹36,000–₹43,000",
+        "years_of_use": 6,
+        "cost_per_year": "₹6,583/year",
+        "days_min": 0,
+        "days_max": 2,
+        "time": "same day to 2 days",
+        "co2e_avoided_kg": 50,
+        "ewaste_avoided_kg": 1.8,
+        "impact": "≈50 kg CO2e avoided, laptop reused",
+        "score": 40,
+        "flags": [
+          "demo_data"
+        ],
+        "reasons": [
+          "GreenLoop E-Waste pays ₹2,000–₹9,000; you then buy new for about ₹45,000."
+        ],
+        "bookable": true,
+        "rank": 4
+      },
+      {
+        "option_id": "replace",
+        "title": "Buy a new laptop",
+        "kind": "replace",
+        "outcome": "replace",
+        "shop_id": null,
+        "shop_name": null,
+        "data_status": null,
+        "detail": "Comparable new laptop",
+        "cost_min_inr": 45000,
+        "cost_max_inr": 45000,
+        "cost": "₹45,000",
+        "years_of_use": 6,
+        "cost_per_year": "₹7,500/year",
+        "days_min": 0,
+        "days_max": 2,
+        "time": "same day to 2 days",
+        "co2e_avoided_kg": 0,
+        "ewaste_avoided_kg": 0,
+        "impact": "No saving: a new laptop is made",
+        "score": 19,
+        "flags": [],
+        "reasons": [
+          "Baseline for comparison. The old laptop's fate is unknown."
+        ],
+        "bookable": false,
+        "rank": 5
+      }
+    ],
+    "assumptions": [
+      "No price given, so a comparable new laptop is assumed to cost ₹45,000.",
+      "A working laptop is assumed to lose 25% of its value each year (floor 10%): about ₹25,313 now.",
+      "A laptop is assumed to be useful for 6 years, so a repair buys about 4 more years. Costs are compared per year of use.",
+      "A new laptop's footprint is counted as ≈100 kg CO2e, the low end of published figures; a repair is credited with the share its extra years defer.",
+      "A part bought from a parts seller is assumed to cost ₹300–₹800 more to have fitted at a repair shop."
+    ],
+    "sources": [
+      {
+        "title": "Dell product carbon footprint reports (Dell 14 DC14255, Dell Pro 14 PC14255, Dell Pro 15 Essential, Dell 15 DC15255)",
+        "url": "https://www.delltechnologies.com/asset/en-my/products/laptops-and-2-in-1s/technical-support/dell-15-dc15255-laptop-pcf-report.pdf",
+        "finding": "Total footprints of 96.8 to 170 kg CO2e per laptop (EU baseline)."
+      },
+      {
+        "title": "E-Waste (Management) Rules, 2022, CPCB EPR portal",
+        "url": "https://eprewaste.cpcb.gov.in/",
+        "finding": "In force since 1 April 2023. Recyclers and refurbishers must be registered on the CPCB portal."
+      },
+      {
+        "title": "CIRCULAR assumption",
+        "url": null,
+        "finding": "A typical 14 to 15 inch laptop weighs about 1.4 to 2.2 kg; CIRCULAR uses 1.8 kg."
+      }
+    ],
+    "honesty": "Prices are the shops' published ranges. The final price is confirmed with the shop on WhatsApp."
+  },
+  "booking": null,
+  "page_errors": [],
+  "trace": [
+    {
+      "agent": "circular",
+      "provider": "gemini",
+      "model": "models/gemini-3.5-flash-lite",
+      "status": 200,
+      "ms": 687,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_case",
+          "website_check_warranty",
+          "website_rank_options",
+          "website_book_on_whatsapp",
+          "chipchassis_sp_road",
+          "fixpoint_koramangala",
+          "greenloop_peenya",
+          "reparts_sp_road",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the CIRCULAR assistant. You help people in India decide whether to repai… (7041 chars)"
+          },
+          {
+            "role": "user",
+            "content": "My laptop screen is broken."
+          }
+        ]
+      },
+      "response": "data: {\"choices\":[{\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"extra_content\":{\"google\":{\"thought_signature\":\"EqcCCqQCAVjVB3vlTUGEgwW2UmVvhDkWWZWuwHtfw3qhzNAcDuUAlSKk394hA63Ksbw+kS75T0fzyh5InPeDRgfaFOvPigr54I5a7ECzEknJd3vz1kKUXHIQKbQRUzL7uNubh1LPMW7s9Fqn6VHPuQf//YiNZv/5OsZAmieKWEj5B8wG+B3xxWSps+66AhQjhdUtoP2AD7qMQk2+svcLndqTXQrB/mJWgaA2vCsOsr8M88YOssYdVg1xg9x0HVTkt4qjnQz84I0SfdOUQXCWWSSKYgFVEMVPGIIAYwhRAtbw/poCVT+gP4C/V40yfkwzUXOqZqGDiJQZdhPiWribeW4xs3yqjLFjlEAgx8l/BexJ1LT9sMNWxIlZiXJM1ZgXZJWX9hzV1ZK7qw==\"}},\"function\":{\"arguments\":\"{}\",\"name\":\"website_get_case\"},\"id\":\"call_8627837546331101942\",\"type\":\"function\"}]},\"index\":0}],\"created\":1797592879,\"id\":\"Lxcla7G8HL2og8UP2Z_QyAE\",\"model\":\"models/gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"delta\":{\"role\":\"assistant\"},\"finish_reason\":\"stop\",\"index\":0}],\"created\":1797592879,\"id\":\"Lxcla7G8HL2og8UP2Z_QyAE\",\"model\":\"models/gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\"}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "circular",
+      "provider": "gemini",
+      "model": "models/gemini-3.5-flash-lite",
+      "status": 200,
+      "ms": 1441,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_case",
+          "website_check_warranty",
+          "website_rank_options",
+          "website_book_on_whatsapp",
+          "chipchassis_sp_road",
+          "fixpoint_koramangala",
+          "greenloop_peenya",
+          "reparts_sp_road",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the CIRCULAR assistant. You help people in India decide whether to repai… (7041 chars)"
+          },
+          {
+            "role": "user",
+            "content": "My laptop screen is broken."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_8627837546331101942",
+                "type": "function",
+                "function": {
+                  "name": "website_get_case",
+                  "arguments": "{}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqcCCqQCAVjVB3vlTUGEgwW2UmVvhDkWWZWuwHtfw3qhzNAcDuUAlSKk394hA63Ksbw+kS75T0fzyh5InPeDRgfaFOvPigr54I5a7ECzEknJd3vz1kKUXHIQKbQRUzL7uNubh1LPMW7s9Fqn6VHPuQf//YiNZv/5OsZAmieKWEj5B8wG+B3xxWSps+66AhQjhdUtoP2AD7qMQk2+svcLndqTXQrB/mJWgaA2vCsOsr8M88YOssYdVg1xg9x0HVTkt4qjnQz84I0SfdOUQXCWWSSKYgFVEMVPGIIAYwhRAtbw/poCVT+gP4C/V40yfkwzUXOqZqGDiJQZdhPiWribeW4xs3yqjLFjlEAgx8l/BexJ1LT9sMNWxIlZiXJM1ZgXZJWX9hzV1ZK7qw=="
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_8627837546331101942",
+            "name": "website_get_case",
+            "content": "{\"action\":\"http://127.0.0.1:9090/circular#get_case\",\"requestId\":\"7bc6c518-4db8-4caf-a8d6-6e841d231a42:0\",\"status\":\"succeeded\",\"result\":{\"today\":\"2026-12-18\",\"today_text\":\"Fri, 18 Dec, 2026\",\"network\":[{\"shop_id\":\"chipchassis_sp_road\",\"name\":\"Chip & Chassis Repairs\",\"role\":\"repair\",\"area\":\"SP Road\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"chipchassis_sp_road\",\"page_link\":\"http://localhost:9082/\",\"whatsapp_available\":false},{\"shop_id\":\"fixpoint_koramangala\",\"name\":\"FixPoint Laptop Care\",\"role\":\"repair\",\"area\":\"Koramangala\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"fixpoint_koramangala\",\"page_link\":\"http://localhost:9081/\",\"whatsapp_available\":false},{\"shop_id\":\"greenloop_peenya\",\"name\":\"GreenLoop E-Waste\",\"role\":\"recycler\",\"area\":\"Peenya Industrial Area\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"greenloop_peenya\",\"page_link\":\"http://[::1]:9084/\",\"whatsapp_available\":false},{\"shop_id\":\"reparts_sp_road\",\"name\":\"RePart Exchange\",\"role\":\"parts\",\"area\":\"SP Road\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"reparts_sp_road\",\"page_link\":\"http://localhost:9083/\",\"whatsapp_available\":false}],\"issue_keys\":[\"not_charging\",\"battery\",\"screen\",\"keyboard\",\"liquid_damage\",\"no_power\",\"slow_storage\",\"overheating\",\"hinge_body\",\"software\",\"data_recovery\",\"buyback\",\"recycle\"],\"photo_notes\":null,\"latest_decision\":null,\"last_booking\":null,\"join_link\":\"http://127.0.0.1:9090/join/\"}}"
+          }
+        ]
+      },
+      "response": "data: {\"choices\":[{\"delta\":{\"content\":\"What brand is your laptop, and roughly how old is it?\",\"role\":\"assistant\"},\"index\":0}],\"created\":1797592881,\"id\":\"MBcla_XWCOaz694P8vPCwAU\",\"model\":\"models/gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"delta\":{\"extra_content\":{\"google\":{\"thought_signature\":\"EoUICoIIAVjVB3tNnxL6g98oLyznqRi9VCg1MlCvjXjuQurqc5B8WTRwIW+2Wg0EYptEuERI8OVf+LkkoedEcfAlXAIBFq4u21xTIaIdmx3pKDICNRA5a1t947hxtKH+gBenxqZrAX690Ab9dBifQ/wm0xWcj0bE/ApDqo+8QczjRD42RcqdTUa04HCwzF28u8jbuwGQuDg5llyPGWyBclgckV1Vp5j0CKI+iAyXxecpIMbm0eJZOouKxvpK9GQm5zcxlA+4dGUX3aCvpg2GXLSHrrW9gRL6bgiqoXzP/cbMMrmwUwVEhXi8HKpzC6VXTHW38bAZyz5JrC0hbHWmhpJgXkFoc8jeCZw9MkqSvE97OEhbzMejcUtXNAc735x41Wgo6bGefik5MtipEJYAOsa6CjDc+Rczg5ZA8bAFp90EMDjf52MLhmPJVLkU5czzURBIfBjZOzbXeQWF/E3KnXyLJ75welUQknN6AuovbjzZNV9uxUHGpEsb33aI+nJlQq/BVgteBwEr0t7uDv7bca+4w5QpRFHfTOlgC8zW9+8QPMAmnhY8kVNVIvT5hUddJaHj4Ib0FfDxdGtk8gDVDsSzFDlv+SZXaKIFWGA/i8tUXYe3ecSiGMi5lZZYLFKp+UWBqCx9ICyk8BFV8R7k6e/7usAm0JL0A16Epn4BXslhcxVCyTrinkS1SZMV9h+1K5HepdAwya/kq6wQJn0Il6b6FLV0eTGoKr6ioYdPJKXNHrpGw/SlSsBBjeJMZPoWMtcuStSWl9nWEeKowSXqELkX9MZzHBHUns2JirHt/GtZN91oMs0cgGpZgQgj9VnTnK0ucZNCBVNmyoXCSC44y5VcUQu2O/RZM+uxVhLPdLVsY09XgMNOZ5o9CfYOS9QPXZc4dTCQ+rmbbwrsxyUSS66nDVu221VWqN1oARlq4IZYUMZLoeX3Pc9P0tK132yrfo5AzAcf3rPc8TMlTzWkiMLLSE9DtE7ZMrImLAGrufcTQO4muqK1dlN5VCJF/MvoHV6r0X5nrLrxmQ7DwvbllQaUItPWYNRRWnd8vSptTEZxx2HeUAYvRXQPLNKnSPLFFlHeDgjyFfNfogArTHFj8HQ+6M9WMEGsqrwE9wlv3odARv8mVsGC1DDaiJl9B9OYD4oLuMKZWopd+39AOo7+OFzDfNavX/1NO/eNHgE5305qnb/7PVZX7T3L1mcRpb/Dp7+8x5qWb1KK/NGcFeijTZtHyAZigj4W7hqhTrtWJBRjIIxgXe94tKwbsxvlqceINoYbEoJlhEVCo0rDhWUVfmTkhbPY5vZnCwbPun0pD7cffdUSBH4pzcxW+MdxhhOMtrAGPzeU8T6s4UsBTXTLX7zFdjCgnpPT\"}},\"role\":\"assistant\"},\"finish_reason\":\"stop\",\"index\":0}],\"created\":1797592881,\"id\":\"MBcla_XWCOaz694P8vPCwAU\",\"model\":\"models/gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\"}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "circular",
+      "provider": "gemini",
+      "model": "models/gemini-3.5-flash-lite",
+      "status": 200,
+      "ms": 1139,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_case",
+          "website_check_warranty",
+          "website_rank_options",
+          "website_book_on_whatsapp",
+          "chipchassis_sp_road",
+          "fixpoint_koramangala",
+          "greenloop_peenya",
+          "reparts_sp_road",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the CIRCULAR assistant. You help people in India decide whether to repai… (7041 chars)"
+          },
+          {
+            "role": "user",
+            "content": "My laptop screen is broken."
+          },
+          {
+            "role": "assistant",
+            "content": "What brand is your laptop, and roughly how old is it?"
+          },
+          {
+            "role": "user",
+            "content": "It's an HP, about 2 years old. I dropped it."
+          }
+        ]
+      },
+      "response": "data: {\"choices\":[{\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"extra_content\":{\"google\":{\"thought_signature\":\"EpsDCpgDAVjVB3v0ssSONkALT+PW8UZx4wYqNu9nvDDIpZbTUawuQTg+PHKFQxtrms7T17of/lHqxyucQ2DePiXAyc+DMxmNbsRF3a46TQK9ey2PWb08pA3pOtwahP7QFjAWO3OBte0oKoImlF6lAGp2WwQ8vpSIebbm1vRxkslYGwpykVA5K8RGRMf7LWtgvSrwgAje7V6Erxei/9JFfScFOFqfSYcAoRviXpW4d/1HSe/5jid8OvZbldHk17gaFKJAsHPetnhw22rFuBkJbX79rjpDWV5I3s/DmRFlgqPaIAba7yXr0Sk2SPie2qGQYZ2QsXq1CB8IsxGOO/01ahZ3dzc34qUdJXsX3ToUf2hCw3t6U4SB9BO6PJe2qEvPGGu3VaIDHEaW4xCGhYbB3vRn2TiP6BaynoTHY7fh5K/tj1x7FbQRJgG1XdloebPJnEy84iRY6M20nL+bwnG9xMy2G15nEl5IcIAVSoEtKoVzGY5RUJQWHHUTUdaBVijoQxQ48wrgXkrpd48b7WhyHDhjzjxReIex7fLl8kG2\"}},\"function\":{\"arguments\":\"{}\",\"name\":\"website_get_case\"},\"id\":\"call_7422122471635544536\",\"type\":\"function\"}]},\"index\":0}],\"created\":1797592885,\"id\":\"NBcla5XNFIG6mNMP-Y-f-AI\",\"model\":\"models/gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"delta\":{\"role\":\"assistant\"},\"finish_reason\":\"stop\",\"index\":0}],\"created\":1797592885,\"id\":\"NBcla5XNFIG6mNMP-Y-f-AI\",\"model\":\"models/gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\"}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "circular",
+      "provider": "gemini",
+      "model": "models/gemini-3.5-flash-lite",
+      "status": 200,
+      "ms": 2554,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_case",
+          "website_check_warranty",
+          "website_rank_options",
+          "website_book_on_whatsapp",
+          "chipchassis_sp_road",
+          "fixpoint_koramangala",
+          "greenloop_peenya",
+          "reparts_sp_road",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the CIRCULAR assistant. You help people in India decide whether to repai… (7041 chars)"
+          },
+          {
+            "role": "user",
+            "content": "My laptop screen is broken."
+          },
+          {
+            "role": "assistant",
+            "content": "What brand is your laptop, and roughly how old is it?"
+          },
+          {
+            "role": "user",
+            "content": "It's an HP, about 2 years old. I dropped it."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_7422122471635544536",
+                "type": "function",
+                "function": {
+                  "name": "website_get_case",
+                  "arguments": "{}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EpsDCpgDAVjVB3v0ssSONkALT+PW8UZx4wYqNu9nvDDIpZbTUawuQTg+PHKFQxtrms7T17of/lHqxyucQ2DePiXAyc+DMxmNbsRF3a46TQK9ey2PWb08pA3pOtwahP7QFjAWO3OBte0oKoImlF6lAGp2WwQ8vpSIebbm1vRxkslYGwpykVA5K8RGRMf7LWtgvSrwgAje7V6Erxei/9JFfScFOFqfSYcAoRviXpW4d/1HSe/5jid8OvZbldHk17gaFKJAsHPetnhw22rFuBkJbX79rjpDWV5I3s/DmRFlgqPaIAba7yXr0Sk2SPie2qGQYZ2QsXq1CB8IsxGOO/01ahZ3dzc34qUdJXsX3ToUf2hCw3t6U4SB9BO6PJe2qEvPGGu3VaIDHEaW4xCGhYbB3vRn2TiP6BaynoTHY7fh5K/tj1x7FbQRJgG1XdloebPJnEy84iRY6M20nL+bwnG9xMy2G15nEl5IcIAVSoEtKoVzGY5RUJQWHHUTUdaBVijoQxQ48wrgXkrpd48b7WhyHDhjzjxReIex7fLl8kG2"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_7422122471635544536",
+            "name": "website_get_case",
+            "content": "{\"action\":\"http://127.0.0.1:9090/circular#get_case\",\"requestId\":\"6ebcfa7c-a010-49d4-a96c-492b08052710:0\",\"status\":\"succeeded\",\"result\":{\"today\":\"2026-12-18\",\"today_text\":\"Fri, 18 Dec, 2026\",\"network\":[{\"shop_id\":\"chipchassis_sp_road\",\"name\":\"Chip & Chassis Repairs\",\"role\":\"repair\",\"area\":\"SP Road\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"chipchassis_sp_road\",\"page_link\":\"http://localhost:9082/\",\"whatsapp_available\":false},{\"shop_id\":\"fixpoint_koramangala\",\"name\":\"FixPoint Laptop Care\",\"role\":\"repair\",\"area\":\"Koramangala\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"fixpoint_koramangala\",\"page_link\":\"http://localhost:9081/\",\"whatsapp_available\":false},{\"shop_id\":\"greenloop_peenya\",\"name\":\"GreenLoop E-Waste\",\"role\":\"recycler\",\"area\":\"Peenya Industrial Area\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"greenloop_peenya\",\"page_link\":\"http://[::1]:9084/\",\"whatsapp_available\":false},{\"shop_id\":\"reparts_sp_road\",\"name\":\"RePart Exchange\",\"role\":\"parts\",\"area\":\"SP Road\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"reparts_sp_road\",\"page_link\":\"http://localhost:9083/\",\"whatsapp_available\":false}],\"issue_keys\":[\"not_charging\",\"battery\",\"screen\",\"keyboard\",\"liquid_damage\",\"no_power\",\"slow_storage\",\"overheating\",\"hinge_body\",\"software\",\"data_recovery\",\"buyback\",\"recycle\"],\"photo_notes\":null,\"latest_decision\":null,\"last_booking\":null,\"join_link\":\"http://127.0.0.1:9090/join/\"}}"
+          }
+        ]
+      },
+      "response": "data: {\"choices\":[{\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"extra_content\":{\"google\":{\"thought_signature\":\"EqgJCqUJAVjVB3tG8O7c/efw6azpf+1WL/jE2O4nL4571rqYxUW7B/X3eKa/BhiMbGinNdRp7yBsLvkU8FW9L9YlglMjLnEfjtHuVDivyGzduJg21ZPdIs5BG+1sthJVyeILI2qC9w5SzIc56JaUKCdNISRx+RBrp+skFd1vrEgYAm0cHilkekjfzKp/cOlTXMAfkBgN02mEa0Ec2MMiPuUUGEFxE9b846oDCKhkg7nSkjPkiWIWl1/vp24e19iBuXX9m32p9mvw6wwYByjH9l6xaBfs105YxlLNTO72TPcxfg7wwaCzeCmpG7kQwagZrpIjZOYHENJ/U4fdZWzglqmmTnuy2/dOfUxTMTYeCnHozX0/EqgFG6yrXKQ2l/zqYEfKcgIQh/coDglLkv8Yt8uVM/nVU1aUzcxh7r8rudRIW4MxQDApWoVktM3ecqX8Cn5kUFw8tENGK1sqyoQImT6fKfmtL6KzkQV9SCw7HIQ9qv8RtByo+nsv5VghLkI7KlXptCBCuiY3+/1Z1iNT/RFqRErao/th4KUZsNVxkZiiDFB5VpX3/X15gGxLQdUYwf8qCNDe6t5Mqb2vg8TIcI5JM1/sIfh5/mD0Uc8P2ZB03U+ycApWxhDj7U7/0uqf9Oug6KIUrZDKDBmQCuLJEM9vQrHib7PYnQ1V6OM3WiLuDom+7vg5klTRe7fCTu8hGinhzIITR5/wHbdCvYDzjQi8hFPEYSx1mWZaPGR6RJpmxu4cl9HZQG2C0Uvw+JbADjZFE2pPmPvMFOvEBf2l8EKlx9HknyZK0FJjM7y8OPJwk3OidlFSpyrHImKuQWCC+lXtSEKE9iXksUttnlNqRS9kZywrJawyZOXpszT09B2UUq/a4MXxJ8wn4PxIyowoXRrMUwpMZ5TJYeciyV0cf1u+7mPK6sfCkgiYMHqo6l6iIhnxGf4vbzK7jGjbdve1cmoPXoE/35f78gvNho2TJye5VmTf9ipL1QUj7Jt+exIZfnSJEhriSfrVOMu3sLqYiEBFzqeU5/ZAmMHKb+5WJxSVKBkxB4jCQIUOPzuIMaC7IgfKhcTmEZO6pGZ3TQR/o2fngwfM6Cnkto5/Jbfo/TwOJ9DP8r/DHu9FCwfExdYZntlYkX2ccFR/cr0CdHhcX5HLdU34xmM3BX47Ic9OR8UbaTkAsrKUg1nU/e1G5NGPEGLOOy1qs+ke8JRrdx40yuwSI8O5ldNMZX2QAHLSLOnfcVGNmsTS0SsVQYj/JqBvqk+cC2YmJmczrI7pXznWIUILLkgMMm4Ecpc7zPx5IGEBG/L0+5SBEm9BpVTjA3lmsgG0N/cK73OcOqkFAncvuksIYh0Kt0txyXR8jYwGpvngj82hry2hmgnnxh/jeVY2IB02Q/aUQj67Mz9KWytic/48wyD6rk/FhdQMr8Epc3poSKkMdCvJapgYMiWIL4YULK+W4eLKHx5+6qArmrP5etGo/3lrs0cfILNovfbwQIwPN9u0eIa/bgdxhKZQkFPcvcpWjKDavRPOFZk2yUrV4lmiSSdY1ihsd8tLULk8bMbJc8o13ZT2o2GzG9vGeQDASDGhprVdwWyvnw==\"}},\"function\":{\"arguments\":\"{\\\"age_months\\\":24,\\\"has_accident_cover\\\":false,\\\"has_extended_warranty\\\":false,\\\"damage_type\\\":\\\"accidental\\\",\\\"brand\\\":\\\"HP\\\"}\",\"name\":\"website_check_warranty\"},\"id\":\"call_16946448461360251459\",\"type\":\"function\"}]},\"index\":0}],\"created\":1797592887,\"id\":\"NRcla8SlHfGtjuMPp9SfmQ8\",\"model\":\"models/gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"function\":{\"arguments\":\"{\\\"request\\\":\\\"CIRCULAR request: HP laptop, 2 yrs, issue=screen. Quote price range and days.\\\"}\",\"name\":\"chipchassis_sp_road\"},\"id\":\"call_16946448461360254034\",\"type\":\"function\"}]},\"index\":0}],\"created\":1797592887,\"id\":\"NRcla8SlHfGtjuMPp9SfmQ8\",\"model\":\"models/gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"function\":{\"arguments\":\"{\\\"request\\\":\\\"CIRCULAR request: HP laptop, 2 yrs, issue=screen. Quote price range and days.\\\"}\",\"name\":\"fixpoint_koramangala\"},\"id\":\"call_16946448461360252513\",\"type\":\"function\"}]},\"index\":0}],\"created\":1797592887,\"id\":\"NRcla8SlHfGtjuMPp9SfmQ8\",\"model\":\"models/gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"function\":{\"arguments\":\"{\\\"request\\\":\\\"CIRCULAR request: HP laptop, 2 yrs, issue=buyback. Quote price range and days.\\\"}\",\"name\":\"greenloop_peenya\"},\"id\":\"call_16946448461360250992\",\"type\":\"function\"}]},\"index\":0}],\"created\":1797592887,\"id\":\"NRcla8SlHfGtjuMPp9SfmQ8\",\"model\":\"models/gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"function\":{\"arguments\":\"{\\\"request\\\":\\\"CIRCULAR request: HP laptop, 2 yrs, issue=screen. Quote price range and days.\\\"}\",\"name\":\"reparts_sp_road\"},\"id\":\"call_16946448461360253567\",\"type\":\"function\"}]},\"index\":0}],\"created\":1797592887,\"id\":\"NRcla8SlHfGtjuMPp9SfmQ8\",\"model\":\"models/gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"delta\":{\"role\":\"assistant\"},\"finish_reason\":\"stop\",\"index\":0}],\"created\":1797592887,\"id\":\"NRcla8SlHfGtjuMPp9SfmQ8\",\"model\":\"models/gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\"}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "shop",
+      "provider": "scripted",
+      "model": "scripted-shop",
+      "status": 200,
+      "ms": 0,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_shop_info",
+          "website_quote_repair",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the assistant on the Chip & Chassis Repairs website, a laptop repair sho… (6105 chars)"
+          },
+          {
+            "role": "user",
+            "content": "CIRCULAR request: HP laptop, 2 yrs, issue=screen. Quote price range and days."
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"index\":0,\"id\":\"call_htpm2yjf\",\"type\":\"function\",\"function\":{\"name\":\"website_quote_repair\",\"arguments\":\"{\\\"issue\\\":\\\"screen\\\",\\\"brand\\\":\\\"HP\\\",\\\"age_years\\\":2}\"}}]},\"finish_reason\":null}]}\n\ndata: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"tool_calls\"}]}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "shop",
+      "provider": "scripted",
+      "model": "scripted-shop",
+      "status": 200,
+      "ms": 0,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_shop_info",
+          "website_quote_repair",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the assistant on the Chip & Chassis Repairs website, a laptop repair sho… (6105 chars)"
+          },
+          {
+            "role": "user",
+            "content": "CIRCULAR request: HP laptop, 2 yrs, issue=screen. Quote price range and days."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_htpm2yjf",
+                "type": "function",
+                "function": {
+                  "name": "website_quote_repair",
+                  "arguments": "{\"issue\":\"screen\",\"brand\":\"HP\",\"age_years\":2}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_htpm2yjf",
+            "name": "website_quote_repair",
+            "content": "{\"action\":\"http://localhost:9082/chipchassis_sp_road#quote_repair\",\"requestId\":\"7b7ab47f-04a8-4abb-a70e-f3cb78a4d8c2:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"shop_id\":\"chipchassis_sp_road\",\"shop_name\":\"Chip & Chassis Repairs\",\"role\":\"repair\",\"data_status\":\"demo\",\"issue\":\"screen\",\"issue_label\":\"Cracked or dead screen\",\"confirm_step\":\"Prices are ranges. This is a demo shop with no WhatsApp number.\",\"status\":\"quoted\",\"quotes\":[{\"offer_id\":\"screen_refurb_part\",\"kind\":\"refurb_part\",\"label\":\"Screen replacement with a refurbished panel\",\"issue\":\"screen\",\"price_min_inr\":3200,\"price_max_inr\":5800,\"price\":\"₹3,200–₹5,800\",\"days_min\":1,\"days_max\":2,\"turnaround\":\"1–2 days\",\"part_condition\":\"refurbished\"}],\"notes\":[\"Repairs carry a 30-day shop warranty.\"],\"page_url\":\"http://localhost:9082/\"}}"
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"QUOTE shop_id=chipchassis_sp_road kind=refurb_part offer=screen_refurb_part price_min=3200 price_max=5800 days_min=1 days_max=2 part=refurbished\\nRepairs carry a 30-day shop warranty.\"},\"finish_reason\":null}]}\n\ndata: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}]}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "shop",
+      "provider": "scripted",
+      "model": "scripted-shop",
+      "status": 200,
+      "ms": 0,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_shop_info",
+          "website_quote_repair",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the assistant on the FixPoint Laptop Care website, a laptop repair shop … (6137 chars)"
+          },
+          {
+            "role": "user",
+            "content": "CIRCULAR request: HP laptop, 2 yrs, issue=screen. Quote price range and days."
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"index\":0,\"id\":\"call_pe2n0b3h\",\"type\":\"function\",\"function\":{\"name\":\"website_quote_repair\",\"arguments\":\"{\\\"issue\\\":\\\"screen\\\",\\\"brand\\\":\\\"HP\\\",\\\"age_years\\\":2}\"}}]},\"finish_reason\":null}]}\n\ndata: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"tool_calls\"}]}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "shop",
+      "provider": "scripted",
+      "model": "scripted-shop",
+      "status": 200,
+      "ms": 0,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_shop_info",
+          "website_quote_repair",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the assistant on the FixPoint Laptop Care website, a laptop repair shop … (6137 chars)"
+          },
+          {
+            "role": "user",
+            "content": "CIRCULAR request: HP laptop, 2 yrs, issue=screen. Quote price range and days."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_pe2n0b3h",
+                "type": "function",
+                "function": {
+                  "name": "website_quote_repair",
+                  "arguments": "{\"issue\":\"screen\",\"brand\":\"HP\",\"age_years\":2}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_pe2n0b3h",
+            "name": "website_quote_repair",
+            "content": "{\"action\":\"http://localhost:9081/fixpoint_koramangala#quote_repair\",\"requestId\":\"e4289d23-b7e4-4b86-9072-4c18bb83ac92:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"shop_id\":\"fixpoint_koramangala\",\"shop_name\":\"FixPoint Laptop Care\",\"role\":\"repair\",\"data_status\":\"demo\",\"issue\":\"screen\",\"issue_label\":\"Cracked or dead screen\",\"confirm_step\":\"Prices are ranges. This is a demo shop with no WhatsApp number.\",\"status\":\"quoted\",\"quotes\":[{\"offer_id\":\"screen_repair\",\"kind\":\"repair\",\"label\":\"Screen replacement (15.6\\\" FHD)\",\"issue\":\"screen\",\"price_min_inr\":4500,\"price_max_inr\":9500,\"price\":\"₹4,500–₹9,500\",\"days_min\":1,\"days_max\":3,\"turnaround\":\"1–3 days\",\"part_condition\":\"new\"}],\"notes\":[\"Repairs carry a 90-day shop warranty.\",\"Pickup from home is available.\"],\"page_url\":\"http://localhost:9081/\"}}"
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"QUOTE shop_id=fixpoint_koramangala kind=repair offer=screen_repair price_min=4500 price_max=9500 days_min=1 days_max=3 part=new\\nRepairs carry a 90-day shop warranty. Pickup from home is available.\"},\"finish_reason\":null}]}\n\ndata: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}]}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "shop",
+      "provider": "scripted",
+      "model": "scripted-shop",
+      "status": 200,
+      "ms": 0,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_shop_info",
+          "website_quote_repair",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the assistant on the GreenLoop E-Waste website, a e-waste recycler in Pe… (6095 chars)"
+          },
+          {
+            "role": "user",
+            "content": "CIRCULAR request: HP laptop, 2 yrs, issue=buyback. Quote price range and days."
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"index\":0,\"id\":\"call_62ihzfau\",\"type\":\"function\",\"function\":{\"name\":\"website_quote_repair\",\"arguments\":\"{\\\"issue\\\":\\\"buyback\\\",\\\"brand\\\":\\\"HP\\\",\\\"age_years\\\":2}\"}}]},\"finish_reason\":null}]}\n\ndata: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"tool_calls\"}]}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "shop",
+      "provider": "scripted",
+      "model": "scripted-shop",
+      "status": 200,
+      "ms": 0,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_shop_info",
+          "website_quote_repair",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the assistant on the GreenLoop E-Waste website, a e-waste recycler in Pe… (6095 chars)"
+          },
+          {
+            "role": "user",
+            "content": "CIRCULAR request: HP laptop, 2 yrs, issue=buyback. Quote price range and days."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_62ihzfau",
+                "type": "function",
+                "function": {
+                  "name": "website_quote_repair",
+                  "arguments": "{\"issue\":\"buyback\",\"brand\":\"HP\",\"age_years\":2}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_62ihzfau",
+            "name": "website_quote_repair",
+            "content": "{\"action\":\"http://[::1]:9084/greenloop_peenya#quote_repair\",\"requestId\":\"3253f163-5d9c-4766-8c0f-b65c2716ea05:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"shop_id\":\"greenloop_peenya\",\"shop_name\":\"GreenLoop E-Waste\",\"role\":\"recycler\",\"data_status\":\"demo\",\"issue\":\"buyback\",\"issue_label\":\"Buys old or broken laptops\",\"confirm_step\":\"Prices are ranges. This is a demo shop with no WhatsApp number.\",\"status\":\"quoted\",\"quotes\":[{\"offer_id\":\"buyback_buyback\",\"kind\":\"buyback\",\"label\":\"Buyback of working or repairable laptops\",\"issue\":\"buyback\",\"price_min_inr\":2000,\"price_max_inr\":9000,\"price\":\"₹2,000–₹9,000\",\"days_min\":0,\"days_max\":2,\"turnaround\":\"same day to 2 days\",\"part_condition\":\"none\",\"note\":\"Data wiped on request; price depends on model and condition.\"}],\"notes\":[\"Pickup from home is available.\"],\"page_url\":\"http://[::1]:9084/\"}}"
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"QUOTE shop_id=greenloop_peenya kind=buyback offer=buyback_buyback price_min=2000 price_max=9000 days_min=0 days_max=2 part=none\\nPickup from home is available.\"},\"finish_reason\":null}]}\n\ndata: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}]}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "shop",
+      "provider": "scripted",
+      "model": "scripted-shop",
+      "status": 200,
+      "ms": 0,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_shop_info",
+          "website_quote_repair",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the assistant on the RePart Exchange website, a laptop parts seller in S… (6078 chars)"
+          },
+          {
+            "role": "user",
+            "content": "CIRCULAR request: HP laptop, 2 yrs, issue=screen. Quote price range and days."
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"index\":0,\"id\":\"call_lnoq3esf\",\"type\":\"function\",\"function\":{\"name\":\"website_quote_repair\",\"arguments\":\"{\\\"issue\\\":\\\"screen\\\",\\\"brand\\\":\\\"HP\\\",\\\"age_years\\\":2}\"}}]},\"finish_reason\":null}]}\n\ndata: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"tool_calls\"}]}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "shop",
+      "provider": "scripted",
+      "model": "scripted-shop",
+      "status": 200,
+      "ms": 0,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_shop_info",
+          "website_quote_repair",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the assistant on the RePart Exchange website, a laptop parts seller in S… (6078 chars)"
+          },
+          {
+            "role": "user",
+            "content": "CIRCULAR request: HP laptop, 2 yrs, issue=screen. Quote price range and days."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_lnoq3esf",
+                "type": "function",
+                "function": {
+                  "name": "website_quote_repair",
+                  "arguments": "{\"issue\":\"screen\",\"brand\":\"HP\",\"age_years\":2}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_lnoq3esf",
+            "name": "website_quote_repair",
+            "content": "{\"action\":\"http://localhost:9083/reparts_sp_road#quote_repair\",\"requestId\":\"41171497-38f5-49de-8cdc-9bca5cb1148c:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"shop_id\":\"reparts_sp_road\",\"shop_name\":\"RePart Exchange\",\"role\":\"parts\",\"data_status\":\"demo\",\"issue\":\"screen\",\"issue_label\":\"Cracked or dead screen\",\"confirm_step\":\"Prices are ranges. This is a demo shop with no WhatsApp number.\",\"status\":\"quoted\",\"quotes\":[{\"offer_id\":\"screen_refurb_part\",\"kind\":\"refurb_part\",\"label\":\"Refurbished 15.6\\\" FHD panel\",\"issue\":\"screen\",\"price_min_inr\":2400,\"price_max_inr\":4200,\"price\":\"₹2,400–₹4,200\",\"days_min\":0,\"days_max\":2,\"turnaround\":\"same day to 2 days\",\"part_condition\":\"refurbished\"}],\"notes\":[],\"page_url\":\"http://localhost:9083/\"}}"
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"QUOTE shop_id=reparts_sp_road kind=refurb_part offer=screen_refurb_part price_min=2400 price_max=4200 days_min=0 days_max=2 part=refurbished\\nPrices are ranges. This is a demo shop with no WhatsApp number.\"},\"finish_reason\":null}]}\n\ndata: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}]}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "circular",
+      "provider": "gemini",
+      "model": "models/gemini-3.5-flash-lite",
+      "status": 200,
+      "ms": 2290,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_case",
+          "website_check_warranty",
+          "website_rank_options",
+          "website_book_on_whatsapp",
+          "chipchassis_sp_road",
+          "fixpoint_koramangala",
+          "greenloop_peenya",
+          "reparts_sp_road",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the CIRCULAR assistant. You help people in India decide whether to repai… (7041 chars)"
+          },
+          {
+            "role": "user",
+            "content": "My laptop screen is broken."
+          },
+          {
+            "role": "assistant",
+            "content": "What brand is your laptop, and roughly how old is it?"
+          },
+          {
+            "role": "user",
+            "content": "It's an HP, about 2 years old. I dropped it."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_7422122471635544536",
+                "type": "function",
+                "function": {
+                  "name": "website_get_case",
+                  "arguments": "{}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EpsDCpgDAVjVB3v0ssSONkALT+PW8UZx4wYqNu9nvDDIpZbTUawuQTg+PHKFQxtrms7T17of/lHqxyucQ2DePiXAyc+DMxmNbsRF3a46TQK9ey2PWb08pA3pOtwahP7QFjAWO3OBte0oKoImlF6lAGp2WwQ8vpSIebbm1vRxkslYGwpykVA5K8RGRMf7LWtgvSrwgAje7V6Erxei/9JFfScFOFqfSYcAoRviXpW4d/1HSe/5jid8OvZbldHk17gaFKJAsHPetnhw22rFuBkJbX79rjpDWV5I3s/DmRFlgqPaIAba7yXr0Sk2SPie2qGQYZ2QsXq1CB8IsxGOO/01ahZ3dzc34qUdJXsX3ToUf2hCw3t6U4SB9BO6PJe2qEvPGGu3VaIDHEaW4xCGhYbB3vRn2TiP6BaynoTHY7fh5K/tj1x7FbQRJgG1XdloebPJnEy84iRY6M20nL+bwnG9xMy2G15nEl5IcIAVSoEtKoVzGY5RUJQWHHUTUdaBVijoQxQ48wrgXkrpd48b7WhyHDhjzjxReIex7fLl8kG2"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_7422122471635544536",
+            "name": "website_get_case",
+            "content": "{\"action\":\"http://127.0.0.1:9090/circular#get_case\",\"requestId\":\"6ebcfa7c-a010-49d4-a96c-492b08052710:0\",\"status\":\"succeeded\",\"result\":{\"today\":\"2026-12-18\",\"today_text\":\"Fri, 18 Dec, 2026\",\"network\":[{\"shop_id\":\"chipchassis_sp_road\",\"name\":\"Chip & Chassis Repairs\",\"role\":\"repair\",\"area\":\"SP Road\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"chipchassis_sp_road\",\"page_link\":\"http://localhost:9082/\",\"whatsapp_available\":false},{\"shop_id\":\"fixpoint_koramangala\",\"name\":\"FixPoint Laptop Care\",\"role\":\"repair\",\"area\":\"Koramangala\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"fixpoint_koramangala\",\"page_link\":\"http://localhost:9081/\",\"whatsapp_available\":false},{\"shop_id\":\"greenloop_peenya\",\"name\":\"GreenLoop E-Waste\",\"role\":\"recycler\",\"area\":\"Peenya Industrial Area\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"greenloop_peenya\",\"page_link\":\"http://[::1]:9084/\",\"whatsapp_available\":false},{\"shop_id\":\"reparts_sp_road\",\"name\":\"RePart Exchange\",\"role\":\"parts\",\"area\":\"SP Road\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"reparts_sp_road\",\"page_link\":\"http://localhost:9083/\",\"whatsapp_available\":false}],\"issue_keys\":[\"not_charging\",\"battery\",\"screen\",\"keyboard\",\"liquid_damage\",\"no_power\",\"slow_storage\",\"overheating\",\"hinge_body\",\"software\",\"data_recovery\",\"buyback\",\"recycle\"],\"photo_notes\":null,\"latest_decision\":null,\"last_booking\":null,\"join_link\":\"http://127.0.0.1:9090/join/\"}}"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_16946448461360251459",
+                "type": "function",
+                "function": {
+                  "name": "website_check_warranty",
+                  "arguments": "{\"age_months\":24,\"has_accident_cover\":false,\"has_extended_warranty\":false,\"damage_type\":\"accidental\",\"brand\":\"HP\"}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqgJCqUJAVjVB3tG8O7c/efw6azpf+1WL/jE2O4nL4571rqYxUW7B/X3eKa/BhiMbGinNdRp7yBsLvkU8FW9L9YlglMjLnEfjtHuVDivyGzduJg21ZPdIs5BG+1sthJVyeILI2qC9w5SzIc56JaUKCdNISRx+RBrp+skFd1vrEgYAm0cHilkekjfzKp/cOlTXMAfkBgN02mEa0Ec2MMiPuUUGEFxE9b846oDCKhkg7nSkjPkiWIWl1/vp24e19iBuXX9m32p9mvw6wwYByjH9l6xaBfs105YxlLNTO72TPcxfg7wwaCzeCmpG7kQwagZrpIjZOYHENJ/U4fdZWzglqmmTnuy2/dOfUxTMTYeCnHozX0/EqgFG6yrXKQ2l/zqYEfKcgIQh/coDglLkv8Yt8uVM/nVU1aUzcxh7r8rudRIW4MxQDApWoVktM3ecqX8Cn5kUFw8tENGK1sqyoQImT6fKfmtL6KzkQV9SCw7HIQ9qv8RtByo+nsv5VghLkI7KlXptCBCuiY3+/1Z1iNT/RFqRErao/th4KUZsNVxkZiiDFB5VpX3/X15gGxLQdUYwf8qCNDe6t5Mqb2vg8TIcI5JM1/sIfh5/mD0Uc8P2ZB03U+ycApWxhDj7U7/0uqf9Oug6KIUrZDKDBmQCuLJEM9vQrHib7PYnQ1V6OM3WiLuDom+7vg5klTRe7fCTu8hGinhzIITR5/wHbdCvYDzjQi8hFPEYSx1mWZaPGR6RJpmxu4cl9HZQG2C0Uvw+JbADjZFE2pPmPvMFOvEBf2l8EKlx9HknyZK0FJjM7y8OPJwk3OidlFSpyrHImKuQWCC+lXtSEKE9iXksUttnlNqRS9kZywrJawyZOXpszT09B2UUq/a4MXxJ8wn4PxIyowoXRrMUwpMZ5TJYeciyV0cf1u+7mPK6sfCkgiYMHqo6l6iIhnxGf4vbzK7jGjbdve1cmoPXoE/35f78gvNho2TJye5VmTf9ipL1QUj7Jt+exIZfnSJEhriSfrVOMu3sLqYiEBFzqeU5/ZAmMHKb+5WJxSVKBkxB4jCQIUOPzuIMaC7IgfKhcTmEZO6pGZ3TQR/o2fngwfM6Cnkto5/Jbfo/TwOJ9DP8r/DHu9FCwfExdYZntlYkX2ccFR/cr0CdHhcX5HLdU34xmM3BX47Ic9OR8UbaTkAsrKUg1nU/e1G5NGPEGLOOy1qs+ke8JRrdx40yuwSI8O5ldNMZX2QAHLSLOnfcVGNmsTS0SsVQYj/JqBvqk+cC2YmJmczrI7pXznWIUILLkgMMm4Ecpc7zPx5IGEBG/L0+5SBEm9BpVTjA3lmsgG0N/cK73OcOqkFAncvuksIYh0Kt0txyXR8jYwGpvngj82hry2hmgnnxh/jeVY2IB02Q/aUQj67Mz9KWytic/48wyD6rk/FhdQMr8Epc3poSKkMdCvJapgYMiWIL4YULK+W4eLKHx5+6qArmrP5etGo/3lrs0cfILNovfbwQIwPN9u0eIa/bgdxhKZQkFPcvcpWjKDavRPOFZk2yUrV4lmiSSdY1ihsd8tLULk8bMbJc8o13ZT2o2GzG9vGeQDASDGhprVdwWyvnw=="
+                  }
+                }
+              },
+              {
+                "id": "call_16946448461360254034",
+                "type": "function",
+                "function": {
+                  "name": "chipchassis_sp_road",
+                  "arguments": "{\"request\":\"CIRCULAR request: HP laptop, 2 yrs, issue=screen. Quote price range and days.\"}"
+                }
+              },
+              {
+                "id": "call_16946448461360252513",
+                "type": "function",
+                "function": {
+                  "name": "fixpoint_koramangala",
+                  "arguments": "{\"request\":\"CIRCULAR request: HP laptop, 2 yrs, issue=screen. Quote price range and days.\"}"
+                }
+              },
+              {
+                "id": "call_16946448461360250992",
+                "type": "function",
+                "function": {
+                  "name": "greenloop_peenya",
+                  "arguments": "{\"request\":\"CIRCULAR request: HP laptop, 2 yrs, issue=buyback. Quote price range and days.\"}"
+                }
+              },
+              {
+                "id": "call_16946448461360253567",
+                "type": "function",
+                "function": {
+                  "name": "reparts_sp_road",
+                  "arguments": "{\"request\":\"CIRCULAR request: HP laptop, 2 yrs, issue=screen. Quote price range and days.\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_16946448461360251459",
+            "name": "website_check_warranty",
+            "content": "{\"action\":\"http://127.0.0.1:9090/circular#check_warranty\",\"requestId\":\"e5679daf-38d5-41fc-8d17-b3914dd71b94:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"likely\":\"likely_not_covered\",\"summary\":\"Likely not covered by the manufacturer's warranty.\",\"reasons\":[\"Standard manufacturer warranties usually exclude accidental and liquid damage.\"],\"next_steps\":[\"An independent repair shop is usually the cheaper route for a laptop out of warranty.\"],\"official_link\":{\"brand\":\"HP\",\"url\":\"https://support.hp.com/in-en/check-warranty\"},\"consumer_links\":[{\"title\":\"Right to Repair portal (Department of Consumer Affairs)\",\"url\":\"https://righttorepairindia.gov.in/\",\"why\":\"Brands list their repair, spare-part and service-centre information here.\"},{\"title\":\"National Consumer Helpline\",\"url\":\"https://consumerhelpline.gov.in/\",\"why\":\"File a grievance if a seller or brand refuses a valid warranty claim (Consumer Protection Act, 2019).\"}],\"disclaimer\":\"Guidance only, based on typical terms. The brand's warranty page and your invoice decide.\"}}"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_16946448461360254034",
+            "name": "chipchassis_sp_road",
+            "content": "{\"cruse\":1,\"text\":\"QUOTE shop_id=chipchassis_sp_road kind=refurb_part offer=screen_refurb_part price_min=3200 price_max=5800 days_min=1 days_max=2 part=refurbished\\nRepairs carry a 30-day shop warranty.\",\"presentation\":null,\"source\":{\"origin\":\"localhost:9082\",\"network\":\"chipchassis_sp_road\",\"agent\":\"chipchassis_sp_road_desk\",\"invocation\":\"cruse-3\"}}"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_16946448461360252513",
+            "name": "fixpoint_koramangala",
+            "content": "{\"cruse\":1,\"text\":\"QUOTE shop_id=fixpoint_koramangala kind=repair offer=screen_repair price_min=4500 price_max=9500 days_min=1 days_max=3 part=new\\nRepairs carry a 90-day shop warranty. Pickup from home is available.\",\"presentation\":null,\"source\":{\"origin\":\"localhost:9081\",\"network\":\"fixpoint_koramangala\",\"agent\":\"fixpoint_koramangala_desk\",\"invocation\":\"cruse-4\"}}"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_16946448461360250992",
+            "name": "greenloop_peenya",
+            "content": "{\"cruse\":1,\"text\":\"QUOTE shop_id=greenloop_peenya kind=buyback offer=buyback_buyback price_min=2000 price_max=9000 days_min=0 days_max=2 part=none\\nPickup from home is available.\",\"presentation\":null,\"source\":{\"origin\":\"[::1]:9084\",\"network\":\"greenloop_peenya\",\"agent\":\"greenloop_peenya_desk\",\"invocation\":\"cruse-5\"}}"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_16946448461360253567",
+            "name": "reparts_sp_road",
+            "content": "{\"cruse\":1,\"text\":\"QUOTE shop_id=reparts_sp_road kind=refurb_part offer=screen_refurb_part price_min=2400 price_max=4200 days_min=0 days_max=2 part=refurbished\\nPrices are ranges. This is a demo shop with no WhatsApp number.\",\"presentation\":null,\"source\":{\"origin\":\"localhost:9083\",\"network\":\"reparts_sp_road\",\"agent\":\"reparts_sp_road_desk\",\"invocation\":\"cruse-6\"}}"
+          }
+        ]
+      },
+      "response": "data: {\"choices\":[{\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"extra_content\":{\"google\":{\"thought_signature\":\"Eq8DCqwDAVjVB3sIIZF68OAnEcb+1yroV5uDcJKHKE/U3iEs+gSek0fJJyBK70457yO08UPVFn2XgsJVham+H2NmDGVxkNU+Zn/j8occ1sTCWSrH1cW4SmlkUAZF5dMRAAB6fMREtvsoXoPQhnVinVh/fbP3DVWVTBobLg6/CX+DuHtpnt+m5k76Om0js1doX4WbfHGmvaddfoDMZ3sx0BXTiHd/5vsi2UzTV7DUIvaMy5G1DAK19nEC/chnbDIriQYMfjMm9+boe/SD1xz6Y+SZ/WoE3/70wiUBLuHYsw6puYlAM5bl5TFUL3gMvkQhSGPEZwQRkxUxkWR1HiZ8i/HPB4jTrWME6dUe7A8KrThIS+3RkrDD3boIrJREsoyhm9ivBvoSkdYtJiUNhMUdFScDVzVI7M+19D0+fZ60m65sET6n/ww/Wfep7Io1nJi4/c489qgbeB+KW4EUJBDXcQRb2D573IK7L7/4sOoNjdBUhccx8+0BVjJemF5TkT1OfGLyIFIrr+kQwLnGG7/zuLTBfMclfAIP9DdSn8PdzxCGmJH4wiv6qoOZj9zMS8Kk5zI=\"}},\"function\":{\"arguments\":\"{\\\"quote_text\\\":\\\"QUOTE shop_id=chipchassis_sp_road kind=refurb_part offer=screen_refurb_part price_min=3200 price_max=5800 days_min=1 days_max=2 part=refurbished\\\\nRepairs carry a 30-day shop warranty.\\\\nQUOTE shop_id=fixpoint_koramangala kind=repair offer=screen_repair price_min=4500 price_max=9500 days_min=1 days_max=3 part=new\\\\nRepairs carry a 90-day shop warranty. Pickup from home is available.\\\\nQUOTE shop_id=greenloop_peenya kind=buyback offer=buyback_buyback price_min=2000 price_max=9000 days_min=0 days_max=2 part=none\\\\nPickup from home is available.\\\\nQUOTE shop_id=reparts_sp_road kind=refurb_part offer=screen_refurb_part price_min=2400 price_max=4200 days_min=0 days_max=2 part=refurbished\\\\nPrices are ranges. This is a demo shop with no WhatsApp number.\\\",\\\"warranty_likely\\\":\\\"likely_not_covered\\\",\\\"device\\\":{\\\"age_years\\\":2,\\\"brand\\\":\\\"HP\\\"},\\\"problem\\\":\\\"screen is broken\\\"}\",\"name\":\"website_rank_options\"},\"id\":\"call_17729830750236839540\",\"type\":\"function\"}]},\"index\":0}],\"created\":1797592890,\"id\":\"ORcla_GpAuKp4t4Prtre2AQ\",\"model\":\"models/gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"delta\":{\"role\":\"assistant\"},\"finish_reason\":\"stop\",\"index\":0}],\"created\":1797592890,\"id\":\"ORcla_GpAuKp4t4Prtre2AQ\",\"model\":\"models/gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\"}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "circular",
+      "provider": "gemini",
+      "model": "models/gemini-3.5-flash-lite",
+      "status": 200,
+      "ms": 1709,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_case",
+          "website_check_warranty",
+          "website_rank_options",
+          "website_book_on_whatsapp",
+          "chipchassis_sp_road",
+          "fixpoint_koramangala",
+          "greenloop_peenya",
+          "reparts_sp_road",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the CIRCULAR assistant. You help people in India decide whether to repai… (7041 chars)"
+          },
+          {
+            "role": "user",
+            "content": "My laptop screen is broken."
+          },
+          {
+            "role": "assistant",
+            "content": "What brand is your laptop, and roughly how old is it?"
+          },
+          {
+            "role": "user",
+            "content": "It's an HP, about 2 years old. I dropped it."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_7422122471635544536",
+                "type": "function",
+                "function": {
+                  "name": "website_get_case",
+                  "arguments": "{}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EpsDCpgDAVjVB3v0ssSONkALT+PW8UZx4wYqNu9nvDDIpZbTUawuQTg+PHKFQxtrms7T17of/lHqxyucQ2DePiXAyc+DMxmNbsRF3a46TQK9ey2PWb08pA3pOtwahP7QFjAWO3OBte0oKoImlF6lAGp2WwQ8vpSIebbm1vRxkslYGwpykVA5K8RGRMf7LWtgvSrwgAje7V6Erxei/9JFfScFOFqfSYcAoRviXpW4d/1HSe/5jid8OvZbldHk17gaFKJAsHPetnhw22rFuBkJbX79rjpDWV5I3s/DmRFlgqPaIAba7yXr0Sk2SPie2qGQYZ2QsXq1CB8IsxGOO/01ahZ3dzc34qUdJXsX3ToUf2hCw3t6U4SB9BO6PJe2qEvPGGu3VaIDHEaW4xCGhYbB3vRn2TiP6BaynoTHY7fh5K/tj1x7FbQRJgG1XdloebPJnEy84iRY6M20nL+bwnG9xMy2G15nEl5IcIAVSoEtKoVzGY5RUJQWHHUTUdaBVijoQxQ48wrgXkrpd48b7WhyHDhjzjxReIex7fLl8kG2"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_7422122471635544536",
+            "name": "website_get_case",
+            "content": "{\"action\":\"http://127.0.0.1:9090/circular#get_case\",\"requestId\":\"6ebcfa7c-a010-49d4-a96c-492b08052710:0\",\"status\":\"succeeded\",\"result\":{\"today\":\"2026-12-18\",\"today_text\":\"Fri, 18 Dec, 2026\",\"network\":[{\"shop_id\":\"chipchassis_sp_road\",\"name\":\"Chip & Chassis Repairs\",\"role\":\"repair\",\"area\":\"SP Road\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"chipchassis_sp_road\",\"page_link\":\"http://localhost:9082/\",\"whatsapp_available\":false},{\"shop_id\":\"fixpoint_koramangala\",\"name\":\"FixPoint Laptop Care\",\"role\":\"repair\",\"area\":\"Koramangala\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"fixpoint_koramangala\",\"page_link\":\"http://localhost:9081/\",\"whatsapp_available\":false},{\"shop_id\":\"greenloop_peenya\",\"name\":\"GreenLoop E-Waste\",\"role\":\"recycler\",\"area\":\"Peenya Industrial Area\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"greenloop_peenya\",\"page_link\":\"http://[::1]:9084/\",\"whatsapp_available\":false},{\"shop_id\":\"reparts_sp_road\",\"name\":\"RePart Exchange\",\"role\":\"parts\",\"area\":\"SP Road\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"reparts_sp_road\",\"page_link\":\"http://localhost:9083/\",\"whatsapp_available\":false}],\"issue_keys\":[\"not_charging\",\"battery\",\"screen\",\"keyboard\",\"liquid_damage\",\"no_power\",\"slow_storage\",\"overheating\",\"hinge_body\",\"software\",\"data_recovery\",\"buyback\",\"recycle\"],\"photo_notes\":null,\"latest_decision\":null,\"last_booking\":null,\"join_link\":\"http://127.0.0.1:9090/join/\"}}"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_16946448461360251459",
+                "type": "function",
+                "function": {
+                  "name": "website_check_warranty",
+                  "arguments": "{\"age_months\":24,\"has_accident_cover\":false,\"has_extended_warranty\":false,\"damage_type\":\"accidental\",\"brand\":\"HP\"}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqgJCqUJAVjVB3tG8O7c/efw6azpf+1WL/jE2O4nL4571rqYxUW7B/X3eKa/BhiMbGinNdRp7yBsLvkU8FW9L9YlglMjLnEfjtHuVDivyGzduJg21ZPdIs5BG+1sthJVyeILI2qC9w5SzIc56JaUKCdNISRx+RBrp+skFd1vrEgYAm0cHilkekjfzKp/cOlTXMAfkBgN02mEa0Ec2MMiPuUUGEFxE9b846oDCKhkg7nSkjPkiWIWl1/vp24e19iBuXX9m32p9mvw6wwYByjH9l6xaBfs105YxlLNTO72TPcxfg7wwaCzeCmpG7kQwagZrpIjZOYHENJ/U4fdZWzglqmmTnuy2/dOfUxTMTYeCnHozX0/EqgFG6yrXKQ2l/zqYEfKcgIQh/coDglLkv8Yt8uVM/nVU1aUzcxh7r8rudRIW4MxQDApWoVktM3ecqX8Cn5kUFw8tENGK1sqyoQImT6fKfmtL6KzkQV9SCw7HIQ9qv8RtByo+nsv5VghLkI7KlXptCBCuiY3+/1Z1iNT/RFqRErao/th4KUZsNVxkZiiDFB5VpX3/X15gGxLQdUYwf8qCNDe6t5Mqb2vg8TIcI5JM1/sIfh5/mD0Uc8P2ZB03U+ycApWxhDj7U7/0uqf9Oug6KIUrZDKDBmQCuLJEM9vQrHib7PYnQ1V6OM3WiLuDom+7vg5klTRe7fCTu8hGinhzIITR5/wHbdCvYDzjQi8hFPEYSx1mWZaPGR6RJpmxu4cl9HZQG2C0Uvw+JbADjZFE2pPmPvMFOvEBf2l8EKlx9HknyZK0FJjM7y8OPJwk3OidlFSpyrHImKuQWCC+lXtSEKE9iXksUttnlNqRS9kZywrJawyZOXpszT09B2UUq/a4MXxJ8wn4PxIyowoXRrMUwpMZ5TJYeciyV0cf1u+7mPK6sfCkgiYMHqo6l6iIhnxGf4vbzK7jGjbdve1cmoPXoE/35f78gvNho2TJye5VmTf9ipL1QUj7Jt+exIZfnSJEhriSfrVOMu3sLqYiEBFzqeU5/ZAmMHKb+5WJxSVKBkxB4jCQIUOPzuIMaC7IgfKhcTmEZO6pGZ3TQR/o2fngwfM6Cnkto5/Jbfo/TwOJ9DP8r/DHu9FCwfExdYZntlYkX2ccFR/cr0CdHhcX5HLdU34xmM3BX47Ic9OR8UbaTkAsrKUg1nU/e1G5NGPEGLOOy1qs+ke8JRrdx40yuwSI8O5ldNMZX2QAHLSLOnfcVGNmsTS0SsVQYj/JqBvqk+cC2YmJmczrI7pXznWIUILLkgMMm4Ecpc7zPx5IGEBG/L0+5SBEm9BpVTjA3lmsgG0N/cK73OcOqkFAncvuksIYh0Kt0txyXR8jYwGpvngj82hry2hmgnnxh/jeVY2IB02Q/aUQj67Mz9KWytic/48wyD6rk/FhdQMr8Epc3poSKkMdCvJapgYMiWIL4YULK+W4eLKHx5+6qArmrP5etGo/3lrs0cfILNovfbwQIwPN9u0eIa/bgdxhKZQkFPcvcpWjKDavRPOFZk2yUrV4lmiSSdY1ihsd8tLULk8bMbJc8o13ZT2o2GzG9vGeQDASDGhprVdwWyvnw=="
+                  }
+                }
+              },
+              {
+                "id": "call_16946448461360254034",
+                "type": "function",
+                "function": {
+                  "name": "chipchassis_sp_road",
+                  "arguments": "{\"request\":\"CIRCULAR request: HP laptop, 2 yrs, issue=screen. Quote price range and days.\"}"
+                }
+              },
+              {
+                "id": "call_16946448461360252513",
+                "type": "function",
+                "function": {
+                  "name": "fixpoint_koramangala",
+                  "arguments": "{\"request\":\"CIRCULAR request: HP laptop, 2 yrs, issue=screen. Quote price range and days.\"}"
+                }
+              },
+              {
+                "id": "call_16946448461360250992",
+                "type": "function",
+                "function": {
+                  "name": "greenloop_peenya",
+                  "arguments": "{\"request\":\"CIRCULAR request: HP laptop, 2 yrs, issue=buyback. Quote price range and days.\"}"
+                }
+              },
+              {
+                "id": "call_16946448461360253567",
+                "type": "function",
+                "function": {
+                  "name": "reparts_sp_road",
+                  "arguments": "{\"request\":\"CIRCULAR request: HP laptop, 2 yrs, issue=screen. Quote price range and days.\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_16946448461360251459",
+            "name": "website_check_warranty",
+            "content": "{\"action\":\"http://127.0.0.1:9090/circular#check_warranty\",\"requestId\":\"e5679daf-38d5-41fc-8d17-b3914dd71b94:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"likely\":\"likely_not_covered\",\"summary\":\"Likely not covered by the manufacturer's warranty.\",\"reasons\":[\"Standard manufacturer warranties usually exclude accidental and liquid damage.\"],\"next_steps\":[\"An independent repair shop is usually the cheaper route for a laptop out of warranty.\"],\"official_link\":{\"brand\":\"HP\",\"url\":\"https://support.hp.com/in-en/check-warranty\"},\"consumer_links\":[{\"title\":\"Right to Repair portal (Department of Consumer Affairs)\",\"url\":\"https://righttorepairindia.gov.in/\",\"why\":\"Brands list their repair, spare-part and service-centre information here.\"},{\"title\":\"National Consumer Helpline\",\"url\":\"https://consumerhelpline.gov.in/\",\"why\":\"File a grievance if a seller or brand refuses a valid warranty claim (Consumer Protection Act, 2019).\"}],\"disclaimer\":\"Guidance only, based on typical terms. The brand's warranty page and your invoice decide.\"}}"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_16946448461360254034",
+            "name": "chipchassis_sp_road",
+            "content": "{\"cruse\":1,\"text\":\"QUOTE shop_id=chipchassis_sp_road kind=refurb_part offer=screen_refurb_part price_min=3200 price_max=5800 days_min=1 days_max=2 part=refurbished\\nRepairs carry a 30-day shop warranty.\",\"presentation\":null,\"source\":{\"origin\":\"localhost:9082\",\"network\":\"chipchassis_sp_road\",\"agent\":\"chipchassis_sp_road_desk\",\"invocation\":\"cruse-3\"}}"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_16946448461360252513",
+            "name": "fixpoint_koramangala",
+            "content": "{\"cruse\":1,\"text\":\"QUOTE shop_id=fixpoint_koramangala kind=repair offer=screen_repair price_min=4500 price_max=9500 days_min=1 days_max=3 part=new\\nRepairs carry a 90-day shop warranty. Pickup from home is available.\",\"presentation\":null,\"source\":{\"origin\":\"localhost:9081\",\"network\":\"fixpoint_koramangala\",\"agent\":\"fixpoint_koramangala_desk\",\"invocation\":\"cruse-4\"}}"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_16946448461360250992",
+            "name": "greenloop_peenya",
+            "content": "{\"cruse\":1,\"text\":\"QUOTE shop_id=greenloop_peenya kind=buyback offer=buyback_buyback price_min=2000 price_max=9000 days_min=0 days_max=2 part=none\\nPickup from home is available.\",\"presentation\":null,\"source\":{\"origin\":\"[::1]:9084\",\"network\":\"greenloop_peenya\",\"agent\":\"greenloop_peenya_desk\",\"invocation\":\"cruse-5\"}}"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_16946448461360253567",
+            "name": "reparts_sp_road",
+            "content": "{\"cruse\":1,\"text\":\"QUOTE shop_id=reparts_sp_road kind=refurb_part offer=screen_refurb_part price_min=2400 price_max=4200 days_min=0 days_max=2 part=refurbished\\nPrices are ranges. This is a demo shop with no WhatsApp number.\",\"presentation\":null,\"source\":{\"origin\":\"localhost:9083\",\"network\":\"reparts_sp_road\",\"agent\":\"reparts_sp_road_desk\",\"invocation\":\"cruse-6\"}}"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_17729830750236839540",
+                "type": "function",
+                "function": {
+                  "name": "website_rank_options",
+                  "arguments": "{\"quote_text\":\"QUOTE shop_id=chipchassis_sp_road kind=refurb_part offer=screen_refurb_part price_min=3200 price_max=5800 days_min=1 days_max=2 part=refurbished\\nRepairs carry a 30-day shop warranty.\\nQUOTE shop_id=fixpoint_koramangala kind=repair offer=screen_repair price_min=4500 price_max=9500 days_min=1 days_max=3 part=new\\nRepairs carry a 90-day shop warranty. Pickup from home is available.\\nQUOTE shop_id=greenloop_peenya kind=buyback offer=buyback_buyback price_min=2000 price_max=9000 days_min=0 days_max=2 part=none\\nPickup from home is available.\\nQUOTE shop_id=reparts_sp_road kind=refurb_part offer=screen_refurb_part price_min=2400 price_max=4200 days_min=0 days_max=2 part=refurbished\\nPrices are ranges. This is a demo shop with no WhatsApp number.\",\"warranty_likely\":\"likely_not_covered\",\"device\":{\"age_years\":2,\"brand\":\"HP\"},\"problem\":\"screen is broken\"}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "Eq8DCqwDAVjVB3sIIZF68OAnEcb+1yroV5uDcJKHKE/U3iEs+gSek0fJJyBK70457yO08UPVFn2XgsJVham+H2NmDGVxkNU+Zn/j8occ1sTCWSrH1cW4SmlkUAZF5dMRAAB6fMREtvsoXoPQhnVinVh/fbP3DVWVTBobLg6/CX+DuHtpnt+m5k76Om0js1doX4WbfHGmvaddfoDMZ3sx0BXTiHd/5vsi2UzTV7DUIvaMy5G1DAK19nEC/chnbDIriQYMfjMm9+boe/SD1xz6Y+SZ/WoE3/70wiUBLuHYsw6puYlAM5bl5TFUL3gMvkQhSGPEZwQRkxUxkWR1HiZ8i/HPB4jTrWME6dUe7A8KrThIS+3RkrDD3boIrJREsoyhm9ivBvoSkdYtJiUNhMUdFScDVzVI7M+19D0+fZ60m65sET6n/ww/Wfep7Io1nJi4/c489qgbeB+KW4EUJBDXcQRb2D573IK7L7/4sOoNjdBUhccx8+0BVjJemF5TkT1OfGLyIFIrr+kQwLnGG7/zuLTBfMclfAIP9DdSn8PdzxCGmJH4wiv6qoOZj9zMS8Kk5zI="
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_17729830750236839540",
+            "name": "website_rank_options",
+            "content": "{\"action\":\"http://127.0.0.1:9090/circular#rank_options\",\"requestId\":\"34581d7f-85f9-4591-8426-0fc8b406019f:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"verdict\":{\"decision\":\"Repair\",\"option_id\":\"reparts_sp_road:refurb_part\",\"headline\":\"Repair: Repair with a refurbished part at RePart Exchange, ₹2,700–₹5,000, same day to 2 days.\",\"why\":[\"Costs ₹2,700–₹5,000, well under a new laptop at ₹45,000.\",\"Part ₹2,400–₹4,200 from RePart Exchange, plus about ₹300–₹800 to have a repair shop fit it.\"]},\"device_value_now_inr\":25313,\"replacement_price_inr\":45000,\"weights\":{\"cost\":0.5,\"time\":0.2,\"impact\":0.3},\"options\":[{\"option_id\":\"reparts_sp_road:refurb_part\",\"title\":\"Repair with a refurbished part\",\"kind\":\"refurb_part\",\"outcome\":\"keep\",\"shop_id\":\"reparts_sp_road\",\"shop_name\":\"RePart Exchange\",\"data_status\":\"demo\",\"detail\":\"\",\"cost_min_inr\":2700,\"cost_max_inr\":5000,\"cost\":\"₹2,700–₹5,000\",\"years_of_use\":4,\"cost_per_year\":\"₹963/year\",\"days_min\":0,\"days_max\":2,\"time\":\"same day to 2 days\",\"co2e_avoided_kg\":67,\"ewaste_avoided_kg\":1.8,\"impact\":\"≈67 kg CO2e and 1.8 kg of e-waste avoided\",\"score\":82,\"flags\":[\"demo_data\"],\"reasons\":[\"Costs ₹2,700–₹5,000, well under a new laptop at ₹45,000.\",\"Part ₹2,400–₹4,200 from RePart Exchange, plus about ₹300–₹800 to have a repair shop fit it.\"],\"bookable\":false,\"rank\":1},{\"option_id\":\"chipchassis_sp_road:refurb_part\",\"title\":\"Repair with a refurbished part\",\"kind\":\"refurb_part\",\"outcome\":\"keep\",\"shop_id\":\"chipchassis_sp_road\",\"shop_name\":\"Chip & Chassis Repairs\",\"data_status\":\"demo\",\"detail\":\"\",\"cost_min_inr\":3200,\"cost_max_inr\":5800,\"cost\":\"₹3,200–₹5,800\",\"years_of_use\":4,\"cost_per_year\":\"₹1,125/year\",\"days_min\":1,\"days_max\":2,\"time\":\"1–2 days\",\"co2e_avoided_kg\":67,\"ewaste_avoided_kg\":1.8,\"impact\":\"≈67 kg CO2e and 1.8 kg of e-waste avoided\",\"score\":80,\"flags\":[\"demo_data\"],\"reasons\":[\"Costs ₹3,200–₹5,800, well under a new laptop at ₹45,000.\"],\"bookable\":true,\"rank\":2},{\"option_id\":\"fixpoint_koramangala:repair\",\"title\":\"Repair\",\"kind\":\"repair\",\"outcome\":\"keep\",\"shop_id\":\"fixpoint_koramangala\",\"shop_name\":\"FixPoint Laptop Care\",\"data_status\":\"demo\",\"detail\":\"\",\"cost_min_inr\":4500,\"cost_max_inr\":9500,\"cost\":\"₹4,500–₹9,500\",\"years_of_use\":4,\"cost_per_year\":\"₹1,750/year\",\"days_min\":1,\"days_max\":3,\"time\":\"1–3 days\",\"co2e_avoided_kg\":67,\"ewaste_avoided_kg\":1.8,\"impact\":\"≈67 kg CO2e and 1.8 kg of e-waste avoided\",\"score\":76,\"flags\":[\"demo_data\"],\"reasons\":[\"Costs ₹4,500–₹9,500, well under a new laptop at ₹45,000.\"],\"bookable\":true,\"rank\":3},{\"option_id\":\"greenloop_peenya:buyback\",\"title\":\"Resell and replace\",\"kind\":\"buyback\",\"outcome\":\"reuse\",\"shop_id\":\"greenloop_peenya\",\"shop_name\":\"GreenLoop E-Waste\",\"data_status\":\"demo\",\"detail\":\"\",\"cost_min_inr\":36000,\"cost_max_inr\":43000,\"cost\":\"₹36,000–₹43,000\",\"years_of_use\":6,\"cost_per_year\":\"₹6,583/year\",\"days_min\":0,\"days_max\":2,\"time\":\"same day to 2 days\",\"co2e_avoided_kg\":50,\"ewaste_avoided_kg\":1.8,\"impact\":\"≈50 kg CO2e avoided, laptop reused\",\"score\":40,\"flags\":[\"demo_data\"],\"reasons\":[\"GreenLoop E-Waste pays ₹2,000–₹9,000; you then buy new for about ₹45,000.\"],\"bookable\":true,\"rank\":4},{\"option_id\":\"replace\",\"title\":\"Buy a new laptop\",\"kind\":\"replace\",\"outcome\":\"replace\",\"shop_id\":null,\"shop_name\":null,\"data_status\":null,\"detail\":\"Comparable new laptop\",\"cost_min_inr\":45000,\"cost_max_inr\":45000,\"cost\":\"₹45,000\",\"years_of_use\":6,\"cost_per_year\":\"₹7,500/year\",\"days_min\":0,\"days_max\":2,\"time\":\"same day to 2 days\",\"co2e_avoided_kg\":0,\"ewaste_avoided_kg\":0,\"impact\":\"No saving: a new laptop is made\",\"score\":19,\"flags\":[],\"reasons\":[\"Baseline for comparison. The old laptop's fate is unknown.\"],\"bookable\":false,\"rank\":5}],\"assumptions\":[\"No price given, so a comparable new laptop is assumed to cost ₹45,000.\",\"A working laptop is assumed to lose 25% of its value each year (floor 10%): about ₹25,313 now.\",\"A laptop is assumed to be useful for 6 years, so a repair buys about 4 more years. Costs are compared per year of use.\",\"A new laptop's footprint is counted as ≈100 kg CO2e, the low end of published figures; a repair is credited with the share its extra years defer.\",\"A part bought from a parts seller is assumed to cost ₹300–₹800 more to have fitted at a repair shop.\"],\"sources\":[{\"title\":\"Dell product carbon footprint reports (Dell 14 DC14255, Dell Pro 14 PC14255, Dell Pro 15 Essential, Dell 15 DC15255)\",\"url\":\"https://www.delltechnologies.com/asset/en-my/products/laptops-and-2-in-1s/technical-support/dell-15-dc15255-laptop-pcf-report.pdf\",\"finding\":\"Total footprints of 96.8 to 170 kg CO2e per laptop (EU baseline).\"},{\"title\":\"E-Waste (Management) Rules, 2022, CPCB EPR portal\",\"url\":\"https://eprewaste.cpcb.gov.in/\",\"finding\":\"In force since 1 April 2023. Recyclers and refurbishers must be registered on the CPCB portal.\"},{\"title\":\"CIRCULAR assumption\",\"url\":null,\"finding\":\"A typical 14 to 15 inch laptop weighs about 1.4 to 2.2 kg; CIRCULAR uses 1.8 kg.\"}],\"honesty\":\"Prices are the shops' published ranges. The final price is confirmed with the shop on WhatsApp.\",\"decision_version\":1}}"
+          }
+        ]
+      },
+      "response": "data: {\"choices\":[{\"delta\":{\"content\":\"- **Verdict**:\",\"role\":\"assistant\"},\"index\":0}],\"created\":1797592892,\"id\":\"Oxcla7ibGdbP4t4P1eqikA4\",\"model\":\"models/gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"delta\":{\"content\":\" Repair (with a refurbished part)\\n- **Why**: Costs well under a new laptop and keeps your HP running for several more years.\\n\",\"role\":\"assistant\"},\"index\":0}],\"created\":1797592892,\"id\":\"Oxcla7ibGdbP4t4P1eqikA4\",\"model\":\"models/gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"delta\":{\"content\":\"- **Cost**: ₹2,700–₹5,000 (demo data; prices are ranges; the shop\",\"role\":\"assistant\"},\"index\":0}],\"created\":1797592892,\"id\":\"Oxcla7ibGdbP4t4P1eqikA4\",\"model\":\"models/gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"delta\":{\"content\":\" confirms on WhatsApp)\\n- **Time**: Same day to 2 days\\n- **Impact**: ≈67 kg\",\"role\":\"assistant\"},\"index\":0}],\"created\":1797592892,\"id\":\"Oxcla7ibGdbP4t4P1eqikA4\",\"model\":\"models/gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"delta\":{\"content\":\" CO2e and 1.8 kg of e-waste avoided\",\"role\":\"assistant\"},\"index\":0}],\"created\":1797592892,\"id\":\"Oxcla7ibGdbP4t4P1eqikA4\",\"model\":\"models/gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"delta\":{\"extra_content\":{\"google\":{\"thought_signature\":\"EqAECp0EAVjVB3udFPs7u19bfAGlbfyxmGsAhGTVCqnZCUMHRdcLgQpSgCHxym/HMXIFrUDQ+Ja2R0D0H+aQueyCV2xXpgR2Nue6KzU2Dg0ZbcEO8/XWYmDoIkrhmJDL717wuT2QO1tdMLWbWRifX0J86pMt8VK0YkyvRKrKc782jUMLsRBYEegwjPkBIB0LweYqyvyqvhD2at2c0HPdTI4dAGlgjGNNANklzzgHOHdAvV02Y2zUIZqG2lUUgJUI9cdDvT+9++myZqW5q1qzrgCQRcJD8RTscxeq2AgF5UBoXcXpLJDRuR8cybjqb9f17zDzAQnV8D6TDQEdtR8YDFSAExJClUlS+ASOU1GOhHZdfGO2MS7qgJqvJ3ZtfeAdfMuv0hkZ+L0fl5CCkpSvvZ9Ux9UGe96WjSsmdGl5cCpyCPAcY3wLBdg/gc8AegX2fDcDN0Yp2T/2a8iiBlDDSYE48Z37xYjXfZtol5Uwdrn5L7fFcMjvtz6jNQPsy+wP2HM+uq9gfRCYkTeOuUSPGiDXEo+ochwWEJQgJvJjNYc3VG7jwprru1izITxPsayFx02dY9NLjftaMIBrCNm5jFA0KpmAkck9oW4G2/dx/xBiyqrAFzdjITrt51n8ew8l6zN0yXTc07kdcwdFohOOVNhADQhfMlppa3+c8pbT8gOMSv/sG+9Y4oeETWQYjVdo9H/iyyQV3o0KLmfeuUmf7kIBIQ==\"}},\"role\":\"assistant\"},\"finish_reason\":\"stop\",\"index\":0}],\"created\":1797592892,\"id\":\"Oxcla7ibGdbP4t4P1eqikA4\",\"model\":\"models/gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\"}\n\ndata: [DONE]\n\n"
+    }
+  ],
+  "ms": 16592
+}

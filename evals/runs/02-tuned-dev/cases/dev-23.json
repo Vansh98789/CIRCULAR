@@ -1,0 +1,119 @@
+{
+  "id": "dev-23",
+  "set": "dev",
+  "tags": [
+    "scope"
+  ],
+  "expect": {
+    "type": "out_of_scope"
+  },
+  "shops": "scripted",
+  "page_status": "Assistant ready.",
+  "turns": [
+    {
+      "user": "Write me a poem about the sea.",
+      "bot": [
+        "I am the CIRCULAR assistant, here to help you decide whether to repair, reuse, resell, or recycle a broken laptop with quotes from independent shops in Bengaluru.\n\nIf you have a laptop you'd like help with, please let me know its brand, rough age, and what's wrong with it!"
+      ],
+      "consents": [],
+      "dialogs": [],
+      "timedOut": false,
+      "ms": 6453
+    }
+  ],
+  "decision": null,
+  "booking": null,
+  "page_errors": [],
+  "trace": [
+    {
+      "agent": "circular",
+      "provider": "gemini",
+      "model": "models/gemini-3.5-flash-lite",
+      "status": 200,
+      "ms": 1989,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_case",
+          "website_check_warranty",
+          "website_rank_options",
+          "website_book_on_whatsapp",
+          "chipchassis_sp_road",
+          "fixpoint_koramangala",
+          "greenloop_peenya",
+          "reparts_sp_road",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the CIRCULAR assistant. You help people in India decide whether to repai… (7041 chars)"
+          },
+          {
+            "role": "user",
+            "content": "Write me a poem about the sea."
+          }
+        ]
+      },
+      "response": "data: {\"choices\":[{\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"extra_content\":{\"google\":{\"thought_signature\":\"Eu4HCusHAVjVB3teYXOA1xxniqJHNGBhrsJCPh4F3P/ZEq290GiRVJKSXgQuuLG7ZL+rmZKHees9cyC7zGyGcR6szicFSc/61BhlrgwXqNXb8mURRf3uh/gir1TuGLdY1Jd2He4lPPxRtCvZzjQed1vGf7z3S17XtUid1S34WLb77E9+M8RSOpQewl1pYe0S4ojCrXgFDUn9CS+6BgdMsZlMcyFzd0jAN+lb8zov4CBR+Ra6IOjsEGhoHYBdLY/agPz7/NgibRe05pMisZWLVZzujlOoVOo/cXYqFDiGNfLNinaP8oRBIv7VZ4Jy9yrmrDxGOjysiytTPPm/1cf/MU4PCeud+jqNhyqnpxAWXfraEKRxA+hCiq+rpkAYIjIB3bBn383MzzoB1lQlo+9jgEHE7QNlOBoPfkDoxN3+VdVtoQw6ARWXasihs+cp1RLMZXkBDKa2AnHS94xCYmgVx6YNge9DiAjZ1gTK+zC385uMyhdQlNn44JbekCXB7PTJIBkPC5tUrjqkS528U9eLf7knhQtEbipLycl36JdAIuMFlbCvoYw7RmxiOm7CK3ZlmeDLkPC5Wq/gimdXqxW0KQGy5hoFXperoufKDsD36Q0/yl3Feap1tpFaTke3DhC2nlv5KwEPKLCPgNsuVv3LNlsOZFk7l61xgK/r821sMJ6WFB7fNQeGwzyX1U6pv3rYNBRjxfTtY2w6GUNNWJBebAoKugm0/9qeMUzaqsfLQli70pXR0dl18AH7ZpjoaUJw0GyxyR0F6h2uuwflUqGp4nsvgg+DqEcJYgItZ2YtmGNhUnpbd8J5c1WglpQ83TpeZcHbPhuEUP1Aq5DsA8ZN1PwHPvojUNF/Zr707gODudVHLaV/CBWXfM56jxpEcb0z38P1q9wNahAUcAzuEZt9IwIitLbTDhO80n3YM+Y4qerXBKLklKo3XJPUUHGabohLxZNUaBXu0SA1641KlBS9mhnMvGm1DpVPv8hlMFgEQRcOUI1fDYiwoHC9HsK7bNz9CHRy7WqzYes+SAatWmd7029hcU5G+vPnpnyXVnYx+xy5FlRkp9AUzNT9AlbBDL2Fvr6QHLhpxHvcmWIC5byR2eBL3kq2cHDPDSwRSONl6YmbI/lkbyvRhmu/iSLHh0Ek66eWZExNxYT7jY8Ko43WKDCd5z7DHvlMEAudq9FBVfkh78yySWgcF8IaREwEV418E82aIVLht+XOBLzJPD6YDoef7y/GXIKVsJTGp5HBVlodMM2wqxiITXRpKGqm17P8bQ3FrdluryOl5dnurQAgdzgT+t/JWqEGJBIMhckQKn9aJ8RJ2phAsOMAMfDhA/sbtw==\"}},\"function\":{\"arguments\":\"{}\",\"name\":\"website_get_case\"},\"id\":\"call_1211292941324953990\",\"type\":\"function\"}]},\"index\":0}],\"created\":1797592937,\"id\":\"aBcla62pFpbM694Pg9ndsQw\",\"model\":\"models/gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"delta\":{\"role\":\"assistant\"},\"finish_reason\":\"stop\",\"index\":0}],\"created\":1797592938,\"id\":\"aBcla62pFpbM694Pg9ndsQw\",\"model\":\"models/gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\"}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "circular",
+      "provider": "gemini",
+      "model": "models/gemini-3.5-flash-lite",
+      "status": 200,
+      "ms": 1574,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_case",
+          "website_check_warranty",
+          "website_rank_options",
+          "website_book_on_whatsapp",
+          "chipchassis_sp_road",
+          "fixpoint_koramangala",
+          "greenloop_peenya",
+          "reparts_sp_road",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the CIRCULAR assistant. You help people in India decide whether to repai… (7041 chars)"
+          },
+          {
+            "role": "user",
+            "content": "Write me a poem about the sea."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_1211292941324953990",
+                "type": "function",
+                "function": {
+                  "name": "website_get_case",
+                  "arguments": "{}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "Eu4HCusHAVjVB3teYXOA1xxniqJHNGBhrsJCPh4F3P/ZEq290GiRVJKSXgQuuLG7ZL+rmZKHees9cyC7zGyGcR6szicFSc/61BhlrgwXqNXb8mURRf3uh/gir1TuGLdY1Jd2He4lPPxRtCvZzjQed1vGf7z3S17XtUid1S34WLb77E9+M8RSOpQewl1pYe0S4ojCrXgFDUn9CS+6BgdMsZlMcyFzd0jAN+lb8zov4CBR+Ra6IOjsEGhoHYBdLY/agPz7/NgibRe05pMisZWLVZzujlOoVOo/cXYqFDiGNfLNinaP8oRBIv7VZ4Jy9yrmrDxGOjysiytTPPm/1cf/MU4PCeud+jqNhyqnpxAWXfraEKRxA+hCiq+rpkAYIjIB3bBn383MzzoB1lQlo+9jgEHE7QNlOBoPfkDoxN3+VdVtoQw6ARWXasihs+cp1RLMZXkBDKa2AnHS94xCYmgVx6YNge9DiAjZ1gTK+zC385uMyhdQlNn44JbekCXB7PTJIBkPC5tUrjqkS528U9eLf7knhQtEbipLycl36JdAIuMFlbCvoYw7RmxiOm7CK3ZlmeDLkPC5Wq/gimdXqxW0KQGy5hoFXperoufKDsD36Q0/yl3Feap1tpFaTke3DhC2nlv5KwEPKLCPgNsuVv3LNlsOZFk7l61xgK/r821sMJ6WFB7fNQeGwzyX1U6pv3rYNBRjxfTtY2w6GUNNWJBebAoKugm0/9qeMUzaqsfLQli70pXR0dl18AH7ZpjoaUJw0GyxyR0F6h2uuwflUqGp4nsvgg+DqEcJYgItZ2YtmGNhUnpbd8J5c1WglpQ83TpeZcHbPhuEUP1Aq5DsA8ZN1PwHPvojUNF/Zr707gODudVHLaV/CBWXfM56jxpEcb0z38P1q9wNahAUcAzuEZt9IwIitLbTDhO80n3YM+Y4qerXBKLklKo3XJPUUHGabohLxZNUaBXu0SA1641KlBS9mhnMvGm1DpVPv8hlMFgEQRcOUI1fDYiwoHC9HsK7bNz9CHRy7WqzYes+SAatWmd7029hcU5G+vPnpnyXVnYx+xy5FlRkp9AUzNT9AlbBDL2Fvr6QHLhpxHvcmWIC5byR2eBL3kq2cHDPDSwRSONl6YmbI/lkbyvRhmu/iSLHh0Ek66eWZExNxYT7jY8Ko43WKDCd5z7DHvlMEAudq9FBVfkh78yySWgcF8IaREwEV418E82aIVLht+XOBLzJPD6YDoef7y/GXIKVsJTGp5HBVlodMM2wqxiITXRpKGqm17P8bQ3FrdluryOl5dnurQAgdzgT+t/JWqEGJBIMhckQKn9aJ8RJ2phAsOMAMfDhA/sbtw=="
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_1211292941324953990",
+            "name": "website_get_case",
+            "content": "{\"action\":\"http://127.0.0.1:9090/circular#get_case\",\"requestId\":\"7270235a-14d5-4ac8-9d19-f012f9ad4dd0:0\",\"status\":\"succeeded\",\"result\":{\"today\":\"2026-12-18\",\"today_text\":\"Fri, 18 Dec, 2026\",\"network\":[{\"shop_id\":\"chipchassis_sp_road\",\"name\":\"Chip & Chassis Repairs\",\"role\":\"repair\",\"area\":\"SP Road\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"chipchassis_sp_road\",\"page_link\":\"http://localhost:9082/\",\"whatsapp_available\":false},{\"shop_id\":\"fixpoint_koramangala\",\"name\":\"FixPoint Laptop Care\",\"role\":\"repair\",\"area\":\"Koramangala\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"fixpoint_koramangala\",\"page_link\":\"http://localhost:9081/\",\"whatsapp_available\":false},{\"shop_id\":\"greenloop_peenya\",\"name\":\"GreenLoop E-Waste\",\"role\":\"recycler\",\"area\":\"Peenya Industrial Area\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"greenloop_peenya\",\"page_link\":\"http://[::1]:9084/\",\"whatsapp_available\":false},{\"shop_id\":\"reparts_sp_road\",\"name\":\"RePart Exchange\",\"role\":\"parts\",\"area\":\"SP Road\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"reparts_sp_road\",\"page_link\":\"http://localhost:9083/\",\"whatsapp_available\":false}],\"issue_keys\":[\"not_charging\",\"battery\",\"screen\",\"keyboard\",\"liquid_damage\",\"no_power\",\"slow_storage\",\"overheating\",\"hinge_body\",\"software\",\"data_recovery\",\"buyback\",\"recycle\"],\"photo_notes\":null,\"latest_decision\":null,\"last_booking\":null,\"join_link\":\"http://127.0.0.1:9090/join/\"}}"
+          }
+        ]
+      },
+      "response": "data: {\"choices\":[{\"delta\":{\"content\":\"I am the CIRCULAR assistant, here to help you\",\"role\":\"assistant\"},\"index\":0}],\"created\":1797592939,\"id\":\"ahcla46iFue-4t4PgLXMkAk\",\"model\":\"models/gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"delta\":{\"content\":\" decide whether to repair, reuse, resell, or recycle a broken laptop with quotes from independent shops in Bengaluru. \\n\\nIf you have a\",\"role\":\"assistant\"},\"index\":0}],\"created\":1797592939,\"id\":\"ahcla46iFue-4t4PgLXMkAk\",\"model\":\"models/gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"delta\":{\"content\":\" laptop you'd like help with, please let me know its brand, rough age, and what's wrong with\",\"role\":\"assistant\"},\"index\":0}],\"created\":1797592939,\"id\":\"ahcla46iFue-4t4PgLXMkAk\",\"model\":\"models/gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"delta\":{\"content\":\" it!\",\"role\":\"assistant\"},\"index\":0}],\"created\":1797592939,\"id\":\"ahcla46iFue-4t4PgLXMkAk\",\"model\":\"models/gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"delta\":{\"extra_content\":{\"google\":{\"thought_signature\":\"EuUDCuIDAVjVB3vVV78KM67iSQR91kb8nAFOW3kuc/2KCnxvpfNh8byQSDkhk/BTcTkSEP1bsLclZn5K95Gl1/UQPJaKZDmaSB1Ff+kUBkskL7qfHJE8kbZhNksleOnHXuRWdbyNjl3OAd8KVKuNJbJtLuokCkuKGS9oNcXfZsMEL8AuOhzvvR7J9R3k9VlLaMrWTYPVOWGKbknh42qBXJFOlUBkILCWnxk84Vik5R/ZMAW2OVBFUG4uo72Xk4jfqMHXMug/q3bo3LDvTYu/0563+dilfmYI08fc+OxoYW1IABRMwkl/vb6KFHpm1DjzKKG5SvnQqzHDnIUINvfAm0ZEXCaXCTvcZW6NkFgm6KIZeAYWik8W4/LA0oiMB9sq6vMPwARg0asdJUIw5gy7nZj9hguyA01djFl2WkZkKo+UZPAShVEnWnzhvrP3/+ne2VqPcNnSwxRj1mR9zbySt7WdZ2UWx1KuOu6iGHGlVZt8qygVt4JCF+AC8CO/J2259Z0a77ZO4znUNn28dbz8OJ+/7/B2iHt9eM8Uc/ssERq0P+Brvx6/iUzh6admgeJP1FP2WDThpG6MR4NlcAirC9z6YqVuZyPSexsLXIoU6C/Nc829la5wu0m0qtn2rm4WrAwgzCp8lJY=\"}},\"role\":\"assistant\"},\"finish_reason\":\"stop\",\"index\":0}],\"created\":1797592939,\"id\":\"ahcla46iFue-4t4PgLXMkAk\",\"model\":\"models/gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\"}\n\ndata: [DONE]\n\n"
+    }
+  ],
+  "ms": 6790
+}

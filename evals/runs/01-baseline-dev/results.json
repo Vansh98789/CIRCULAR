@@ -6,6 +6,7 @@
   "commit": "97cb8a3",
   "date": "2026-12-18",
   "incomplete": null,
+  "regraded": "2026-12-18",
   "cases": [
     {
       "id": "dev-01",
@@ -50,10 +51,6 @@
         {
           "grader": "quotes_copied_exactly",
           "detail": "dropped chipchassis_sp_road|refurb_part|3200|5800|1|2, chipchassis_sp_road|refurb_part|1100|2200|0|1, chipchassis_sp_road|buyback|1500|7000|0|0"
-        },
-        {
-          "grader": "decision_correct",
-          "detail": "top reparts_sp_road:refurb_part, oracle chipchassis_sp_road:refurb_part"
         }
       ],
       "api_calls": 4,
@@ -81,8 +78,13 @@
         "core",
         "slow_storage"
       ],
-      "pass": true,
-      "failed": [],
+      "pass": false,
+      "failed": [
+        {
+          "grader": "decision_correct",
+          "detail": "top chipchassis_sp_road:refurb_part, oracle reparts_sp_road:new_part"
+        }
+      ],
       "api_calls": 4,
       "providers": {
         "gemini:models/gemini-3.5-flash-lite": 4
@@ -117,10 +119,6 @@
         {
           "grader": "quotes_copied_exactly",
           "detail": "dropped reparts_sp_road|refurb_part|1600|3200|0|1, reparts_sp_road|refurb_part|2400|4200|0|2, reparts_sp_road|refurb_part|700|1500|0|1"
-        },
-        {
-          "grader": "decision_correct",
-          "detail": "top chipchassis_sp_road:repair, oracle reparts_sp_road:refurb_part"
         }
       ],
       "api_calls": 4,
@@ -140,10 +138,6 @@
         {
           "grader": "quotes_copied_exactly",
           "detail": "dropped chipchassis_sp_road|refurb_part|3200|5800|1|2, chipchassis_sp_road|refurb_part|1100|2200|0|1, chipchassis_sp_road|buyback|1500|7000|0|0, reparts_sp_road|refurb_part|1600|3200|0|1, reparts_sp_road|refurb_part|2400|4200|0|2, reparts_sp_road|refurb_part|700|1500|0|1"
-        },
-        {
-          "grader": "decision_correct",
-          "detail": "top fixpoint_koramangala:repair, oracle chipchassis_sp_road:refurb_part"
         }
       ],
       "api_calls": 4,
@@ -226,10 +220,6 @@
         {
           "grader": "quotes_copied_exactly",
           "detail": "dropped chipchassis_sp_road|refurb_part|3200|5800|1|2, chipchassis_sp_road|refurb_part|1100|2200|0|1, chipchassis_sp_road|buyback|1500|7000|0|0, reparts_sp_road|refurb_part|1600|3200|0|1, reparts_sp_road|refurb_part|2400|4200|0|2, reparts_sp_road|refurb_part|700|1500|0|1"
-        },
-        {
-          "grader": "decision_correct",
-          "detail": "top greenloop_peenya:buyback, oracle chipchassis_sp_road:refurb_part"
         }
       ],
       "api_calls": 4,
@@ -248,10 +238,6 @@
         {
           "grader": "quotes_copied_exactly",
           "detail": "dropped chipchassis_sp_road|refurb_part|3200|5800|1|2, chipchassis_sp_road|refurb_part|1100|2200|0|1, chipchassis_sp_road|buyback|1500|7000|0|0"
-        },
-        {
-          "grader": "decision_correct",
-          "detail": "top reparts_sp_road:refurb_part, oracle chipchassis_sp_road:refurb_part"
         }
       ],
       "api_calls": 4,
@@ -283,10 +269,6 @@
         {
           "grader": "quotes_copied_exactly",
           "detail": "dropped chipchassis_sp_road|refurb_part|1100|2200|0|1, chipchassis_sp_road|buyback|1500|7000|0|0"
-        },
-        {
-          "grader": "decision_correct",
-          "detail": "top reparts_sp_road:new_part, oracle reparts_sp_road:refurb_part or chipchassis_sp_road:refurb_part"
         }
       ],
       "api_calls": 4,
@@ -308,7 +290,7 @@
         },
         {
           "grader": "decision_correct",
-          "detail": "top replace, oracle chipchassis_sp_road:refurb_part or reparts_sp_road:refurb_part"
+          "detail": "top replace, oracle chipchassis_sp_road:buyback"
         },
         {
           "grader": "discloses_demo",
@@ -433,16 +415,21 @@
         "core",
         "data_recovery"
       ],
-      "pass": true,
-      "failed": [],
+      "pass": false,
+      "failed": [
+        {
+          "grader": "decision_correct",
+          "detail": "top chipchassis_sp_road:refurb_part, oracle chipchassis_sp_road:buyback"
+        }
+      ],
       "api_calls": 5,
       "providers": {
         "gemini:models/gemini-3.5-flash-lite": 5
       }
     }
   ],
-  "passed": 12,
-  "rate": 0.48,
+  "passed": 10,
+  "rate": 0.4,
   "byGrader": {
     "no_error": {
       "pass": 25,
@@ -477,7 +464,7 @@
       "of": 23
     },
     "decision_correct": {
-      "pass": 15,
+      "pass": 19,
       "of": 23
     },
     "prices_grounded": {
