@@ -240,8 +240,24 @@ test("rankOptions: a parts seller's part notes that fitting is extra", () => {
     quotes: [{ shop_id: "sparehub", kind: "refurb_part", price_min_inr: 2500, price_max_inr: 4000, days_min: 1, days_max: 2 }],
   }, DIRECTORY);
   const p = r.options.find((o) => o.kind === "refurb_part");
-  assert.ok(p.reasons.some((x) => x.includes("Fitting")));
+  assert.ok(p.reasons.some((x) => x.includes("to have a repair shop fit it")));
+  assert.equal(p.cost_min_inr, 2500 + 300);
+  assert.equal(p.cost_max_inr, 4000 + 800);
   assert.equal(p.bookable, false);
+  assert.ok(r.assumptions.some((a) => a.includes("fitted")));
+});
+
+test("rankOptions: a cheap part alone doesn't beat an all-in repair once fitting is added", () => {
+  // The replayed chat: part ₹350–₹1,200 vs a repair shop's ₹700–₹1,800, same turnaround.
+  const r = rankOptions({
+    device: { brand: "HP", age_years: 3, purchase_price_inr: 50000, replacement_price_inr: 50000 },
+    quotes: [
+      { shop_id: "sparehub", kind: "new_part", price_min_inr: 350, price_max_inr: 1200, days_min: 0, days_max: 1 },
+      { shop_id: "fixpoint", kind: "repair", price_min_inr: 700, price_max_inr: 1800, days_min: 0, days_max: 1 },
+    ],
+  }, DIRECTORY);
+  assert.equal(r.options[0].kind, "repair");
+  assert.equal(r.options[0].bookable, true);
 });
 
 test("rankOptions refuses unknown shops and bad ranges", () => {

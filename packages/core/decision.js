@@ -15,6 +15,9 @@ export const HALF_RULE = 0.5;
 export const OLD_LAPTOP_YEARS = 7;
 export const WARRANTY_DAYS = { min: 3, max: 14 };
 export const WEIGHTS = { cost: 0.5, time: 0.2, impact: 0.3 };
+// What a repair shop typically charges to fit a part the customer brings. An assumption,
+// shown with every decision that uses it.
+export const FITTING_INR = { min: 300, max: 800 };
 const TIME_SCALE_DAYS = 14;
 
 export const QUOTE_KINDS = ["repair", "refurb_part", "new_part", "buyback", "recycle"];
@@ -129,6 +132,7 @@ export function rankOptions(input, directory) {
   assumptions.push(`A new laptop's footprint is counted as ≈${AVOIDED_CO2E_KG} kg CO2e, the low end of published figures; a repair is credited with the share its extra years defer.`);
 
   const raw = [];
+  let fittingAdded = false;
   for (const q of input.quotes || []) {
     const shop = shops.get(q.shop_id);
     const kind = q.kind;
@@ -143,12 +147,18 @@ export function rankOptions(input, directory) {
         ? `${shop.name} pays ${inrRange(q.price_min_inr, q.price_max_inr)}; you then buy new for about ${inr(replacement)}.`
         : `${shop.name} takes it back free; you then buy new for about ${inr(replacement)}.`);
     }
-    if (kind === "refurb_part" || kind === "new_part") {
-      if (shop.role === "parts") {
-        extra.push("Part price only. Fitting by a repair shop costs extra.");
-      }
+    if ((kind === "refurb_part" || kind === "new_part") && shop.role === "parts") {
+      // A parts seller quotes the part alone. Add fitting, so it compares fairly with a
+      // repair shop's all-in price.
+      costMin += FITTING_INR.min;
+      costMax += FITTING_INR.max;
+      fittingAdded = true;
+      extra.push(`Part ${inrRange(q.price_min_inr, q.price_max_inr)} from ${shop.name}, plus about ${inrRange(FITTING_INR.min, FITTING_INR.max)} to have a repair shop fit it.`);
     }
     raw.push({ kind, shop, costMin, costMax, daysMin: q.days_min, daysMax: q.days_max, label: q.label, extra, quote: q });
+  }
+  if (fittingAdded) {
+    assumptions.push(`A part bought from a parts seller is assumed to cost ${inrRange(FITTING_INR.min, FITTING_INR.max)} more to have fitted at a repair shop.`);
   }
   if (warranty === "likely_covered" || warranty === "possibly_covered") {
     raw.push({
@@ -241,14 +251,21 @@ export function rankOptions(input, directory) {
       ewaste_avoided_kg: impact.ewaste_avoided_kg,
       impact: impact.label,
       score: Math.round(score * 100),
+      exact_score: score,
+      cost_mid_inr: costMid,
       flags,
       reasons,
       bookable: Boolean(o.shop && (o.shop.role === "repair" || o.kind === "buyback" || o.kind === "recycle")),
     };
   });
 
-  options.sort((a, b) => b.score - a.score || a.cost_min_inr - b.cost_min_inr || a.option_id.localeCompare(b.option_id));
-  options.forEach((o, i) => { o.rank = i + 1; });
+  // Rank by the exact score (the shown score is rounded), then the mid-range price.
+  options.sort((a, b) => b.exact_score - a.exact_score || a.cost_mid_inr - b.cost_mid_inr || a.option_id.localeCompare(b.option_id));
+  options.forEach((o, i) => {
+    o.rank = i + 1;
+    delete o.exact_score;
+    delete o.cost_mid_inr;
+  });
   const top = options[0];
   const verdictWord = {
     keep: top.kind === "warranty" ? "Claim the warranty" : "Repair",
