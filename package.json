@@ -8,6 +8,16 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node --test \"tests/*.test.mjs\""
+    "test": "node --test \"tests/*.test.mjs\"",
+    "build": "node tools/build.mjs",
+    "build:prod": "node tools/build.mjs --env prod",
+    "check": "node tools/check.mjs",
+    "check:prod": "node tools/check.mjs --env prod",
+    "verify": "node --test \"tests/*.test.mjs\" && node tools/build.mjs && node tools/check.mjs && node tools/build.mjs --env prod && node tools/check.mjs --env prod",
+    "serve": "node tools/serve.mjs",
+    "check:partners": "node tools/partner-check.mjs",
+    "check:kit": "node tools/kit-e2e.mjs",
+    "sync-template": "node tools/sync-template.mjs",
+    "deploy": "node tools/deploy.mjs"
   }
 }
