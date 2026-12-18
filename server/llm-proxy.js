@@ -16,8 +16,10 @@ export const PROVIDERS = {
     url: "https://generativelanguage.googleapis.com/v1beta/openai",
     keyVar: "GEMINI_API_KEY",
     chatVar: "GEMINI_MODEL",
+    fallbackVar: "GEMINI_FALLBACK_MODELS",
     visionVar: "GEMINI_VISION_MODEL",
     chat: "models/gemini-3.8-flash",
+    fallbacks: [],
     vision: "models/gemini-3.8-flash",
   },
   groq: {
@@ -25,8 +27,11 @@ export const PROVIDERS = {
     url: "https://api.groq.com/openai/v1",
     keyVar: "GROQ_API_KEY",
     chatVar: "GROQ_MODEL",
+    fallbackVar: "GROQ_FALLBACK_MODELS",
     visionVar: "GROQ_VISION_MODEL",
     chat: "openai/gpt-oss-120b",
+    // Tried in turn when the model before is over its rate limit. Each has its own limit.
+    fallbacks: ["openai/gpt-oss-20b", "qwen/qwen3.8-27b"],
     // Groq retired Llama 4 Scout on some accounts; Qwen 3.8 27B reads images.
     vision: "qwen/qwen3.8-27b",
   },
@@ -58,14 +63,19 @@ function list(value) {
 export function readConfig(env) {
   const available = Object.entries(PROVIDERS)
     .filter(([, p]) => String(env[p.keyVar] || "").trim())
-    .map(([id, p]) => ({
-      id,
-      name: p.name,
-      url: p.url,
-      key: String(env[p.keyVar]).trim(),
-      chat: String(env[p.chatVar] || "").trim() || p.chat,
-      vision: String(env[p.visionVar] || "").trim() || p.vision,
-    }));
+    .map(([id, p]) => {
+      const chat = String(env[p.chatVar] || "").trim() || p.chat;
+      const fallbacks = env[p.fallbackVar] !== undefined ? list(env[p.fallbackVar]) : p.fallbacks;
+      return {
+        id,
+        name: p.name,
+        url: p.url,
+        key: String(env[p.keyVar]).trim(),
+        chat,
+        chatModels: [chat, ...fallbacks.filter((m) => m !== chat)],
+        vision: String(env[p.visionVar] || "").trim() || p.vision,
+      };
+    });
   const wanted = String(env.LLM_PROVIDER || "").trim().toLowerCase();
   available.sort((a, b) => Number(b.id === wanted) - Number(a.id === wanted));
   return {
@@ -74,8 +84,12 @@ export function readConfig(env) {
     allowedModels: list(env.ALLOWED_MODELS).length ? list(env.ALLOWED_MODELS) : NETWORK_MODELS,
     dailyLimit: int(env.DAILY_LIMIT, 500),
     perVisitorHourly: int(env.PER_VISITOR_HOURLY, 40),
-    maxTokens: int(env.MAX_TOKENS, 4096),
+    // Providers count max_tokens against tokens-per-minute limits as soon as a request
+    // starts, so a small cap lets more requests through. CIRCULAR's replies are short.
+    maxTokens: int(env.MAX_TOKENS, 1500),
     maxBodyBytes: int(env.MAX_BODY_BYTES, 2_000_000),
+    // Wait at most this long for a rate limit to clear before saying the assistant is busy.
+    maxWaitMs: int(env.MAX_WAIT_MS, 20_000),
   };
 }
 
@@ -123,6 +137,22 @@ export class Limits {
   }
 }
 
+/**
+ * How long a rate-limited provider asks us to wait, from Retry-After or its message,
+ * such as Groq's "Please try again in 17.1675s".
+ */
+export function retryAfterMs(response, detail) {
+  const header = Number(response.headers.get("Retry-After"));
+  if (Number.isFinite(header) && header > 0) return header * 1000;
+  const match = /try again in (?:(\d+)m)?([\d.]+)(ms|s)/i.exec(detail);
+  if (match) {
+    const minutes = Number(match[1] || 0);
+    const value = Number(match[2]);
+    return minutes * 60_000 + (match[3] === "ms" ? value : value * 1000);
+  }
+  return 60_000;
+}
+
 function hasImage(messages) {
   return messages.some((m) => Array.isArray(m?.content) && m.content.some((part) => part?.type === "image_url"));
 }
@@ -138,7 +168,10 @@ export function createProxy(env, options = {}) {
   const config = readConfig(env);
   const doFetch = options.fetch || ((...args) => fetch(...args));
   const log = options.log || ((...args) => console.error(...args));
+  const sleep = options.sleep || ((ms) => new Promise((resolve) => setTimeout(resolve, ms)));
   const limits = new Limits(config.dailyLimit, config.perVisitorHourly, options.now);
+  const warnedKeys = new Set();
+  const badModels = new Set();
 
   function cors(origin) {
     const headers = new Headers({ Vary: "Origin" });
@@ -216,34 +249,89 @@ export function createProxy(env, options = {}) {
 
     const vision = hasImage(body.messages);
     const maxTokens = Math.min(int(body.max_tokens, config.maxTokens), config.maxTokens);
-    let last = null;
+    // Every provider and model to try, in order. Each model has its own rate limit, so
+    // when one is over its limit the next often still has room.
+    const attempts = [];
     for (const provider of config.providers) {
-      const upstreamBody = { ...body, model: vision ? provider.vision : provider.chat, max_tokens: maxTokens };
-      delete upstreamBody.max_completion_tokens;
-      let response;
-      try {
-        response = await forward(provider, upstreamBody);
-      } catch (error) {
-        log(`circular-proxy: ${provider.id} unreachable: ${error.message}`);
-        last = { status: 502 };
-        continue;
+      for (const model of vision ? [provider.vision] : provider.chatModels) {
+        if (!badModels.has(`${provider.id}:${model}`)) attempts.push({ provider, model });
       }
-      if (response.ok) {
-        const headers = cors(origin);
-        headers.set("Content-Type", response.headers.get("Content-Type") || "text/event-stream");
-        headers.set("Cache-Control", "no-store");
-        headers.set("X-Circular-Provider", provider.id);
-        return new Response(response.body, { status: response.status, headers });
-      }
-      const detail = (await response.text().catch(() => "")).slice(0, 500);
-      log(`circular-proxy: ${provider.id} answered ${response.status}: ${detail}`);
-      last = { status: response.status };
-      // Busy, down, or this provider refused our key (401/403): try the next provider.
-      // Anything else is about the request itself, and another provider would refuse it too.
-      if (![401, 402, 403, 429].includes(response.status) && response.status < 500) break;
     }
-    const status = last && last.status >= 400 && last.status < 500 && last.status !== 429 ? 400 : 503;
-    return text(status, status === 400 ? "The assistant couldn't handle that request. Please rephrase it or start a new chat." : BUSY, origin);
+    let rejected = false;
+    let soonest = Infinity;
+    let retryable = null;
+    for (const attempt of attempts) {
+      const result = await tryOnce(attempt, body, maxTokens, origin);
+      if (result.response) return result.response;
+      if (result.kind === "request") {
+        rejected = true;
+        break;
+      }
+      if (result.kind === "rate" && !retryable) retryable = attempt;
+      if (result.kind === "rate") soonest = Math.min(soonest, result.waitMs);
+    }
+    // All busy, but one frees up within seconds: wait once and try it again.
+    if (!rejected && retryable && soonest <= config.maxWaitMs) {
+      await sleep(soonest + 250);
+      const result = await tryOnce(retryable, body, maxTokens, origin);
+      if (result.response) return result.response;
+    }
+    return rejected
+      ? text(400, "The assistant couldn't handle that request. Please rephrase it or start a new chat.", origin)
+      : text(503, BUSY, origin);
+  }
+
+  /**
+   * Send one request to one provider and model.
+   *
+   * :return: {response} on success, else {kind: "rate", waitMs} for a rate limit,
+   *   "key" when the provider refused our key, "down", or "request" when the request
+   *   itself was refused and no other provider should be tried.
+   */
+  async function tryOnce({ provider, model }, body, maxTokens, origin) {
+    const upstreamBody = { ...body, model, max_tokens: maxTokens };
+    delete upstreamBody.max_completion_tokens;
+    // gpt-oss models think before they answer. Low effort keeps replies inside max_tokens
+    // and leaves room in the provider's tokens-per-minute limit.
+    if (/gpt-oss/.test(model) && upstreamBody.reasoning_effort === undefined) {
+      upstreamBody.reasoning_effort = "low";
+    }
+    let response;
+    try {
+      response = await forward(provider, upstreamBody);
+    } catch (error) {
+      log(`circular-proxy: ${provider.id} ${model} unreachable: ${error.message}`);
+      return { kind: "down" };
+    }
+    if (response.ok) {
+      const headers = cors(origin);
+      headers.set("Content-Type", response.headers.get("Content-Type") || "text/event-stream");
+      headers.set("Cache-Control", "no-store");
+      headers.set("X-Circular-Provider", provider.id);
+      headers.set("X-Circular-Model", model);
+      return { response: new Response(response.body, { status: response.status, headers }) };
+    }
+    const detail = (await response.text().catch(() => "")).slice(0, 500);
+    if (response.status === 429) {
+      const waitMs = retryAfterMs(response, detail);
+      log(`circular-proxy: ${provider.id} ${model} is rate limited, free again in ${Math.round(waitMs / 1000)}s.`);
+      return { kind: "rate", waitMs };
+    }
+    if ([401, 402, 403].includes(response.status)) {
+      if (!warnedKeys.has(provider.id)) {
+        warnedKeys.add(provider.id);
+        log(`circular-proxy: ${provider.name} refused CIRCULAR's key (${response.status}). Check ${PROVIDERS[provider.id].keyVar}. ${detail.replace(/\s+/g, " ").slice(0, 240)}`);
+      }
+      return { kind: "key" };
+    }
+    if (response.status === 404 || /model.*(not found|does not exist|decommissioned)/i.test(detail)) {
+      // A retired or unknown model: skip it from now on, and try the next one.
+      badModels.add(`${provider.id}:${model}`);
+      log(`circular-proxy: ${provider.id} has no model ${model}; skipping it. ${detail.slice(0, 160)}`);
+      return { kind: "down" };
+    }
+    log(`circular-proxy: ${provider.id} ${model} answered ${response.status}: ${detail}`);
+    return response.status >= 500 ? { kind: "down" } : { kind: "request" };
   }
 
   return { config, handle };

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { createProxy, Limits, readConfig } from "../server/llm-proxy.js";
+import { createProxy, Limits, readConfig, retryAfterMs } from "../server/llm-proxy.js";
 
 const ORIGIN = "https://circular.example";
 const ENV = { GEMINI_API_KEY: "g-key", GROQ_API_KEY: "q-key", LLM_PROVIDER: "gemini", ALLOWED_ORIGINS: `${ORIGIN},https://shop.example` };
@@ -35,7 +35,60 @@ test("forwards with the site's key, never the browser's, and streams back", asyn
   assert.equal(res.headers.get("Access-Control-Allow-Origin"), ORIGIN);
   assert.equal(fetch.calls[0].init.headers.Authorization, "Bearer g-key");
   assert.match(fetch.calls[0].url, /generativelanguage/);
-  assert.equal(fetch.calls[0].body.max_tokens, 4096);
+  assert.equal(fetch.calls[0].body.max_tokens, 1500);
+});
+
+const GROQ_FIRST = { ...ENV, LLM_PROVIDER: "groq" };
+const LIMITED = { status: 429, body: '{"error":{"message":"Rate limit reached ... Please try again in 3.5s."}}', type: "application/json" };
+
+test("a rate-limited model falls back to the provider's next model", async () => {
+  const fetch = fakeFetch([LIMITED, { status: 200, body: "data: small\n\n" }]);
+  const proxy = createProxy(GROQ_FIRST, { fetch, log: () => {}, sleep: async () => {} });
+  const res = await proxy.handle(req());
+  assert.equal(res.status, 200);
+  assert.deepEqual(fetch.calls.map((c) => c.body.model), ["openai/gpt-oss-120b", "openai/gpt-oss-20b"]);
+  assert.equal(res.headers.get("X-Circular-Model"), "openai/gpt-oss-20b");
+  assert.equal(fetch.calls[0].body.reasoning_effort, "low");
+});
+
+test("when everything is busy, it waits for the soonest limit to clear and retries once", async () => {
+  const waits = [];
+  // Three Groq models limited, Gemini refuses the key, then the first Groq model is free.
+  const fetch = fakeFetch([LIMITED, LIMITED, LIMITED, { status: 403, body: "API_KEY_SERVICE_BLOCKED" }, { status: 200, body: "data: ok\n\n" }]);
+  const proxy = createProxy(GROQ_FIRST, { fetch, log: () => {}, sleep: async (ms) => waits.push(ms) });
+  const res = await proxy.handle(req());
+  assert.equal(res.status, 200);
+  assert.equal(waits.length, 1);
+  assert.ok(waits[0] >= 3500 && waits[0] < 5000, String(waits[0]));
+  assert.equal(fetch.calls.at(-1).body.model, "openai/gpt-oss-120b");
+});
+
+test("busy providers and a refused key say busy, not 'couldn't handle'", async () => {
+  const long = { status: 429, body: "Please try again in 2m10s.", type: "application/json" };
+  const logs = [];
+  const fetch = fakeFetch([long, long, long, { status: 403, body: "API_KEY_SERVICE_BLOCKED" }]);
+  const proxy = createProxy(GROQ_FIRST, { fetch, log: (m) => logs.push(m), sleep: async () => assert.fail("must not wait 2 minutes") });
+  const res = await proxy.handle(req());
+  assert.equal(res.status, 503);
+  assert.match(await res.text(), /busy/);
+  assert.ok(logs.some((l) => /refused CIRCULAR's key.*GEMINI_API_KEY/.test(l)));
+});
+
+test("a retired model is skipped from then on", async () => {
+  const fetch = fakeFetch([{ status: 404, body: "The model `openai/gpt-oss-120b` does not exist" }, { status: 200 }, { status: 200 }]);
+  const proxy = createProxy(GROQ_FIRST, { fetch, log: () => {} });
+  await proxy.handle(req(), "a");
+  await proxy.handle(req(), "b");
+  assert.deepEqual(fetch.calls.map((c) => c.body.model), ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "openai/gpt-oss-20b"]);
+});
+
+test("reads Groq's and standard retry hints", () => {
+  const r = (h = {}) => new Response("", { headers: h });
+  assert.equal(retryAfterMs(r(), "Please try again in 17.1675s."), 17167.5);
+  assert.equal(retryAfterMs(r(), "try again in 1m2.5s"), 62500);
+  assert.equal(retryAfterMs(r(), "try again in 450ms"), 450);
+  assert.equal(retryAfterMs(r({ "Retry-After": "7" }), ""), 7000);
+  assert.equal(retryAfterMs(r(), "slow down"), 60000);
 });
 
 test("refuses other origins and other models", async () => {
@@ -57,6 +110,7 @@ test("answers the CORS preflight only for allowed origins", async () => {
 
 test("falls back to the second provider when the first is busy", async () => {
   const fetch = fakeFetch([{ status: 429, body: "slow down" }, { status: 200, body: "data: groq\n\n" }]);
+  // Gemini has no fallback models, so the next attempt is Groq's first model.
   const proxy = createProxy(ENV, { fetch, log: () => {} });
   const res = await proxy.handle(req());
   assert.equal(res.status, 200);
