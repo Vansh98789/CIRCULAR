@@ -6,6 +6,7 @@
 
 import { impactOf, remainingYears, SOURCES, AVOIDED_CO2E_KG, EXPECTED_LIFE_YEARS } from "./impact.js";
 import { inr, inrRange, daysRange } from "./shop-schema.js";
+import { mergeQuotes } from "./quote-lines.js";
 
 // Assumptions, shown in the decision view next to the result.
 export const DEFAULT_NEW_LAPTOP_INR = 45000;
@@ -110,7 +111,12 @@ function refuse(input, shops) {
  * :param directory: The network's shops, [{shop_id, name, role, data_status}].
  * :return: {ok: true, verdict, options, assumptions, sources} or {ok: false, field, reason}.
  */
-export function rankOptions(input, directory) {
+export function rankOptions(rawInput, directory) {
+  // Quotes come from the shops' replies, read in code (quote_text), plus any the caller
+  // listed. Reading them in code means a model never copies a price by hand.
+  const input = rawInput && typeof rawInput === "object"
+    ? { ...rawInput, quotes: mergeQuotes(rawInput.quotes, rawInput.quote_text) }
+    : rawInput;
   const shops = new Map((directory || []).map((s) => [s.shop_id, s]));
   const refusal = refuse(input, shops);
   if (refusal) return refusal;

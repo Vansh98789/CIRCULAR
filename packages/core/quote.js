@@ -140,8 +140,11 @@ export function quoteRepair(profile, request) {
   if (!matching.length) {
     // A shop that cannot do this job can still point to what it does, such as a
     // refurbished part for a related issue, a buyback, or e-waste take-back.
+    // Only alternatives that still help with this laptop: a part for the same problem
+    // (for another brand or condition), or selling it or taking it back. Never parts for
+    // a different problem, such as a refurbished screen for a battery fault.
     const alternatives = profile.offers
-      .filter((o) => ["refurb_part", "buyback", "recycle"].includes(o.kind))
+      .filter((o) => o.kind === "buyback" || o.kind === "recycle" || (o.issue === issue && ["refurb_part", "new_part"].includes(o.kind)))
       .slice(0, 3)
       .map((o) => quoteLine(o));
     return {

@@ -107,6 +107,22 @@ test("quoteRepair declines an unlisted issue and offers alternatives", () => {
   assert.equal(q.alternatives[0].kind, "buyback");
 });
 
+test("quoteRepair never offers a part for a different problem as an alternative", () => {
+  // Found by the eval (docs/evals/01-failure-analysis.md, root cause A): a shop that
+  // can't fix a battery offered its refurbished screens.
+  const { profile } = validateShop({
+    ...SHOP,
+    offers: [
+      { issue: "screen", kind: "refurb_part", priceMin: 3000, priceMax: 5000, daysMin: 1, daysMax: 2, partCondition: "refurbished" },
+      { issue: "keyboard", kind: "refurb_part", priceMin: 900, priceMax: 1500, daysMin: 0, daysMax: 1, partCondition: "refurbished" },
+      { issue: "buyback", kind: "buyback", priceMin: 1500, priceMax: 7000, daysMin: 0, daysMax: 0 },
+    ],
+  });
+  const q = quoteRepair(profile, { issue: "battery" });
+  assert.equal(q.status, "declined");
+  assert.deepEqual(q.alternatives.map((a) => a.kind), ["buyback"]);
+});
+
 test("quoteRepair declines a brand the shop does not service", () => {
   const { profile } = validateShop(SHOP);
   const q = quoteRepair(profile, { issue: "screen", brand: "Apple" });
@@ -266,6 +282,25 @@ test("rankOptions refuses unknown shops and bad ranges", () => {
   assert.equal(rankOptions({ ...base, quotes: [{ shop_id: "fixpoint", kind: "repair", price_min_inr: 9, price_max_inr: 2, days_min: 0, days_max: 1 }] }, DIRECTORY).field, "quotes.0");
   assert.equal(rankOptions({ device: { brand: "HP", age_years: -1 } }, DIRECTORY).field, "device.age_years");
   assert.equal(rankOptions({ ...base, warranty_likely: "maybe" }, DIRECTORY).field, "warranty_likely");
+});
+
+test("rankOptions reads quotes from the shops' replies, so nothing is copied by hand", () => {
+  const replies = [
+    "QUOTE shop_id=fixpoint kind=repair offer=not_charging_repair price_min=800 price_max=2500 days_min=0 days_max=1 part=new\nRepairs carry a 90-day warranty.",
+    "DECLINED shop_id=sparehub reason=no such service\nQUOTE shop_id=greencycle kind=recycle offer=recycle_recycle price_min=0 price_max=500 days_min=0 days_max=1 part=none",
+  ].join("\n\n");
+  const fromText = rankOptions({ device: { brand: "HP", age_years: 3, purchase_price_inr: 55000 }, quote_text: replies }, DIRECTORY);
+  const listed = rankOptions({
+    device: { brand: "HP", age_years: 3, purchase_price_inr: 55000 },
+    quotes: [
+      { shop_id: "fixpoint", kind: "repair", price_min_inr: 800, price_max_inr: 2500, days_min: 0, days_max: 1 },
+      { shop_id: "greencycle", kind: "recycle", price_min_inr: 0, price_max_inr: 500, days_min: 0, days_max: 1 },
+    ],
+  }, DIRECTORY);
+  assert.deepEqual(fromText.options.map((o) => o.option_id), listed.options.map((o) => o.option_id));
+  // A quote both listed and in the text counts once.
+  const both = rankOptions({ device: { brand: "HP", age_years: 3 }, quote_text: replies, quotes: [{ shop_id: "fixpoint", kind: "repair", price_min_inr: 800, price_max_inr: 2500, days_min: 0, days_max: 1 }] }, DIRECTORY);
+  assert.equal(both.options.filter((o) => o.kind === "repair").length, 1);
 });
 
 test("rankOptions is deterministic", () => {
