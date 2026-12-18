@@ -1,0 +1,46 @@
+# Eval changelog
+
+Every change to the product, the prompt, the graders or the datasets, with the run that
+motivated it. Scores are the re-graded numbers (final graders) unless noted.
+
+## Run 04 (dev, partial: 15/17, stopped by the daily quota)
+
+- **Code:** `mergeQuotes` ignores a hand-typed `quotes` list when shop replies are given, and
+  `quotes` is removed from the tool, so a mis-copied number can't reach the ranking (run 03,
+  dev-21).
+- **Tool descriptions:** `quote_text` must include DECLINED replies, which can carry buyback
+  offers (run 03, dev-25). `purchase_price_inr` must be passed whenever the visitor gave a
+  price (run 03, dev-13). `get_case` restates the exact-issue-key rule (run 03, dev-05).
+- **Grader:** `few_questions` ignores one- and two-word headings like "Why?" (run 03, dev-18,
+  a false failure).
+
+## Run 03 (dev: 21/25)
+
+- **Code (proxy):** fetch whole replies instead of a stream, check each has text or a tool
+  call, retry empty or broken ones on the next model, then stream the checked reply to the
+  page with token usage. Run 02's dev-05 reply had broken off after "**Verdict".
+- **Code:** `rankOptions` returns `demo_note`, the sentence to repeat when demo shops are quoted.
+- **Prompt:** the recycler's line in the partner list says `always issue=buyback`.
+- **Grader:** amounts with digit groups split by no-break spaces ("₹36 000") are read
+  correctly (run 02, dev-25, a false failure). Runs 01 and 02 re-graded.
+
+## Run 02 (dev: 22/25)
+
+- **Code:** `quoteRepair` offers as alternatives only parts for the same problem, plus buyback
+  and take-back (root cause A, 10 baseline cases). Regression test added.
+- **Code:** `rank_options` takes `quote_text`, the shops' replies pasted unchanged, and
+  parses the QUOTE lines itself (root cause C).
+- **Prompt:** exact issue keys from `get_case`, recycler gets `buyback`, ask every shop also
+  to sell or recycle, contact no site before knowing the brand (root causes B, D, E).
+- **Oracle:** shares `quoteRepair`, so it was fixed by the same change. Run 01 re-graded:
+  12/25 became 10/25, because two "passes" had recommended a refurbished screen for an SSD
+  upgrade and a dead hard drive.
+
+## Run 01, baseline (dev: 10/25)
+
+- The site as it was. 25 dev cases, scripted shops, Gemini Flash-Lite first.
+
+## Datasets
+
+- 2026-12-18: `dev.jsonl` and `test.jsonl` created, 25 cases each. `test.jsonl` frozen
+  (sha256 `715893b188bc…`).

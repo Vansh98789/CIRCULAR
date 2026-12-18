@@ -106,8 +106,22 @@ origin.
 - Carbon figures are estimates with sources (Dell product carbon footprint reports) and
   stated assumptions. They are shown with every decision.
 
+## Evaluation
+
+CIRCULAR is evaluated on real conversations, in a real browser, on real models, and graded
+by code against the shops' own data: [evals/README.md](evals/README.md).
+
+| | |
+| --- | --- |
+| Dev pass rate | 40% baseline to 88% after tuning ([runs](docs/evals/05-run-and-tune.md)) |
+| Biggest finding | A bug in our own quote code behind 10 of 15 baseline failures ([analysis](docs/evals/01-failure-analysis.md)) |
+| Grading | 13 rule-based graders, no LLM judge, each tested against its own mistake |
+| Guard | CI gate at 85% on a SHA-256-frozen test set |
+| Monitoring | p50 1.7 s / p95 6.5 s per model call, every attempt logged without content |
+
 ## Docs
 
+- [Evaluation](evals/README.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Deploy](docs/DEPLOY.md)
 - [Onboard shops with a coding agent](docs/ONBOARD_WITH_A_CODING_AGENT.md)
