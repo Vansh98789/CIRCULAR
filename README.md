@@ -1,55 +1,107 @@
 # CIRCULAR
 
-**The open repair-and-reuse network for India. Give every broken product a second chance.**
+**The open repair-and-reuse network for India. Give every broken laptop a second chance.**
 
 A broken laptop goes in, and a ranked, explainable decision comes out: repair, reuse,
 resell or recycle. The answer is assembled from independently hosted shop sites that
 never agreed to work together. They are connected only through the
-[Open Agentic Web](https://github.com/cognizant-ai-labs/agentic-web) spec.
+[Open Agentic Web](https://github.com/cognizant-ai-labs/agentic-web) spec. A repair shop
+with no website can join from a phone with the **Join CIRCULAR** kit.
 
-A one-person repair shop with no website can join from a phone using the
-**Join CIRCULAR** starter kit.
+Built for the Open Agentic Web Challenge.
 
-Built for the Open Agentic Web Challenge (Devpost).
+## What's in it
 
-> Status: work in progress. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the plan
-> and [docs/STATUS.md](docs/STATUS.md) for what is done.
+| Part | Folder | What it does |
+| --- | --- | --- |
+| CIRCULAR front site | `sites/front/` | The visitor describes a laptop (optionally a photo). The assistant checks warranty guidance, asks each shop site for a quote after a consent card, ranks the options with plain code and opens a pre-filled WhatsApp booking after a confirmation. |
+| Shop site template | `templates/shop/` | One open agentic website per shop: services and price ranges, an estimate form, WhatsApp booking, its own assistant, and an action bridge that shares its quote with other agent sites. |
+| Join CIRCULAR kit | `sites/front/join/` | A mobile form that generates a shop's complete site as a zip, in the browser, ready for Netlify, Cloudflare Pages or GitHub Pages. |
+| Decision engine | `packages/core/` | Quotes, warranty rules, carbon figures, ranking and WhatsApp links. Plain, tested code. |
+| Site generator | `packages/sitegen/` | Writes each site's agent files, byte for byte as the spec repo's `build_network.mjs` would. Runs in Node and in the browser. |
+| Seed network | `data/shops/` | Four Bengaluru sites: two repair shops, a parts seller, a recycler. All labelled **demo data**. |
 
-## Two parts
+## How a request flows
 
-1. **CIRCULAR front site.** The visitor describes a broken laptop. The front agent asks a
-   couple of questions, shows a consent card for each shop site it will contact, and
-   returns a ranked decision with its reasoning. Booking opens a pre-filled WhatsApp
-   message after an explicit confirmation.
-2. **Join CIRCULAR starter kit.** A mobile-first form where a shop owner enters shop
-   name, area, services, price ranges, hours and WhatsApp number. It generates a small
-   static open agentic website that can be hosted free on GitHub Pages, Netlify or
-   Cloudflare Pages.
+1. The visitor says, for example, "My 3-year-old HP won't charge."
+2. The CIRCULAR agent asks for anything missing (age, damage), and calls `check_warranty`.
+3. A consent card appears for each shop site. Nothing is sent until the visitor agrees.
+4. Each shop's network runs in the visitor's browser on the visitor's key. It reads its own
+   price ranges through its action bridge and replies with `QUOTE` lines. A shop that
+   doesn't do the job declines and offers alternatives, such as a refurbished part or buyback.
+5. `rank_options` ranks every option by cost per year of use (50%), time (20%) and carbon
+   (30%), and marks down repairs that cost more than half a new laptop, more than the
+   laptop is worth, or that may void a warranty. The page shows the ranking, its reasons,
+   its assumptions and its sources.
+6. To book, the visitor confirms a dialog that shows the exact message. WhatsApp opens with
+   it, and the visitor sends it themselves.
 
 ## How it follows the spec
 
-- Every participant is an open agentic website: a public `agent-manifest.json`, a
-  `<network>.network.json`, the browser runtime, a chat UI and a model/key settings panel.
-- Cross-site calls use `tools` and `allowed_peers`, with a consent card before anything
-  is sent. Partners see only the request text.
-- No server. The visitor's own LLM key pays for model calls.
-- The booking write is marked `irreversible` and needs a browser confirmation.
+- Every site publishes `agent-manifest.json`, `<network>.network.json`, `links.json`,
+  discovery files and `bridge/`, and runs the reference browser runtime (`vendor/runtime/`,
+  copied unchanged).
+- The visitor picks the model and key in **AI model settings**. The default is Google AI
+  Studio (free tier). Groq, OpenRouter, Otari, OpenAI and Anthropic also work.
+- The front site lists each shop's network URL in its agent's `tools` and each origin in
+  `allowed_peers`. Partners see only the request text, never the chat or the key.
+- Bookings are `irreversible` actions with a browser confirmation.
+- CIRCULAR's own network is callable: its bridge shares `get_case`, `check_warranty` and
+  `rank_options` with any site.
 
-## Requirements
+Checked results (local, no real model key): all five sites **PASS** the Stage 1
+conformance check (`conformance/check_site.mjs`), with only the expected `S2 site.https`
+warning for local http. All pass `build_network.mjs --check` and `check_partner.mjs`.
 
-- Node.js 22 or newer
-- A clone of [cognizant-ai-labs/agentic-web](https://github.com/cognizant-ai-labs/agentic-web)
-  next to this repo (used for `build_network.mjs`, `check_partner.mjs` and
-  `conformance/check_site.mjs`). Point `AGENTIC_WEB_DIR` at it if it lives elsewhere.
+## Run it locally
+
+Needs Node.js 22+ and a clone of
+[cognizant-ai-labs/agentic-web](https://github.com/cognizant-ai-labs/agentic-web) next to
+this repo (or set `AGENTIC_WEB_DIR`). It provides the build, partner and conformance checks.
+
+```shell
+npm test               # unit tests
+npm run build          # build every site into dist/local/
+npm run check          # build_network.mjs --check on every site
+npm run serve          # serve each site on its own origin
+```
+
+Then open http://127.0.0.1:8090/ (CIRCULAR) and http://127.0.0.1:8090/join/ (the kit).
+Shops run on `localhost:8081`–`8083` and `[::1]:8084`. With the servers running:
+
+```shell
+npm run check:partners # check_partner.mjs on every site
+npm run check:kit      # a kit-made zip passes build_network.mjs --check
+```
+
+On `localhost` the runtime keeps your key in a cookie other local pages can read, so use a
+key with a spending limit, and delete the saved setup afterwards.
+
+## Deploy
+
+See [docs/DEPLOY.md](docs/DEPLOY.md). Each site gets its own Cloudflare Pages project and
+origin.
 
 ## What is real and what is simulated
 
-This project labels its data. Shop sites carry a `dataStatus` of `real` (the owner
-supplied and approved the data) or `demo` (illustrative data, shown with a visible
-"Demo data" label). Prices are always ranges and the final step is always confirmed with
-the shop on WhatsApp.
+- Every site is a real, separately served open agentic website.
+- The four seed shops are **demo data**: illustrative names, prices and hours, no real
+  WhatsApp number. Their pages and every answer say so. A booking with a demo shop opens
+  WhatsApp with no recipient.
+- Prices are always ranges, and the final step is always confirming with the shop.
+- Warranty answers are rules-based guidance with a link to the brand's own warranty page.
+- Carbon figures are estimates with sources (Dell product carbon footprint reports) and
+  stated assumptions. They are shown with every decision.
+
+## Docs
+
+- [Architecture](docs/ARCHITECTURE.md)
+- [Deploy](docs/DEPLOY.md)
+- [Onboard shops with a coding agent](docs/ONBOARD_WITH_A_CODING_AGENT.md)
+- [Submission draft and demo script](docs/SUBMISSION.md)
 
 ## License
 
 The browser runtime in `vendor/runtime/` is copied unchanged from the agentic-web repo
-(Apache 2.0, see `vendor/runtime/LICENSE.txt`).
+(Apache 2.0, see `vendor/runtime/LICENSE.txt`). The rest of the project's license is
+the author's choice and is not set yet.
