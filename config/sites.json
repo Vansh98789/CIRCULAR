@@ -3,7 +3,7 @@
   "front": "front",
   "envs": {
     "local": {
-      "front": "http://127.0.0.1:8080",
+      "front": "http://127.0.0.1:8090",
       "fixpoint_koramangala": "http://localhost:8081",
       "chipchassis_sp_road": "http://localhost:8082",
       "reparts_sp_road": "http://localhost:8083",
