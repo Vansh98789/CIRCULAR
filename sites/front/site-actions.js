@@ -1,7 +1,7 @@
 // Registers the CIRCULAR front site's operations with the agent runtime.
 import { App } from "./front-page.js";
 import { DAMAGE_TYPES } from "./packages/core/warranty.js";
-import { QUOTE_KINDS, WARRANTY_LIKELY } from "./packages/core/decision.js";
+import { WARRANTY_LIKELY } from "./packages/core/decision.js";
 
 // Shared with bridge/bridge-actions.js, so both sides take the same input.
 export const WARRANTY_SCHEMA = {
@@ -23,7 +23,7 @@ export function rankSchema(shopIds) {
     additionalProperties: false,
     required: ["device", "quote_text"],
     properties: {
-      quote_text: { type: "string", maxLength: 8000, description: "Every site's reply, pasted unchanged, one after another. The site reads the QUOTE lines itself, so never retype or summarize them." },
+      quote_text: { type: "string", maxLength: 8000, description: "Every site's whole reply, pasted unchanged one after another, DECLINED replies too: they can carry buyback or part offers. The site reads the QUOTE lines itself, so never retype, shorten or summarize them." },
       problem: { type: "string", maxLength: 120, description: "What is wrong, in the visitor's words, such as Won't charge." },
       device: {
         type: "object",
@@ -32,30 +32,11 @@ export function rankSchema(shopIds) {
         properties: {
           brand: { type: "string", maxLength: 24, description: "The laptop brand." },
           age_years: { type: "number", minimum: 0, maximum: 30, description: "Age in years, from the visitor." },
-          purchase_price_inr: { type: "integer", minimum: 5000, maximum: 1000000, description: "What it cost new, in rupees, only if the visitor said." },
+          purchase_price_inr: { type: "integer", minimum: 5000, maximum: 1000000, description: "What it cost new, in rupees. Always include it when the visitor gave a price anywhere in the chat; leave it out otherwise." },
           replacement_price_inr: { type: "integer", minimum: 5000, maximum: 1000000, description: "What a replacement would cost, only if the visitor said." },
         },
       },
       warranty_likely: { type: "string", enum: WARRANTY_LIKELY, description: "The likely field from website_check_warranty." },
-      quotes: {
-        type: "array",
-        maxItems: 24,
-        description: "Optional. Leave it out: quote_text already carries every quote.",
-        items: {
-          type: "object",
-          additionalProperties: false,
-          required: ["shop_id", "kind", "price_min_inr", "price_max_inr", "days_min", "days_max"],
-          properties: {
-            shop_id: { type: "string", enum: shopIds, description: "shop_id from the QUOTE line." },
-            kind: { type: "string", enum: QUOTE_KINDS, description: "kind from the QUOTE line." },
-            label: { type: "string", maxLength: 80, description: "What the service is, in a few words." },
-            price_min_inr: { type: "integer", minimum: 0, maximum: 1000000, description: "price_min from the QUOTE line." },
-            price_max_inr: { type: "integer", minimum: 0, maximum: 1000000, description: "price_max from the QUOTE line." },
-            days_min: { type: "integer", minimum: 0, maximum: 60, description: "days_min from the QUOTE line." },
-            days_max: { type: "integer", minimum: 0, maximum: 60, description: "days_max from the QUOTE line." },
-          },
-        },
-      },
     },
   };
 }
@@ -73,7 +54,7 @@ class SiteActions {
   static caseAction() {
     return {
       name: "get_case",
-      description: "Read the case: today's date, the CIRCULAR network's sites (shop_id, name, role, area, data_status, partner_tool, page_link), the issue keys, photo notes the visitor added, the latest decision and the last booking. Call it first in each turn. Changes nothing.",
+      description: "Read the case: today's date, the CIRCULAR network's sites (shop_id, name, role, area, data_status, partner_tool, page_link), issue_keys, photo notes the visitor added, the latest decision and the last booking. Call it first in each turn. Each site request's issue= must be exactly one of issue_keys, the same for every repair shop and parts seller; the recycler always gets issue=buyback. Changes nothing.",
       effect: "read",
       inputSchema: { type: "object", properties: {}, additionalProperties: false },
       execute: () => App.page.getState(),
