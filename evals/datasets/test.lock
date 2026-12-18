@@ -1,0 +1,6 @@
+{
+  "dataset": "test.jsonl",
+  "cases": 25,
+  "sha256": "715893b188bc6e98875be80f3ffa0116a24aacf65d2b0cea4faa90f0c8c34ca9",
+  "frozen": "2026-12-18"
+}
