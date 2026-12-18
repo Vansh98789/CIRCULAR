@@ -1,0 +1,39 @@
+# Runs on every push and pull request. No model calls and no secrets: everything here is
+# deterministic, so a red check always means a real problem.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    name: Unit tests, datasets, eval gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Unit tests (core, proxy, site generator, graders)
+        run: npm test
+      - name: Datasets are valid and the frozen test set is unchanged
+        run: node evals/dataset.mjs
+      - name: Eval gate (re-grades the committed test run, no model calls)
+        run: node evals/gate.mjs --set test --min 0.85
+
+  sites:
+    name: Every site passes the spec repo's build check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Get the Open Agentic Web spec repo (build and check scripts)
+        run: git clone --depth 1 https://github.com/cognizant-ai-labs/agentic-web.git ../agentic-web
+      - name: Build and check local sites
+        run: npm run build && npm run check
+      - name: Build and check production sites
+        run: npm run build:prod && npm run check:prod

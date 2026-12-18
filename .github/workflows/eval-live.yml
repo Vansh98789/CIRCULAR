@@ -1,0 +1,43 @@
+# Runs the frozen test set on real models. Manual, or weekly, because it spends model
+# quota. Needs the repository secret GEMINI_API_KEY (and optionally GROQ_API_KEY).
+name: Live eval
+
+on:
+  workflow_dispatch:
+    inputs:
+      set:
+        description: "Dataset (dev or test)"
+        default: test
+      min:
+        description: "Pass rate needed"
+        default: "0.85"
+  schedule:
+    - cron: "30 2 * * 1"
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Get the Open Agentic Web spec repo
+        run: git clone --depth 1 https://github.com/cognizant-ai-labs/agentic-web.git ../agentic-web
+      - name: Run the eval in headless Chrome
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          LLM_PROVIDER: gemini
+          CHROME: /usr/bin/google-chrome
+        run: node evals/run.mjs --set ${{ inputs.set || 'test' }} --name ci-${{ github.run_id }}
+      - name: Gate
+        run: |
+          node -e "const r=require('./evals/runs/ci-${{ github.run_id }}/results.json'); const min=Number('${{ inputs.min || '0.85' }}'); console.log(r.passed+'/'+r.cases.length); if (r.incomplete || r.rate < min) { console.log('FAIL: '+(r.incomplete||('under '+min))); process.exit(1); }"
+      - name: Keep the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-${{ github.run_id }}
+          path: evals/runs/ci-${{ github.run_id }}
