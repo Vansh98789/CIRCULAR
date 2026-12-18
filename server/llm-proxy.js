@@ -158,6 +158,39 @@ export function retryAfterMs(response, detail) {
   return 60_000;
 }
 
+// Google's documented placeholder for tool calls that Gemini didn't make itself, such as
+// calls another provider made earlier in the conversation.
+export const SKIP_SIGNATURE = "skip_thought_signature_validator";
+
+/**
+ * Fit a conversation's earlier tool calls to the provider about to answer.
+ *
+ * Gemini 3 refuses a conversation whose tool calls lack its thought signature, which
+ * happens when another provider made them (after a fallback). Other providers don't know
+ * Gemini's extra_content field, so it is removed for them.
+ *
+ * :param messages: The conversation.
+ * :param providerId: "gemini" or another provider.
+ * :return: A copy of the messages.
+ */
+export function fitToolCalls(messages, providerId) {
+  return messages.map((message) => {
+    if (message?.role !== "assistant" || !Array.isArray(message.tool_calls)) return message;
+    return {
+      ...message,
+      tool_calls: message.tool_calls.map((call) => {
+        if (providerId === "gemini") {
+          if (call?.extra_content?.google?.thought_signature) return call;
+          return { ...call, extra_content: { ...call?.extra_content, google: { ...call?.extra_content?.google, thought_signature: SKIP_SIGNATURE } } };
+        }
+        if (!call || !("extra_content" in call)) return call;
+        const { extra_content: _drop, ...rest } = call;
+        return rest;
+      }),
+    };
+  });
+}
+
 function hasImage(messages) {
   return messages.some((m) => Array.isArray(m?.content) && m.content.some((part) => part?.type === "image_url"));
 }
@@ -263,30 +296,34 @@ export function createProxy(env, options = {}) {
         if (!badModels.has(`${provider.id}:${model}`)) attempts.push({ provider, model });
       }
     }
-    let rejected = false;
     let soonest = Infinity;
     let retryable = null;
-    const refusedKeys = new Set();
+    // Providers to skip: they refused our key, or refused this request.
+    const skip = new Set();
+    const refusedRequest = new Set();
     for (const attempt of attempts) {
-      // A provider that refused our key refuses it for every model: skip to the next one.
-      if (refusedKeys.has(attempt.provider.id)) continue;
+      if (skip.has(attempt.provider.id)) continue;
       const result = await tryOnce(attempt, body, maxTokens, origin);
       if (result.response) return result.response;
-      if (result.kind === "key") refusedKeys.add(attempt.provider.id);
-      if (result.kind === "request") {
-        rejected = true;
-        break;
+      if (result.kind === "key") skip.add(attempt.provider.id);
+      if (result.kind === "provider") {
+        skip.add(attempt.provider.id);
+        refusedRequest.add(attempt.provider.id);
       }
       if (result.kind === "rate" && !retryable) retryable = attempt;
       if (result.kind === "rate") soonest = Math.min(soonest, result.waitMs);
     }
     // All busy, but one frees up within seconds: wait once and try it again.
-    if (!rejected && retryable && soonest <= config.maxWaitMs) {
+    if (retryable && soonest <= config.maxWaitMs) {
       await sleep(soonest + 250);
       const result = await tryOnce(retryable, body, maxTokens, origin);
       if (result.response) return result.response;
     }
-    return rejected
+    // Only when every provider with a working key refused the request itself is the
+    // request the problem. Otherwise the assistant is just busy.
+    const working = config.providers.filter((p) => !skip.has(p.id) || refusedRequest.has(p.id));
+    const allRefused = working.length > 0 && working.every((p) => refusedRequest.has(p.id));
+    return allRefused
       ? text(400, "The assistant couldn't handle that request. Please rephrase it or start a new chat.", origin)
       : text(503, BUSY, origin);
   }
@@ -299,7 +336,7 @@ export function createProxy(env, options = {}) {
    *   itself was refused and no other provider should be tried.
    */
   async function tryOnce({ provider, model }, body, maxTokens, origin) {
-    const upstreamBody = { ...body, model, max_tokens: maxTokens };
+    const upstreamBody = { ...body, model, max_tokens: maxTokens, messages: fitToolCalls(body.messages, provider.id) };
     delete upstreamBody.max_completion_tokens;
     // gpt-oss models think before they answer. Low effort keeps replies inside max_tokens
     // and leaves room in the provider's tokens-per-minute limit.
@@ -347,7 +384,16 @@ export function createProxy(env, options = {}) {
       return { kind: "down" };
     }
     log(`circular-proxy: ${provider.id} ${model} answered ${response.status}: ${detail}`);
-    return response.status >= 500 ? { kind: "down" } : { kind: "request" };
+    if (response.status < 500 && options.onReject) {
+      await Promise.resolve(options.onReject({ provider: provider.id, model, status: response.status, detail, request: upstreamBody })).catch(() => {});
+    }
+    if (response.status >= 500) return { kind: "down" };
+    // The model wrote a tool call the provider couldn't parse (Groq: tool_use_failed).
+    // That is the model's slip, not a bad request: another model usually gets it right.
+    if (/tool_use_failed|failed to call a function|failed_generation/i.test(detail)) return { kind: "down" };
+    // Any other refusal: this provider won't take the request, but another provider may,
+    // since each validates differently.
+    return { kind: "provider" };
   }
 
   return { config, handle };

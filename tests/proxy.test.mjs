@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { createProxy, Limits, readConfig, retryAfterMs } from "../server/llm-proxy.js";
+import { createProxy, Limits, readConfig, retryAfterMs, fitToolCalls } from "../server/llm-proxy.js";
 
 const ORIGIN = "https://circular.example";
 const ENV = { GEMINI_API_KEY: "g-key", GROQ_API_KEY: "q-key", LLM_PROVIDER: "gemini", ALLOWED_ORIGINS: `${ORIGIN},https://shop.example` };
@@ -150,12 +150,39 @@ test("falls back to the second provider when the first refuses our key", async (
   assert.equal(res.headers.get("X-Circular-Provider"), "groq");
 });
 
-test("does not retry a request the provider rejects", async () => {
-  const fetch = fakeFetch([{ status: 400, body: "bad" }]);
+test("a request one provider refuses goes to the other provider, not its other models", async () => {
+  const fetch = fakeFetch([{ status: 400, body: "bad schema" }, { status: 200, body: "data: groq\n\n" }]);
+  const proxy = createProxy(ENV, { fetch, log: () => {} });
+  const res = await proxy.handle(req());
+  assert.equal(res.status, 200);
+  assert.deepEqual(fetch.calls.map((c) => c.body.model), ["models/gemini-3.5-flash-lite", "openai/gpt-oss-120b"]);
+});
+
+test("only when every provider refuses the request does the visitor see 'couldn't handle'", async () => {
+  const fetch = fakeFetch([{ status: 400, body: "bad" }, { status: 400, body: "bad" }]);
   const proxy = createProxy(ENV, { fetch, log: () => {} });
   const res = await proxy.handle(req());
   assert.equal(res.status, 400);
-  assert.equal(fetch.calls.length, 1);
+  assert.equal(fetch.calls.length, 2);
+  assert.match(await res.text(), /couldn't handle/);
+});
+
+test("Groq's tool_use_failed tries the next model", async () => {
+  const fetch = fakeFetch([{ status: 400, body: '{"error":{"code":"tool_use_failed","message":"Failed to call a function."}}' }, { status: 200 }]);
+  const proxy = createProxy(GROQ_FIRST, { fetch, log: () => {} });
+  const res = await proxy.handle(req());
+  assert.equal(res.status, 200);
+  assert.deepEqual(fetch.calls.map((c) => c.body.model), ["openai/gpt-oss-120b", "openai/gpt-oss-20b"]);
+});
+
+test("rejected requests are reported for debugging, without the key", async () => {
+  const seen = [];
+  const fetch = fakeFetch([{ status: 400, body: "bad" }, { status: 200 }]);
+  const proxy = createProxy(ENV, { fetch, log: () => {}, onReject: (info) => seen.push(info) });
+  await proxy.handle(req());
+  assert.equal(seen.length, 1);
+  assert.equal(seen[0].status, 400);
+  assert.ok(!JSON.stringify(seen[0]).includes("g-key"));
 });
 
 test("photos go to the vision model", async () => {
@@ -200,6 +227,31 @@ test("with no key set, it refuses politely and logs why", async () => {
   assert.equal((await proxy.handle(req())).status, 503);
   assert.match(logs[0], /no provider key/);
   assert.deepEqual(readConfig({ GROQ_API_KEY: "k" }).providers.map((p) => p.id), ["groq"]);
+});
+
+test("tool calls another provider made get Gemini's placeholder signature, and lose it for others", async () => {
+  const history = [
+    { role: "user", content: "hi" },
+    { role: "assistant", content: null, tool_calls: [
+      { id: "a", type: "function", function: { name: "website_get_case", arguments: "{}" } },
+      { id: "b", type: "function", function: { name: "x", arguments: "{}" }, extra_content: { google: { thought_signature: "real-sig" } } },
+    ] },
+    { role: "tool", tool_call_id: "a", content: "{}" },
+  ];
+  const gem = fitToolCalls(history, "gemini")[1].tool_calls;
+  assert.equal(gem[0].extra_content.google.thought_signature, "skip_thought_signature_validator");
+  assert.equal(gem[1].extra_content.google.thought_signature, "real-sig", "Gemini's own signature is kept");
+  const groq = fitToolCalls(history, "groq")[1].tool_calls;
+  assert.ok(!("extra_content" in groq[1]));
+  assert.equal(history[1].tool_calls[0].extra_content, undefined, "the input is not changed");
+
+  // Through the proxy: Groq is busy, so Gemini gets the history with the placeholder.
+  const fetch = fakeFetch([LIMITED, LIMITED, LIMITED, { status: 200 }]);
+  const proxy = createProxy(GROQ_FIRST, { fetch, log: () => {}, sleep: async () => {} });
+  await proxy.handle(req({ ...BODY, messages: history }));
+  const sent = fetch.calls.at(-1);
+  assert.match(sent.url, /generativelanguage/);
+  assert.equal(sent.body.messages[1].tool_calls[0].extra_content.google.thought_signature, "skip_thought_signature_validator");
 });
 
 test("publishes only the network's model", async () => {
