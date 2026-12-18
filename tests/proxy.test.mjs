@@ -14,24 +14,34 @@ function req(body = BODY, headers = {}) {
   });
 }
 
+// A complete (non-streamed) chat completion, as providers return with stream: false.
+function done(content, extra = {}) {
+  return JSON.stringify({ id: "x", model: "m", choices: [{ index: 0, message: { role: "assistant", content, ...extra }, finish_reason: "stop" }], usage: { prompt_tokens: 10, completion_tokens: 2, total_tokens: 12 } });
+}
+
 function fakeFetch(replies) {
   const calls = [];
   const fn = async (url, init) => {
     calls.push({ url, init, body: JSON.parse(init.body) });
-    const r = replies.shift() ?? { status: 200, body: "data: {}\n\n" };
+    const r = replies.shift() ?? { status: 200 };
     if (r.throws) throw new Error("down");
-    return new Response(r.body ?? "", { status: r.status, headers: { "Content-Type": r.type ?? "text/event-stream" } });
+    const body = r.body ?? (r.status === 200 ? done("ok") : "");
+    return new Response(body, { status: r.status, headers: { "Content-Type": r.type ?? "application/json" } });
   };
   fn.calls = calls;
   return fn;
 }
 
 test("forwards with the site's key, never the browser's, and streams back", async () => {
-  const fetch = fakeFetch([{ status: 200, body: "data: ok\n\n" }]);
+  const fetch = fakeFetch([{ status: 200, body: done("ok") }]);
   const proxy = createProxy(ENV, { fetch, log: () => {} });
   const res = await proxy.handle(req(BODY, { Authorization: "Bearer visitor-key" }), "1.1.1.1");
   assert.equal(res.status, 200);
-  assert.equal(await res.text(), "data: ok\n\n");
+  const text = await res.text();
+  assert.match(text, /^data: /, "the page still gets a stream");
+  assert.match(text, /"content":"ok"/);
+  assert.match(text, /data: \[DONE\]/);
+  assert.equal(fetch.calls[0].body.stream, false, "the provider is asked for the whole reply");
   assert.equal(res.headers.get("Access-Control-Allow-Origin"), ORIGIN);
   assert.equal(fetch.calls[0].init.headers.Authorization, "Bearer g-key");
   assert.match(fetch.calls[0].url, /generativelanguage/);
@@ -42,7 +52,7 @@ const GROQ_FIRST = { ...ENV, LLM_PROVIDER: "groq" };
 const LIMITED = { status: 429, body: '{"error":{"message":"Rate limit reached ... Please try again in 3.5s."}}', type: "application/json" };
 
 test("a rate-limited model falls back to the provider's next model", async () => {
-  const fetch = fakeFetch([LIMITED, { status: 200, body: "data: small\n\n" }]);
+  const fetch = fakeFetch([LIMITED, { status: 200, body: done("small") }]);
   const proxy = createProxy(GROQ_FIRST, { fetch, log: () => {}, sleep: async () => {} });
   const res = await proxy.handle(req());
   assert.equal(res.status, 200);
@@ -54,7 +64,7 @@ test("a rate-limited model falls back to the provider's next model", async () =>
 test("when everything is busy, it waits for the soonest limit to clear and retries once", async () => {
   const waits = [];
   // Three Groq models limited, Gemini refuses the key, then the first Groq model is free.
-  const fetch = fakeFetch([LIMITED, LIMITED, LIMITED, { status: 403, body: "API_KEY_SERVICE_BLOCKED" }, { status: 200, body: "data: ok\n\n" }]);
+  const fetch = fakeFetch([LIMITED, LIMITED, LIMITED, { status: 403, body: "API_KEY_SERVICE_BLOCKED" }, { status: 200, body: done("ok") }]);
   const proxy = createProxy(GROQ_FIRST, { fetch, log: () => {}, sleep: async (ms) => waits.push(ms) });
   const res = await proxy.handle(req());
   assert.equal(res.status, 200);
@@ -81,7 +91,7 @@ test("a model that never answers is abandoned after the attempt timeout", async 
     if (calls.length === 1) {
       return new Promise((resolve, reject) => init.signal.addEventListener("abort", () => reject(new Error("aborted"))));
     }
-    return Promise.resolve(new Response("data: ok\n\n", { status: 200 }));
+    return Promise.resolve(new Response(done("ok"), { status: 200 }));
   };
   const proxy = createProxy({ ...ENV, ATTEMPT_TIMEOUT_MS: "50" }, { fetch, log: () => {} });
   const res = await proxy.handle(req());
@@ -124,7 +134,7 @@ test("answers the CORS preflight only for allowed origins", async () => {
 });
 
 test("falls back to the second provider when the first is busy", async () => {
-  const fetch = fakeFetch([{ status: 429, body: "slow down" }, { status: 200, body: "data: groq\n\n" }]);
+  const fetch = fakeFetch([{ status: 429, body: "slow down" }, { status: 200, body: done("groq") }]);
   // No Gemini fallbacks here, so the next attempt is Groq's first model.
   const proxy = createProxy({ ...ENV, GEMINI_FALLBACK_MODELS: "" }, { fetch, log: () => {} });
   const res = await proxy.handle(req());
@@ -135,7 +145,7 @@ test("falls back to the second provider when the first is busy", async () => {
 });
 
 test("an overloaded Gemini model falls back to the next Gemini model", async () => {
-  const fetch = fakeFetch([{ status: 503, body: "high demand" }, { status: 200, body: "data: ok\n\n" }]);
+  const fetch = fakeFetch([{ status: 503, body: "high demand" }, { status: 200, body: done("ok") }]);
   const proxy = createProxy(ENV, { fetch, log: () => {} });
   const res = await proxy.handle(req());
   assert.equal(res.status, 200);
@@ -143,7 +153,7 @@ test("an overloaded Gemini model falls back to the next Gemini model", async () 
 });
 
 test("falls back to the second provider when the first refuses our key", async () => {
-  const fetch = fakeFetch([{ status: 403, body: "API_KEY_SERVICE_BLOCKED" }, { status: 200, body: "data: groq\n\n" }]);
+  const fetch = fakeFetch([{ status: 403, body: "API_KEY_SERVICE_BLOCKED" }, { status: 200, body: done("groq") }]);
   const proxy = createProxy(ENV, { fetch, log: () => {} });
   const res = await proxy.handle(req());
   assert.equal(res.status, 200);
@@ -151,7 +161,7 @@ test("falls back to the second provider when the first refuses our key", async (
 });
 
 test("a request one provider refuses goes to the other provider, not its other models", async () => {
-  const fetch = fakeFetch([{ status: 400, body: "bad schema" }, { status: 200, body: "data: groq\n\n" }]);
+  const fetch = fakeFetch([{ status: 400, body: "bad schema" }, { status: 200, body: done("groq") }]);
   const proxy = createProxy(ENV, { fetch, log: () => {} });
   const res = await proxy.handle(req());
   assert.equal(res.status, 200);
@@ -252,6 +262,39 @@ test("tool calls another provider made get Gemini's placeholder signature, and l
   const sent = fetch.calls.at(-1);
   assert.match(sent.url, /generativelanguage/);
   assert.equal(sent.body.messages[1].tool_calls[0].extra_content.google.thought_signature, "skip_thought_signature_validator");
+});
+
+test("an empty or broken reply is retried on the next model, never shown half-done", async () => {
+  // Eval run 02, dev-05: a stream broke off after "**Verdict" and the page showed one word.
+  const empty = JSON.stringify({ choices: [{ index: 0, message: { role: "assistant", content: "" }, finish_reason: null }] });
+  const fetch = fakeFetch([{ status: 200, body: empty }, { status: 200, body: "not json" }, { status: 200, body: done("A full answer.") }]);
+  const proxy = createProxy(ENV, { fetch, log: () => {} });
+  const res = await proxy.handle(req());
+  assert.equal(res.status, 200);
+  assert.match(await res.text(), /A full answer\./);
+  assert.equal(fetch.calls.length, 3);
+});
+
+test("tool calls, thought signatures and token use reach the page in the stream", async () => {
+  const toolReply = done(null, { tool_calls: [{ id: "c1", type: "function", function: { name: "website_get_case", arguments: "{}" }, extra_content: { google: { thought_signature: "sig" } } }] });
+  const proxy = createProxy(ENV, { fetch: fakeFetch([{ status: 200, body: toolReply }]), log: () => {} });
+  const res = await proxy.handle(req());
+  const text = await res.text();
+  const chunks = text.split("\n").filter((l) => l.startsWith("data: {")).map((l) => JSON.parse(l.slice(6)));
+  const call = chunks[0].choices[0].delta.tool_calls[0];
+  assert.equal(call.function.name, "website_get_case");
+  assert.equal(call.index, 0);
+  assert.equal(call.extra_content.google.thought_signature, "sig");
+  assert.equal(chunks[1].choices[0].finish_reason, "stop");
+  assert.equal(chunks[2].usage.total_tokens, 12);
+  assert.deepEqual(JSON.parse(res.headers.get("X-Circular-Usage")), { prompt: 10, completion: 2, total: 12 });
+});
+
+test("a caller that didn't ask for a stream gets JSON", async () => {
+  const proxy = createProxy(ENV, { fetch: fakeFetch([{ status: 200, body: done("plain") }]), log: () => {} });
+  const res = await proxy.handle(req({ ...BODY, stream: false }));
+  assert.equal(res.headers.get("Content-Type"), "application/json");
+  assert.equal((await res.json()).choices[0].message.content, "plain");
 });
 
 test("publishes only the network's model", async () => {

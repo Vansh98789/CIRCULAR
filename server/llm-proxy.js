@@ -94,7 +94,8 @@ export function readConfig(env) {
     // Wait at most this long for a rate limit to clear before saying the assistant is busy.
     maxWaitMs: int(env.MAX_WAIT_MS, 20_000),
     // How long one model may take to start answering before the next one is tried.
-    attemptTimeoutMs: int(env.ATTEMPT_TIMEOUT_MS, 15_000),
+    // The whole reply must arrive in this time (replies are short; Flash-Lite takes 1-5 s).
+    attemptTimeoutMs: int(env.ATTEMPT_TIMEOUT_MS, 30_000),
   };
 }
 
@@ -156,6 +157,34 @@ export function retryAfterMs(response, detail) {
     return minutes * 60_000 + (match[3] === "ms" ? value : value * 1000);
   }
   return 60_000;
+}
+
+/**
+ * Turn a complete chat completion into an OpenAI-style event stream: the message in one
+ * chunk, then the finish reason, then the token usage, then [DONE]. Gemini's thought
+ * signatures (extra_content) stay on their tool calls.
+ */
+export function toEventStream(data) {
+  const choice = data.choices[0];
+  const message = choice.message;
+  const delta = { role: "assistant" };
+  if (typeof message.content === "string" && message.content) delta.content = message.content;
+  if (Array.isArray(message.tool_calls) && message.tool_calls.length) {
+    delta.tool_calls = message.tool_calls.map((call, index) => ({
+      index,
+      id: call.id || `call_${index}`,
+      type: "function",
+      function: { name: call.function?.name || "", arguments: call.function?.arguments || "" },
+      ...(call.extra_content ? { extra_content: call.extra_content } : {}),
+    }));
+  }
+  const base = { id: data.id || "circular", object: "chat.completion.chunk", created: data.created || Math.floor(Date.now() / 1000), model: data.model || "" };
+  const chunks = [
+    { ...base, choices: [{ index: 0, delta, finish_reason: null }] },
+    { ...base, choices: [{ index: 0, delta: {}, finish_reason: choice.finish_reason || (delta.tool_calls ? "tool_calls" : "stop") }] },
+  ];
+  if (data.usage) chunks.push({ ...base, choices: [], usage: data.usage });
+  return `${chunks.map((c) => `data: ${JSON.stringify(c)}\n\n`).join("")}data: [DONE]\n\n`;
 }
 
 // Google's documented placeholder for tool calls that Gemini didn't make itself, such as
@@ -329,6 +358,24 @@ export function createProxy(env, options = {}) {
   }
 
   /**
+   * Answer the page with a checked, complete reply: as a stream when the page asked for
+   * one (the runtime does), else as JSON.
+   */
+  function completeResponse(data, stream, origin, providerId, model) {
+    const headers = cors(origin);
+    headers.set("Cache-Control", "no-store");
+    headers.set("X-Circular-Provider", providerId);
+    headers.set("X-Circular-Model", model);
+    if (data.usage) headers.set("X-Circular-Usage", JSON.stringify({ prompt: data.usage.prompt_tokens ?? null, completion: data.usage.completion_tokens ?? null, total: data.usage.total_tokens ?? null }));
+    if (!stream) {
+      headers.set("Content-Type", "application/json");
+      return new Response(JSON.stringify(data), { status: 200, headers });
+    }
+    headers.set("Content-Type", "text/event-stream");
+    return new Response(toEventStream(data), { status: 200, headers });
+  }
+
+  /**
    * Send one request to one provider and model.
    *
    * :return: {response} on success, else {kind: "rate", waitMs} for a rate limit,
@@ -336,8 +383,13 @@ export function createProxy(env, options = {}) {
    *   itself was refused and no other provider should be tried.
    */
   async function tryOnce({ provider, model }, body, maxTokens, origin) {
-    const upstreamBody = { ...body, model, max_tokens: maxTokens, messages: fitToolCalls(body.messages, provider.id) };
+    // Ask for the whole reply, not a stream, so it can be checked before the page sees it:
+    // a stream that breaks off mid-reply (seen in eval run 02) would reach the visitor as
+    // half a sentence. A complete reply also reports its token use. The page still gets a
+    // stream: completeResponse turns the checked reply back into one.
+    const upstreamBody = { ...body, model, max_tokens: maxTokens, stream: false, messages: fitToolCalls(body.messages, provider.id) };
     delete upstreamBody.max_completion_tokens;
+    delete upstreamBody.stream_options;
     // gpt-oss models think before they answer. Low effort keeps replies inside max_tokens
     // and leaves room in the provider's tokens-per-minute limit.
     if (/gpt-oss|gemini/.test(model) && upstreamBody.reasoning_effort === undefined) {
@@ -357,12 +409,24 @@ export function createProxy(env, options = {}) {
       clearTimeout(timer);
     }
     if (response.ok) {
-      const headers = cors(origin);
-      headers.set("Content-Type", response.headers.get("Content-Type") || "text/event-stream");
-      headers.set("Cache-Control", "no-store");
-      headers.set("X-Circular-Provider", provider.id);
-      headers.set("X-Circular-Model", model);
-      return { response: new Response(response.body, { status: response.status, headers }) };
+      let data = null;
+      try {
+        data = await response.json();
+      } catch {
+        data = null;
+      }
+      const choice = data?.choices?.[0];
+      const message = choice?.message;
+      const hasText = typeof message?.content === "string" && message.content.trim().length > 0;
+      const hasTools = Array.isArray(message?.tool_calls) && message.tool_calls.length > 0;
+      if (!hasText && !hasTools) {
+        log(`circular-proxy: ${provider.id} ${model} sent an empty or unreadable reply (finish_reason ${choice?.finish_reason ?? "none"}); trying the next model.`);
+        return { kind: "down" };
+      }
+      if (choice.finish_reason === "length" && !hasTools) {
+        log(`circular-proxy: ${provider.id} ${model} reply hit max_tokens; passing it on.`);
+      }
+      return { response: completeResponse(data, body.stream === true, origin, provider.id, model) };
     }
     const detail = (await response.text().catch(() => "")).slice(0, 500);
     if (response.status === 429) {
