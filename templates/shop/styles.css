@@ -1,0 +1,77 @@
+/* CIRCULAR shop site. Mobile first. --theme is set per role on <body>. */
+:root {
+  --theme: #1d4ed8;
+  --ink: #18212b;
+  --muted: #55606b;
+  --line: #dbe1e7;
+  --paper: #ffffff;
+  --wash: #f4f6f3;
+  --demo: #b45309;
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  color: var(--ink);
+  background: var(--wash);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+a { color: var(--theme); }
+h1, h2 { line-height: 1.2; }
+h2 { font-size: 1.25rem; margin: 32px 0 8px; }
+
+.top { background: var(--theme); color: #fff; padding-bottom: 28px; }
+.top a { color: #fff; }
+.top-row { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; gap: 8px; flex-wrap: wrap; }
+.network-badge { font-weight: 600; text-decoration: none; letter-spacing: .02em; }
+.data-badge { font-size: .8rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: rgba(255,255,255,.18); }
+.data-badge.demo { background: #fef3c7; color: #78350f; }
+.hero h1 { font-size: clamp(1.8rem, 6vw, 2.6rem); margin: 20px 0 4px; }
+.tagline { font-size: 1.1rem; margin: 0 0 4px; opacity: .95; }
+.meta { margin: 0 0 16px; opacity: .9; }
+.cta-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 0; }
+
+.button, button {
+  display: inline-block; border: 0; border-radius: 10px; padding: 10px 16px;
+  background: var(--theme); color: #fff; font: inherit; font-weight: 600;
+  text-decoration: none; cursor: pointer;
+}
+.top .button { background: #fff; color: var(--theme); }
+.button.ghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.7); }
+button:hover, .button:hover { filter: brightness(1.08); }
+
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 4px 16px 16px; margin-top: 24px; }
+.card h2 { margin-top: 16px; }
+.hint { color: var(--muted); font-size: .92rem; }
+.error { color: #b91c1c; font-weight: 600; }
+.notice { background: #fef3c7; padding: 8px 12px; border-radius: 8px; }
+
+.table-wrap { overflow-x: auto; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; }
+table { width: 100%; border-collapse: collapse; min-width: 520px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+th { font-size: .85rem; color: var(--muted); font-weight: 600; }
+tr:last-child td { border-bottom: 0; }
+
+form { display: grid; gap: 12px; }
+label { display: grid; gap: 4px; font-weight: 600; font-size: .95rem; }
+input, select { font: inherit; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: #fff; width: 100%; }
+@media (min-width: 720px) {
+  #quote-form, #book-form { grid-template-columns: 2fr 1fr 1fr auto; align-items: end; }
+  #book-form { grid-template-columns: 2fr 2fr 1fr auto; }
+}
+pre.message { white-space: pre-wrap; background: var(--wash); padding: 12px; border-radius: 10px; font-size: .9rem; }
+
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin: 0; }
+.facts dt { font-weight: 600; }
+.facts dd { margin: 0; }
+
+.foot { margin-top: 48px; padding: 24px 0 40px; border-top: 1px solid var(--line); background: var(--paper); }
+
+/* Assistant colors, after assistant.css. */
+#agent-app {
+  --ns-primary: var(--theme);
+  --ns-accent: var(--theme);
+  --ns-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ns-msgbg: #f1f4f2;
+}
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: 560px; }
+.assistant { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 4px 16px 16px; }
+.assistant-note { color: var(--muted); font-size: .9rem; }

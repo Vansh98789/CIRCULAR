@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{NAME}} · {{AREA}} · CIRCULAR</title>
+    <meta name="description" content="{{DESCRIPTION}}">
+    <meta name="theme-color" content="{{THEME}}">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="agent-manifest" href="agent-manifest.json">
+    <link rel="stylesheet" href="assistant.css">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="shop-page.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body data-role="{{ROLE}}" style="--theme: {{THEME}}">
+    <header class="top">
+      <div class="wrap top-row">
+        <a class="network-badge" href="#about-circular" title="Part of the CIRCULAR repair-and-reuse network">◎ CIRCULAR network</a>
+        <span id="data-badge" class="data-badge" hidden></span>
+      </div>
+      <div class="wrap hero">
+        <h1 id="shop-name">{{NAME}}</h1>
+        <p id="shop-tagline" class="tagline"></p>
+        <p class="meta"><span id="shop-role"></span> · <span id="shop-area">{{AREA}}</span></p>
+        <p class="cta-row">
+          <a id="whatsapp-cta" class="button" href="#book" hidden>Chat on WhatsApp</a>
+          <a class="button ghost" href="#assistant">Ask the assistant</a>
+        </p>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <noscript><p class="notice">This page needs JavaScript to show services and prices.</p></noscript>
+
+      <section aria-labelledby="services-heading">
+        <h2 id="services-heading">Services and price ranges</h2>
+        <p class="hint">Prices are ranges. The shop confirms the final price after seeing the laptop.</p>
+        <div class="table-wrap">
+          <table id="services">
+            <thead><tr><th scope="col">Service</th><th scope="col">Price range</th><th scope="col">Turnaround</th><th scope="col">Part</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="quote-heading" class="card">
+        <h2 id="quote-heading">Get a quick estimate</h2>
+        <form id="quote-form" novalidate>
+          <label>What's wrong?
+            <select name="issue" id="quote-issue" required></select>
+          </label>
+          <label>Brand (optional)
+            <input name="brand" id="quote-brand" maxlength="24" autocomplete="off" placeholder="HP, Dell, Lenovo…">
+          </label>
+          <label>Age in years (optional)
+            <input name="age" id="quote-age" type="number" min="0" max="30" step="0.5" inputmode="decimal">
+          </label>
+          <button type="submit">Show estimate</button>
+        </form>
+        <div id="quote-result" aria-live="polite"></div>
+      </section>
+
+      <section id="book" aria-labelledby="book-heading" class="card">
+        <h2 id="book-heading">Book on WhatsApp</h2>
+        <p class="hint">WhatsApp opens with a pre-filled message that you send yourself. Nothing is booked until the shop replies. Your name and number are never sent anywhere by this page.</p>
+        <form id="book-form" novalidate>
+          <label>Service
+            <select name="offer" id="book-offer" required></select>
+          </label>
+          <label>Your laptop
+            <input name="device" id="book-device" maxlength="80" required placeholder="HP 15s, about 3 years old">
+          </label>
+          <label>Preferred time (optional)
+            <input name="time" id="book-time" maxlength="40" placeholder="Saturday morning">
+          </label>
+          <button type="submit">Open WhatsApp</button>
+        </form>
+        <div id="book-result" aria-live="polite"></div>
+      </section>
+
+      <section aria-labelledby="visit-heading">
+        <h2 id="visit-heading">Visit</h2>
+        <dl class="facts">
+          <dt>Hours</dt><dd id="shop-hours"></dd>
+          <dt>Address</dt><dd id="shop-address"></dd>
+          <dt>Languages</dt><dd id="shop-languages"></dd>
+          <dt>Brands</dt><dd id="shop-brands"></dd>
+          <dt>Pickup</dt><dd id="shop-pickup"></dd>
+          <dt>Shop warranty</dt><dd id="shop-warranty"></dd>
+          <dt id="cert-label" hidden>Registration</dt><dd id="shop-cert" hidden></dd>
+        </dl>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask {{NAME}}</h2>
+        <p>Ask about prices, turnaround and hours, or book on WhatsApp. Other CIRCULAR sites' assistants can ask this one too.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below, on your own key. You confirm anything that cannot be undone before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="about-circular" class="foot">
+      <div class="wrap">
+        <p><strong>Part of CIRCULAR</strong>, an open repair-and-reuse network. This is an independent open agentic website: its agent network is published at <a href="agent-manifest.json">agent-manifest.json</a> and runs in your browser on your own model key.</p>
+        <p id="data-footnote" class="hint"></p>
+      </div>
+    </footer>
+  </body>
+</html>
