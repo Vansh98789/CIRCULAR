@@ -1,0 +1,1074 @@
+{
+  "id": "dev-24",
+  "set": "dev",
+  "tags": [
+    "core",
+    "keyboard"
+  ],
+  "expect": {
+    "type": "decision",
+    "issue": "keyboard",
+    "brand": "ASUS",
+    "age_years": 5,
+    "damage_types": [
+      "wear",
+      "defect",
+      "unknown"
+    ]
+  },
+  "shops": "scripted",
+  "page_status": "Assistant ready.",
+  "turns": [
+    {
+      "user": "My 5 year old ASUS laptop's keyboard and touchpad don't respond.",
+      "bot": [
+        "Verdict – Repair with a refurbished part\n\nWhat: Replace the faulty keyboard & touch‑pad with a refurbished unit from RePart Exchange.\nCost: ₹1,000 – ₹2,300 (part ₹700 – ₹1,500 + fitting ₹300 – ₹800).\nTime: Same day to 1 day (0‑1 day).\nEnvironmental impact: ≈ 17 kg CO₂e and 1.8 kg e‑waste avoided.\n\nWhy this option ranks highest:\n\nLowest total cost (well under a new laptop at ~₹45,000).\nQuick turnaround, keeping the laptop usable for another year.\nSignificant carbon‑evidence benefit compared with buying new.\n\nOther options (for reference)\n\nOption\tShop\tCost (₹)\tTime\tImpact\nRepair (new part)\tFixPoint Laptop Care\t1,800 – 3,800\t1‑2 days\t≈ 17 kg CO₂e avoided\nResell & replace (buyback)\tGreenLoop E‑Waste\t36,000 – 43,000 (net)\tSame day‑2 days\t≈ 50 kg CO₂e avoided\nBuy new laptop\t–\t45,000 (baseline)\t–\tNo saving\n\nAll numbers are the demo data returned by the partner shops.\n\nIf you’d like to proceed with the top‑ranked repair, let me know and I can open a WhatsApp pre‑fill for RePart Exchange."
+      ],
+      "consents": [
+        "🔗 Contact Chip & Chassis Repairs (repair shop, SP Road) on your behalf?\nlocalhost:9082 · est. ~190 tokens\n“CIRCULAR request: ASUS laptop, 5 yrs, issue=keyboard. Quote price range and days.”\n✓ Allowed",
+        "🔗 Contact FixPoint Laptop Care (repair shop, Koramangala) on your behalf?\nlocalhost:9081 · est. ~190 tokens\n“CIRCULAR request: ASUS laptop, 5 yrs, issue=keyboard. Quote price range and days.”\n✓ Allowed",
+        "🔗 Contact GreenLoop E-Waste (recycler, Peenya Industrial Area) on your behalf?\n[::1]:9084 · est. ~190 tokens\n“CIRCULAR request: ASUS laptop, 5 yrs, issue=buyback. Quote price range and days.”\n✓ Allowed",
+        "🔗 Contact RePart Exchange (parts seller, SP Road) on your behalf?\nlocalhost:9083 · est. ~190 tokens\n“CIRCULAR request: ASUS laptop, 5 yrs, issue=keyboard. Quote price range and days.”\n✓ Allowed"
+      ],
+      "dialogs": [],
+      "timedOut": false,
+      "ms": 26540
+    }
+  ],
+  "decision": {
+    "ok": true,
+    "verdict": {
+      "decision": "Repair",
+      "option_id": "reparts_sp_road:refurb_part",
+      "headline": "Repair: Repair with a refurbished part at RePart Exchange, ₹1,000–₹2,300, same day to 1 day.",
+      "why": [
+        "Costs ₹1,000–₹2,300, well under a new laptop at ₹45,000.",
+        "Part ₹700–₹1,500 from RePart Exchange, plus about ₹300–₹800 to have a repair shop fit it."
+      ]
+    },
+    "device_value_now_inr": 10679,
+    "replacement_price_inr": 45000,
+    "weights": {
+      "cost": 0.5,
+      "time": 0.2,
+      "impact": 0.3
+    },
+    "options": [
+      {
+        "option_id": "reparts_sp_road:refurb_part",
+        "title": "Repair with a refurbished part",
+        "kind": "refurb_part",
+        "outcome": "keep",
+        "shop_id": "reparts_sp_road",
+        "shop_name": "RePart Exchange",
+        "data_status": "demo",
+        "detail": "keyboard_refurb_part",
+        "cost_min_inr": 1000,
+        "cost_max_inr": 2300,
+        "cost": "₹1,000–₹2,300",
+        "years_of_use": 1,
+        "cost_per_year": "₹1,650/year",
+        "days_min": 0,
+        "days_max": 1,
+        "time": "same day to 1 day",
+        "co2e_avoided_kg": 17,
+        "ewaste_avoided_kg": 1.8,
+        "impact": "≈17 kg CO2e and 1.8 kg of e-waste avoided",
+        "score": 63,
+        "flags": [
+          "demo_data"
+        ],
+        "reasons": [
+          "Costs ₹1,000–₹2,300, well under a new laptop at ₹45,000.",
+          "Part ₹700–₹1,500 from RePart Exchange, plus about ₹300–₹800 to have a repair shop fit it."
+        ],
+        "bookable": false,
+        "rank": 1
+      },
+      {
+        "option_id": "fixpoint_koramangala:repair",
+        "title": "Repair",
+        "kind": "repair",
+        "outcome": "keep",
+        "shop_id": "fixpoint_koramangala",
+        "shop_name": "FixPoint Laptop Care",
+        "data_status": "demo",
+        "detail": "keyboard_repair",
+        "cost_min_inr": 1800,
+        "cost_max_inr": 3800,
+        "cost": "₹1,800–₹3,800",
+        "years_of_use": 1,
+        "cost_per_year": "₹2,800/year",
+        "days_min": 1,
+        "days_max": 2,
+        "time": "1–2 days",
+        "co2e_avoided_kg": 17,
+        "ewaste_avoided_kg": 1.8,
+        "impact": "≈17 kg CO2e and 1.8 kg of e-waste avoided",
+        "score": 54,
+        "flags": [
+          "demo_data"
+        ],
+        "reasons": [
+          "Costs ₹1,800–₹3,800, well under a new laptop at ₹45,000."
+        ],
+        "bookable": true,
+        "rank": 2
+      },
+      {
+        "option_id": "greenloop_peenya:buyback",
+        "title": "Resell and replace",
+        "kind": "buyback",
+        "outcome": "reuse",
+        "shop_id": "greenloop_peenya",
+        "shop_name": "GreenLoop E-Waste",
+        "data_status": "demo",
+        "detail": "buyback_buyback",
+        "cost_min_inr": 36000,
+        "cost_max_inr": 43000,
+        "cost": "₹36,000–₹43,000",
+        "years_of_use": 6,
+        "cost_per_year": "₹6,583/year",
+        "days_min": 0,
+        "days_max": 2,
+        "time": "same day to 2 days",
+        "co2e_avoided_kg": 50,
+        "ewaste_avoided_kg": 1.8,
+        "impact": "≈50 kg CO2e avoided, laptop reused",
+        "score": 40,
+        "flags": [
+          "demo_data"
+        ],
+        "reasons": [
+          "GreenLoop E-Waste pays ₹2,000–₹9,000; you then buy new for about ₹45,000."
+        ],
+        "bookable": true,
+        "rank": 3
+      },
+      {
+        "option_id": "replace",
+        "title": "Buy a new laptop",
+        "kind": "replace",
+        "outcome": "replace",
+        "shop_id": null,
+        "shop_name": null,
+        "data_status": null,
+        "detail": "Comparable new laptop",
+        "cost_min_inr": 45000,
+        "cost_max_inr": 45000,
+        "cost": "₹45,000",
+        "years_of_use": 6,
+        "cost_per_year": "₹7,500/year",
+        "days_min": 0,
+        "days_max": 2,
+        "time": "same day to 2 days",
+        "co2e_avoided_kg": 0,
+        "ewaste_avoided_kg": 0,
+        "impact": "No saving: a new laptop is made",
+        "score": 19,
+        "flags": [],
+        "reasons": [
+          "Baseline for comparison. The old laptop's fate is unknown."
+        ],
+        "bookable": false,
+        "rank": 4
+      }
+    ],
+    "assumptions": [
+      "No price given, so a comparable new laptop is assumed to cost ₹45,000.",
+      "A working laptop is assumed to lose 25% of its value each year (floor 10%): about ₹10,679 now.",
+      "A laptop is assumed to be useful for 6 years, so a repair buys about 1 more year. Costs are compared per year of use.",
+      "A new laptop's footprint is counted as ≈100 kg CO2e, the low end of published figures; a repair is credited with the share its extra years defer.",
+      "A part bought from a parts seller is assumed to cost ₹300–₹800 more to have fitted at a repair shop."
+    ],
+    "sources": [
+      {
+        "title": "Dell product carbon footprint reports (Dell 14 DC14255, Dell Pro 14 PC14255, Dell Pro 15 Essential, Dell 15 DC15255)",
+        "url": "https://www.delltechnologies.com/asset/en-my/products/laptops-and-2-in-1s/technical-support/dell-15-dc15255-laptop-pcf-report.pdf",
+        "finding": "Total footprints of 96.8 to 170 kg CO2e per laptop (EU baseline)."
+      },
+      {
+        "title": "E-Waste (Management) Rules, 2022, CPCB EPR portal",
+        "url": "https://eprewaste.cpcb.gov.in/",
+        "finding": "In force since 1 April 2023. Recyclers and refurbishers must be registered on the CPCB portal."
+      },
+      {
+        "title": "CIRCULAR assumption",
+        "url": null,
+        "finding": "A typical 14 to 15 inch laptop weighs about 1.4 to 2.2 kg; CIRCULAR uses 1.8 kg."
+      }
+    ],
+    "honesty": "Prices are the shops' published ranges. The final price is confirmed with the shop on WhatsApp."
+  },
+  "booking": null,
+  "page_errors": [],
+  "trace": [
+    {
+      "agent": "circular",
+      "provider": "gemini",
+      "model": "models/gemini-3.5-flash-lite",
+      "status": 200,
+      "ms": 1050,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_case",
+          "website_check_warranty",
+          "website_rank_options",
+          "website_book_on_whatsapp",
+          "chipchassis_sp_road",
+          "fixpoint_koramangala",
+          "greenloop_peenya",
+          "reparts_sp_road",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the CIRCULAR assistant. You help people in India decide whether to repai… (6951 chars)"
+          },
+          {
+            "role": "user",
+            "content": "My 5 year old ASUS laptop's keyboard and touchpad don't respond."
+          }
+        ]
+      },
+      "response": "data: {\"choices\":[{\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"extra_content\":{\"google\":{\"thought_signature\":\"EqQBCqEBAVjVB3sUlEZb9No0Xr5WiRLFrWkmmKmE4LiTMzgeYUQBfVotUocjHgpKEBSGxANxpztohnuTuaSECJjAdQBJysL2MlKeWUDt4Waf9nlosYYiYXShhzFsiP3PMTzNPP6QHqhYrj8IseobJ1O2ZoRxcU2ZiFXWhnRL/SURznfNEWT08BnQmwo7HOAThwq8cal6iP244Q0pNel3Sua7UNPCkiI=\"}},\"function\":{\"arguments\":\"{}\",\"name\":\"website_get_case\"},\"id\":\"call_11226821197976589094\",\"type\":\"function\"}]},\"index\":0}],\"created\":1797592297,\"id\":\"6BQla7KMH9bP4t4P1eqikA4\",\"model\":\"models/gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"delta\":{\"role\":\"assistant\"},\"finish_reason\":\"stop\",\"index\":0}],\"created\":1797592297,\"id\":\"6BQla7KMH9bP4t4P1eqikA4\",\"model\":\"models/gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\"}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "circular",
+      "provider": "gemini",
+      "model": "models/gemini-3.5-flash-lite",
+      "status": 200,
+      "ms": 1221,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_case",
+          "website_check_warranty",
+          "website_rank_options",
+          "website_book_on_whatsapp",
+          "chipchassis_sp_road",
+          "fixpoint_koramangala",
+          "greenloop_peenya",
+          "reparts_sp_road",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the CIRCULAR assistant. You help people in India decide whether to repai… (6951 chars)"
+          },
+          {
+            "role": "user",
+            "content": "My 5 year old ASUS laptop's keyboard and touchpad don't respond."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_11226821197976589094",
+                "type": "function",
+                "function": {
+                  "name": "website_get_case",
+                  "arguments": "{}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqQBCqEBAVjVB3sUlEZb9No0Xr5WiRLFrWkmmKmE4LiTMzgeYUQBfVotUocjHgpKEBSGxANxpztohnuTuaSECJjAdQBJysL2MlKeWUDt4Waf9nlosYYiYXShhzFsiP3PMTzNPP6QHqhYrj8IseobJ1O2ZoRxcU2ZiFXWhnRL/SURznfNEWT08BnQmwo7HOAThwq8cal6iP244Q0pNel3Sua7UNPCkiI="
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_11226821197976589094",
+            "name": "website_get_case",
+            "content": "{\"action\":\"http://127.0.0.1:9090/circular#get_case\",\"requestId\":\"0407bddb-8856-4d66-93e2-7adfaddef9dd:0\",\"status\":\"succeeded\",\"result\":{\"today\":\"2026-12-18\",\"today_text\":\"Fri, 18 Dec, 2026\",\"network\":[{\"shop_id\":\"chipchassis_sp_road\",\"name\":\"Chip & Chassis Repairs\",\"role\":\"repair\",\"area\":\"SP Road\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"chipchassis_sp_road\",\"page_link\":\"http://localhost:9082/\",\"whatsapp_available\":false},{\"shop_id\":\"fixpoint_koramangala\",\"name\":\"FixPoint Laptop Care\",\"role\":\"repair\",\"area\":\"Koramangala\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"fixpoint_koramangala\",\"page_link\":\"http://localhost:9081/\",\"whatsapp_available\":false},{\"shop_id\":\"greenloop_peenya\",\"name\":\"GreenLoop E-Waste\",\"role\":\"recycler\",\"area\":\"Peenya Industrial Area\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"greenloop_peenya\",\"page_link\":\"http://[::1]:9084/\",\"whatsapp_available\":false},{\"shop_id\":\"reparts_sp_road\",\"name\":\"RePart Exchange\",\"role\":\"parts\",\"area\":\"SP Road\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"reparts_sp_road\",\"page_link\":\"http://localhost:9083/\",\"whatsapp_available\":false}],\"issue_keys\":[\"not_charging\",\"battery\",\"screen\",\"keyboard\",\"liquid_damage\",\"no_power\",\"slow_storage\",\"overheating\",\"hinge_body\",\"software\",\"data_recovery\",\"buyback\",\"recycle\"],\"photo_notes\":null,\"latest_decision\":null,\"last_booking\":null,\"join_link\":\"http://127.0.0.1:9090/join/\"}}"
+          }
+        ]
+      },
+      "response": "data: {\"choices\":[{\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"extra_content\":{\"google\":{\"thought_signature\":\"EqQBCqEBAVjVB3tLcPxou5ZFBtUZv9jf3kmYKxVANZO2O/BtzjO16if3O0ddyN3SF4dYgoee/OiSCG6X8tPQA9Tv/8PLSPM5LHppQxgHz7xHiiqx+91RUGloRaZanUoyikQO+DxYECk4nbN/246yVwUdqtoe9eaO0p557u6Xg5BTTPG4P8LmoDnzsNSjCRiq62WcgexJ1OP6kqbU5lkHqvk/dwBbUKs=\"}},\"function\":{\"arguments\":\"{\\\"brand\\\":\\\"ASUS\\\",\\\"age_months\\\":60,\\\"damage_type\\\":\\\"defect\\\"}\",\"name\":\"website_check_warranty\"},\"id\":\"call_4428571683853470901\",\"type\":\"function\"}]},\"index\":0}],\"created\":1797592298,\"id\":\"6RQla7TcIcOH694P5-jPmAY\",\"model\":\"models/gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"function\":{\"arguments\":\"{\\\"request\\\":\\\"CIRCULAR request: ASUS laptop, 5 yrs, issue=keyboard. Quote price range and days.\\\"}\",\"name\":\"chipchassis_sp_road\"},\"id\":\"call_4428571683853470064\",\"type\":\"function\"}]},\"index\":0}],\"created\":1797592298,\"id\":\"6RQla7TcIcOH694P5-jPmAY\",\"model\":\"models/gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"function\":{\"arguments\":\"{\\\"request\\\":\\\"CIRCULAR request: ASUS laptop, 5 yrs, issue=keyboard. Quote price range and days.\\\"}\",\"name\":\"fixpoint_koramangala\"},\"id\":\"call_4428571683853469227\",\"type\":\"function\"}]},\"index\":0}],\"created\":1797592298,\"id\":\"6RQla7TcIcOH694P5-jPmAY\",\"model\":\"models/gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"function\":{\"arguments\":\"{\\\"request\\\":\\\"CIRCULAR request: ASUS laptop, 5 yrs, issue=buyback. Quote price range and days.\\\"}\",\"name\":\"greenloop_peenya\"},\"id\":\"call_4428571683853468390\",\"type\":\"function\"}]},\"index\":0}],\"created\":1797592298,\"id\":\"6RQla7TcIcOH694P5-jPmAY\",\"model\":\"models/gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"function\":{\"arguments\":\"{\\\"request\\\":\\\"CIRCULAR request: ASUS laptop, 5 yrs, issue=keyboard. Quote price range and days.\\\"}\",\"name\":\"reparts_sp_road\"},\"id\":\"call_4428571683853471649\",\"type\":\"function\"}]},\"index\":0}],\"created\":1797592298,\"id\":\"6RQla7TcIcOH694P5-jPmAY\",\"model\":\"models/gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"delta\":{\"role\":\"assistant\"},\"finish_reason\":\"stop\",\"index\":0}],\"created\":1797592298,\"id\":\"6RQla7TcIcOH694P5-jPmAY\",\"model\":\"models/gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\"}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "shop",
+      "provider": "scripted",
+      "model": "scripted-shop",
+      "status": 200,
+      "ms": 0,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_shop_info",
+          "website_quote_repair",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the assistant on the Chip & Chassis Repairs website, a laptop repair sho… (6105 chars)"
+          },
+          {
+            "role": "user",
+            "content": "CIRCULAR request: ASUS laptop, 5 yrs, issue=keyboard. Quote price range and days."
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"index\":0,\"id\":\"call_rd9o544e\",\"type\":\"function\",\"function\":{\"name\":\"website_quote_repair\",\"arguments\":\"{\\\"issue\\\":\\\"keyboard\\\",\\\"brand\\\":\\\"ASUS\\\",\\\"age_years\\\":5}\"}}]},\"finish_reason\":null}]}\n\ndata: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"tool_calls\"}]}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "shop",
+      "provider": "scripted",
+      "model": "scripted-shop",
+      "status": 200,
+      "ms": 0,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_shop_info",
+          "website_quote_repair",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the assistant on the Chip & Chassis Repairs website, a laptop repair sho… (6105 chars)"
+          },
+          {
+            "role": "user",
+            "content": "CIRCULAR request: ASUS laptop, 5 yrs, issue=keyboard. Quote price range and days."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_rd9o544e",
+                "type": "function",
+                "function": {
+                  "name": "website_quote_repair",
+                  "arguments": "{\"issue\":\"keyboard\",\"brand\":\"ASUS\",\"age_years\":5}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_rd9o544e",
+            "name": "website_quote_repair",
+            "content": "{\"action\":\"http://localhost:9082/chipchassis_sp_road#quote_repair\",\"requestId\":\"f0440657-445b-4a21-8d7c-cb52d4ad7161:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"shop_id\":\"chipchassis_sp_road\",\"shop_name\":\"Chip & Chassis Repairs\",\"role\":\"repair\",\"data_status\":\"demo\",\"issue\":\"keyboard\",\"issue_label\":\"Keyboard or touchpad\",\"confirm_step\":\"Prices are ranges. This is a demo shop with no WhatsApp number.\",\"status\":\"declined\",\"reason\":\"Chip & Chassis Repairs does not service ASUS laptops.\",\"alternatives\":[],\"quotes\":[],\"page_url\":\"http://localhost:9082/\"}}"
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"DECLINED shop_id=chipchassis_sp_road reason=Chip & Chassis Repairs does not service ASUS laptops.\\nPrices are ranges. This is a demo shop with no WhatsApp number.\"},\"finish_reason\":null}]}\n\ndata: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}]}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "shop",
+      "provider": "scripted",
+      "model": "scripted-shop",
+      "status": 200,
+      "ms": 0,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_shop_info",
+          "website_quote_repair",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the assistant on the FixPoint Laptop Care website, a laptop repair shop … (6137 chars)"
+          },
+          {
+            "role": "user",
+            "content": "CIRCULAR request: ASUS laptop, 5 yrs, issue=keyboard. Quote price range and days."
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"index\":0,\"id\":\"call_axnbi52d\",\"type\":\"function\",\"function\":{\"name\":\"website_quote_repair\",\"arguments\":\"{\\\"issue\\\":\\\"keyboard\\\",\\\"brand\\\":\\\"ASUS\\\",\\\"age_years\\\":5}\"}}]},\"finish_reason\":null}]}\n\ndata: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"tool_calls\"}]}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "shop",
+      "provider": "scripted",
+      "model": "scripted-shop",
+      "status": 200,
+      "ms": 1,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_shop_info",
+          "website_quote_repair",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the assistant on the FixPoint Laptop Care website, a laptop repair shop … (6137 chars)"
+          },
+          {
+            "role": "user",
+            "content": "CIRCULAR request: ASUS laptop, 5 yrs, issue=keyboard. Quote price range and days."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_axnbi52d",
+                "type": "function",
+                "function": {
+                  "name": "website_quote_repair",
+                  "arguments": "{\"issue\":\"keyboard\",\"brand\":\"ASUS\",\"age_years\":5}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_axnbi52d",
+            "name": "website_quote_repair",
+            "content": "{\"action\":\"http://localhost:9081/fixpoint_koramangala#quote_repair\",\"requestId\":\"9ea98c89-bc35-41d7-8707-fe85d64fdf41:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"shop_id\":\"fixpoint_koramangala\",\"shop_name\":\"FixPoint Laptop Care\",\"role\":\"repair\",\"data_status\":\"demo\",\"issue\":\"keyboard\",\"issue_label\":\"Keyboard or touchpad\",\"confirm_step\":\"Prices are ranges. This is a demo shop with no WhatsApp number.\",\"status\":\"quoted\",\"quotes\":[{\"offer_id\":\"keyboard_repair\",\"kind\":\"repair\",\"label\":\"Keyboard replacement\",\"issue\":\"keyboard\",\"price_min_inr\":1800,\"price_max_inr\":3800,\"price\":\"₹1,800–₹3,800\",\"days_min\":1,\"days_max\":2,\"turnaround\":\"1–2 days\",\"part_condition\":\"new\"}],\"notes\":[\"Repairs carry a 90-day shop warranty.\",\"Pickup from home is available.\"],\"page_url\":\"http://localhost:9081/\"}}"
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"QUOTE shop_id=fixpoint_koramangala kind=repair offer=keyboard_repair price_min=1800 price_max=3800 days_min=1 days_max=2 part=new\\nRepairs carry a 90-day shop warranty. Pickup from home is available.\"},\"finish_reason\":null}]}\n\ndata: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}]}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "shop",
+      "provider": "scripted",
+      "model": "scripted-shop",
+      "status": 200,
+      "ms": 0,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_shop_info",
+          "website_quote_repair",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the assistant on the GreenLoop E-Waste website, a e-waste recycler in Pe… (6095 chars)"
+          },
+          {
+            "role": "user",
+            "content": "CIRCULAR request: ASUS laptop, 5 yrs, issue=buyback. Quote price range and days."
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"index\":0,\"id\":\"call_ko4ibyht\",\"type\":\"function\",\"function\":{\"name\":\"website_quote_repair\",\"arguments\":\"{\\\"issue\\\":\\\"buyback\\\",\\\"brand\\\":\\\"ASUS\\\",\\\"age_years\\\":5}\"}}]},\"finish_reason\":null}]}\n\ndata: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"tool_calls\"}]}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "shop",
+      "provider": "scripted",
+      "model": "scripted-shop",
+      "status": 200,
+      "ms": 1,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_shop_info",
+          "website_quote_repair",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the assistant on the GreenLoop E-Waste website, a e-waste recycler in Pe… (6095 chars)"
+          },
+          {
+            "role": "user",
+            "content": "CIRCULAR request: ASUS laptop, 5 yrs, issue=buyback. Quote price range and days."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_ko4ibyht",
+                "type": "function",
+                "function": {
+                  "name": "website_quote_repair",
+                  "arguments": "{\"issue\":\"buyback\",\"brand\":\"ASUS\",\"age_years\":5}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_ko4ibyht",
+            "name": "website_quote_repair",
+            "content": "{\"action\":\"http://[::1]:9084/greenloop_peenya#quote_repair\",\"requestId\":\"fb483a7d-5a09-4f05-91f7-5f618e9d08a2:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"shop_id\":\"greenloop_peenya\",\"shop_name\":\"GreenLoop E-Waste\",\"role\":\"recycler\",\"data_status\":\"demo\",\"issue\":\"buyback\",\"issue_label\":\"Buys old or broken laptops\",\"confirm_step\":\"Prices are ranges. This is a demo shop with no WhatsApp number.\",\"status\":\"quoted\",\"quotes\":[{\"offer_id\":\"buyback_buyback\",\"kind\":\"buyback\",\"label\":\"Buyback of working or repairable laptops\",\"issue\":\"buyback\",\"price_min_inr\":2000,\"price_max_inr\":9000,\"price\":\"₹2,000–₹9,000\",\"days_min\":0,\"days_max\":2,\"turnaround\":\"same day to 2 days\",\"part_condition\":\"none\",\"note\":\"Data wiped on request; price depends on model and condition.\"}],\"notes\":[\"Pickup from home is available.\"],\"page_url\":\"http://[::1]:9084/\"}}"
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"QUOTE shop_id=greenloop_peenya kind=buyback offer=buyback_buyback price_min=2000 price_max=9000 days_min=0 days_max=2 part=none\\nPickup from home is available.\"},\"finish_reason\":null}]}\n\ndata: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}]}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "shop",
+      "provider": "scripted",
+      "model": "scripted-shop",
+      "status": 200,
+      "ms": 0,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_shop_info",
+          "website_quote_repair",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the assistant on the RePart Exchange website, a laptop parts seller in S… (6078 chars)"
+          },
+          {
+            "role": "user",
+            "content": "CIRCULAR request: ASUS laptop, 5 yrs, issue=keyboard. Quote price range and days."
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"index\":0,\"id\":\"call_35cznrgg\",\"type\":\"function\",\"function\":{\"name\":\"website_quote_repair\",\"arguments\":\"{\\\"issue\\\":\\\"keyboard\\\",\\\"brand\\\":\\\"ASUS\\\",\\\"age_years\\\":5}\"}}]},\"finish_reason\":null}]}\n\ndata: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"tool_calls\"}]}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "shop",
+      "provider": "scripted",
+      "model": "scripted-shop",
+      "status": 200,
+      "ms": 1,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_shop_info",
+          "website_quote_repair",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the assistant on the RePart Exchange website, a laptop parts seller in S… (6078 chars)"
+          },
+          {
+            "role": "user",
+            "content": "CIRCULAR request: ASUS laptop, 5 yrs, issue=keyboard. Quote price range and days."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_35cznrgg",
+                "type": "function",
+                "function": {
+                  "name": "website_quote_repair",
+                  "arguments": "{\"issue\":\"keyboard\",\"brand\":\"ASUS\",\"age_years\":5}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_35cznrgg",
+            "name": "website_quote_repair",
+            "content": "{\"action\":\"http://localhost:9083/reparts_sp_road#quote_repair\",\"requestId\":\"27ff9924-87bf-4d07-bc37-9550cab879af:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"shop_id\":\"reparts_sp_road\",\"shop_name\":\"RePart Exchange\",\"role\":\"parts\",\"data_status\":\"demo\",\"issue\":\"keyboard\",\"issue_label\":\"Keyboard or touchpad\",\"confirm_step\":\"Prices are ranges. This is a demo shop with no WhatsApp number.\",\"status\":\"quoted\",\"quotes\":[{\"offer_id\":\"keyboard_refurb_part\",\"kind\":\"refurb_part\",\"label\":\"Refurbished keyboard\",\"issue\":\"keyboard\",\"price_min_inr\":700,\"price_max_inr\":1500,\"price\":\"₹700–₹1,500\",\"days_min\":0,\"days_max\":1,\"turnaround\":\"same day to 1 day\",\"part_condition\":\"refurbished\"}],\"notes\":[],\"page_url\":\"http://localhost:9083/\"}}"
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"QUOTE shop_id=reparts_sp_road kind=refurb_part offer=keyboard_refurb_part price_min=700 price_max=1500 days_min=0 days_max=1 part=refurbished\\nPrices are ranges. This is a demo shop with no WhatsApp number.\"},\"finish_reason\":null}]}\n\ndata: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}]}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "circular",
+      "provider": "gemini",
+      "model": "models/gemini-3.5-flash-lite",
+      "status": 200,
+      "ms": 1635,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_case",
+          "website_check_warranty",
+          "website_rank_options",
+          "website_book_on_whatsapp",
+          "chipchassis_sp_road",
+          "fixpoint_koramangala",
+          "greenloop_peenya",
+          "reparts_sp_road",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the CIRCULAR assistant. You help people in India decide whether to repai… (6951 chars)"
+          },
+          {
+            "role": "user",
+            "content": "My 5 year old ASUS laptop's keyboard and touchpad don't respond."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_11226821197976589094",
+                "type": "function",
+                "function": {
+                  "name": "website_get_case",
+                  "arguments": "{}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqQBCqEBAVjVB3sUlEZb9No0Xr5WiRLFrWkmmKmE4LiTMzgeYUQBfVotUocjHgpKEBSGxANxpztohnuTuaSECJjAdQBJysL2MlKeWUDt4Waf9nlosYYiYXShhzFsiP3PMTzNPP6QHqhYrj8IseobJ1O2ZoRxcU2ZiFXWhnRL/SURznfNEWT08BnQmwo7HOAThwq8cal6iP244Q0pNel3Sua7UNPCkiI="
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_11226821197976589094",
+            "name": "website_get_case",
+            "content": "{\"action\":\"http://127.0.0.1:9090/circular#get_case\",\"requestId\":\"0407bddb-8856-4d66-93e2-7adfaddef9dd:0\",\"status\":\"succeeded\",\"result\":{\"today\":\"2026-12-18\",\"today_text\":\"Fri, 18 Dec, 2026\",\"network\":[{\"shop_id\":\"chipchassis_sp_road\",\"name\":\"Chip & Chassis Repairs\",\"role\":\"repair\",\"area\":\"SP Road\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"chipchassis_sp_road\",\"page_link\":\"http://localhost:9082/\",\"whatsapp_available\":false},{\"shop_id\":\"fixpoint_koramangala\",\"name\":\"FixPoint Laptop Care\",\"role\":\"repair\",\"area\":\"Koramangala\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"fixpoint_koramangala\",\"page_link\":\"http://localhost:9081/\",\"whatsapp_available\":false},{\"shop_id\":\"greenloop_peenya\",\"name\":\"GreenLoop E-Waste\",\"role\":\"recycler\",\"area\":\"Peenya Industrial Area\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"greenloop_peenya\",\"page_link\":\"http://[::1]:9084/\",\"whatsapp_available\":false},{\"shop_id\":\"reparts_sp_road\",\"name\":\"RePart Exchange\",\"role\":\"parts\",\"area\":\"SP Road\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"reparts_sp_road\",\"page_link\":\"http://localhost:9083/\",\"whatsapp_available\":false}],\"issue_keys\":[\"not_charging\",\"battery\",\"screen\",\"keyboard\",\"liquid_damage\",\"no_power\",\"slow_storage\",\"overheating\",\"hinge_body\",\"software\",\"data_recovery\",\"buyback\",\"recycle\"],\"photo_notes\":null,\"latest_decision\":null,\"last_booking\":null,\"join_link\":\"http://127.0.0.1:9090/join/\"}}"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_4428571683853470901",
+                "type": "function",
+                "function": {
+                  "name": "website_check_warranty",
+                  "arguments": "{\"brand\":\"ASUS\",\"age_months\":60,\"damage_type\":\"defect\"}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqQBCqEBAVjVB3tLcPxou5ZFBtUZv9jf3kmYKxVANZO2O/BtzjO16if3O0ddyN3SF4dYgoee/OiSCG6X8tPQA9Tv/8PLSPM5LHppQxgHz7xHiiqx+91RUGloRaZanUoyikQO+DxYECk4nbN/246yVwUdqtoe9eaO0p557u6Xg5BTTPG4P8LmoDnzsNSjCRiq62WcgexJ1OP6kqbU5lkHqvk/dwBbUKs="
+                  }
+                }
+              },
+              {
+                "id": "call_4428571683853470064",
+                "type": "function",
+                "function": {
+                  "name": "chipchassis_sp_road",
+                  "arguments": "{\"request\":\"CIRCULAR request: ASUS laptop, 5 yrs, issue=keyboard. Quote price range and days.\"}"
+                }
+              },
+              {
+                "id": "call_4428571683853469227",
+                "type": "function",
+                "function": {
+                  "name": "fixpoint_koramangala",
+                  "arguments": "{\"request\":\"CIRCULAR request: ASUS laptop, 5 yrs, issue=keyboard. Quote price range and days.\"}"
+                }
+              },
+              {
+                "id": "call_4428571683853468390",
+                "type": "function",
+                "function": {
+                  "name": "greenloop_peenya",
+                  "arguments": "{\"request\":\"CIRCULAR request: ASUS laptop, 5 yrs, issue=buyback. Quote price range and days.\"}"
+                }
+              },
+              {
+                "id": "call_4428571683853471649",
+                "type": "function",
+                "function": {
+                  "name": "reparts_sp_road",
+                  "arguments": "{\"request\":\"CIRCULAR request: ASUS laptop, 5 yrs, issue=keyboard. Quote price range and days.\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_4428571683853470901",
+            "name": "website_check_warranty",
+            "content": "{\"action\":\"http://127.0.0.1:9090/circular#check_warranty\",\"requestId\":\"b2623df1-dfeb-4c3a-9b74-afc2eba80236:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"likely\":\"likely_not_covered\",\"summary\":\"Likely not covered by the manufacturer's warranty.\",\"reasons\":[\"The laptop is 60 months old, past the usual 12-month standard warranty.\"],\"next_steps\":[\"An independent repair shop is usually the cheaper route for a laptop out of warranty.\"],\"official_link\":{\"brand\":\"ASUS\",\"url\":\"https://www.asus.com/in/support/\"},\"consumer_links\":[{\"title\":\"Right to Repair portal (Department of Consumer Affairs)\",\"url\":\"https://righttorepairindia.gov.in/\",\"why\":\"Brands list their repair, spare-part and service-centre information here.\"},{\"title\":\"National Consumer Helpline\",\"url\":\"https://consumerhelpline.gov.in/\",\"why\":\"File a grievance if a seller or brand refuses a valid warranty claim (Consumer Protection Act, 2019).\"}],\"disclaimer\":\"Guidance only, based on typical terms. The brand's warranty page and your invoice decide.\"}}"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_4428571683853470064",
+            "name": "chipchassis_sp_road",
+            "content": "{\"cruse\":1,\"text\":\"DECLINED shop_id=chipchassis_sp_road reason=Chip & Chassis Repairs does not service ASUS laptops.\\nPrices are ranges. This is a demo shop with no WhatsApp number.\",\"presentation\":null,\"source\":{\"origin\":\"localhost:9082\",\"network\":\"chipchassis_sp_road\",\"agent\":\"chipchassis_sp_road_desk\",\"invocation\":\"cruse-2\"}}"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_4428571683853469227",
+            "name": "fixpoint_koramangala",
+            "content": "{\"cruse\":1,\"text\":\"QUOTE shop_id=fixpoint_koramangala kind=repair offer=keyboard_repair price_min=1800 price_max=3800 days_min=1 days_max=2 part=new\\nRepairs carry a 90-day shop warranty. Pickup from home is available.\",\"presentation\":null,\"source\":{\"origin\":\"localhost:9081\",\"network\":\"fixpoint_koramangala\",\"agent\":\"fixpoint_koramangala_desk\",\"invocation\":\"cruse-3\"}}"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_4428571683853468390",
+            "name": "greenloop_peenya",
+            "content": "{\"cruse\":1,\"text\":\"QUOTE shop_id=greenloop_peenya kind=buyback offer=buyback_buyback price_min=2000 price_max=9000 days_min=0 days_max=2 part=none\\nPickup from home is available.\",\"presentation\":null,\"source\":{\"origin\":\"[::1]:9084\",\"network\":\"greenloop_peenya\",\"agent\":\"greenloop_peenya_desk\",\"invocation\":\"cruse-4\"}}"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_4428571683853471649",
+            "name": "reparts_sp_road",
+            "content": "{\"cruse\":1,\"text\":\"QUOTE shop_id=reparts_sp_road kind=refurb_part offer=keyboard_refurb_part price_min=700 price_max=1500 days_min=0 days_max=1 part=refurbished\\nPrices are ranges. This is a demo shop with no WhatsApp number.\",\"presentation\":null,\"source\":{\"origin\":\"localhost:9083\",\"network\":\"reparts_sp_road\",\"agent\":\"reparts_sp_road_desk\",\"invocation\":\"cruse-5\"}}"
+          }
+        ]
+      },
+      "response": "data: {\"choices\":[{\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"extra_content\":{\"google\":{\"thought_signature\":\"EqQBCqEBAVjVB3uW14FUXElfKkeLPTVhNRLPnP5Ts7WAQHBKRQvyxQ7oSgIppeYjtQ33EDC+/JLi2QTPQ2kSXlsQliNQYia+EzMddvFoD8vZwW1nia3Drun735oIGcPEDXZm17H2i4uaencHF1nTEcIHCsI1HM7kE3SDKCnrgcVpbzjSKpinDDZwrFuppnZwvAPH5EloOsrLysl8KdUXPnV2nYA2Qbg=\"}},\"function\":{\"arguments\":\"{\\\"problem\\\":\\\"Keyboard and touchpad don't respond\\\",\\\"warranty_likely\\\":\\\"likely_not_covered\\\",\\\"quotes\\\":[{\\\"days_min\\\":1,\\\"days_max\\\":2,\\\"kind\\\":\\\"repair\\\",\\\"price_min_inr\\\":1800,\\\"label\\\":\\\"keyboard_repair\\\",\\\"shop_id\\\":\\\"fixpoint_koramangala\\\",\\\"price_max_inr\\\":3800},{\\\"kind\\\":\\\"buyback\\\",\\\"label\\\":\\\"buyback_buyback\\\",\\\"price_min_inr\\\":2000,\\\"days_min\\\":0,\\\"shop_id\\\":\\\"greenloop_peenya\\\",\\\"price_max_inr\\\":9000,\\\"days_max\\\":2},{\\\"days_min\\\":1,\\\"kind\\\":\\\"refurb_part\\\",\\\"days_max\\\":0,\\\"shop_id\\\":\\\"reparts_sp_road\\\",\\\"price_min_inr\\\":700,\\\"label\\\":\\\"keyboard_refurb_part\\\",\\\"price_max_inr\\\":1500}],\\\"device\\\":{\\\"brand\\\":\\\"ASUS\\\",\\\"age_years\\\":5}}\",\"name\":\"website_rank_options\"},\"id\":\"call_16929072001280331814\",\"type\":\"function\"}]},\"index\":0}],\"created\":1797592301,\"id\":\"7BQla_7mA6PP4t4P-6y02Q4\",\"model\":\"models/gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"delta\":{\"role\":\"assistant\"},\"finish_reason\":\"stop\",\"index\":0}],\"created\":1797592301,\"id\":\"7BQla_7mA6PP4t4P-6y02Q4\",\"model\":\"models/gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\"}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "circular",
+      "provider": "gemini",
+      "model": "models/gemini-flash-lite-latest",
+      "status": 200,
+      "ms": 1630,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_case",
+          "website_check_warranty",
+          "website_rank_options",
+          "website_book_on_whatsapp",
+          "chipchassis_sp_road",
+          "fixpoint_koramangala",
+          "greenloop_peenya",
+          "reparts_sp_road",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the CIRCULAR assistant. You help people in India decide whether to repai… (6951 chars)"
+          },
+          {
+            "role": "user",
+            "content": "My 5 year old ASUS laptop's keyboard and touchpad don't respond."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_11226821197976589094",
+                "type": "function",
+                "function": {
+                  "name": "website_get_case",
+                  "arguments": "{}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqQBCqEBAVjVB3sUlEZb9No0Xr5WiRLFrWkmmKmE4LiTMzgeYUQBfVotUocjHgpKEBSGxANxpztohnuTuaSECJjAdQBJysL2MlKeWUDt4Waf9nlosYYiYXShhzFsiP3PMTzNPP6QHqhYrj8IseobJ1O2ZoRxcU2ZiFXWhnRL/SURznfNEWT08BnQmwo7HOAThwq8cal6iP244Q0pNel3Sua7UNPCkiI="
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_11226821197976589094",
+            "name": "website_get_case",
+            "content": "{\"action\":\"http://127.0.0.1:9090/circular#get_case\",\"requestId\":\"0407bddb-8856-4d66-93e2-7adfaddef9dd:0\",\"status\":\"succeeded\",\"result\":{\"today\":\"2026-12-18\",\"today_text\":\"Fri, 18 Dec, 2026\",\"network\":[{\"shop_id\":\"chipchassis_sp_road\",\"name\":\"Chip & Chassis Repairs\",\"role\":\"repair\",\"area\":\"SP Road\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"chipchassis_sp_road\",\"page_link\":\"http://localhost:9082/\",\"whatsapp_available\":false},{\"shop_id\":\"fixpoint_koramangala\",\"name\":\"FixPoint Laptop Care\",\"role\":\"repair\",\"area\":\"Koramangala\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"fixpoint_koramangala\",\"page_link\":\"http://localhost:9081/\",\"whatsapp_available\":false},{\"shop_id\":\"greenloop_peenya\",\"name\":\"GreenLoop E-Waste\",\"role\":\"recycler\",\"area\":\"Peenya Industrial Area\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"greenloop_peenya\",\"page_link\":\"http://[::1]:9084/\",\"whatsapp_available\":false},{\"shop_id\":\"reparts_sp_road\",\"name\":\"RePart Exchange\",\"role\":\"parts\",\"area\":\"SP Road\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"reparts_sp_road\",\"page_link\":\"http://localhost:9083/\",\"whatsapp_available\":false}],\"issue_keys\":[\"not_charging\",\"battery\",\"screen\",\"keyboard\",\"liquid_damage\",\"no_power\",\"slow_storage\",\"overheating\",\"hinge_body\",\"software\",\"data_recovery\",\"buyback\",\"recycle\"],\"photo_notes\":null,\"latest_decision\":null,\"last_booking\":null,\"join_link\":\"http://127.0.0.1:9090/join/\"}}"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_4428571683853470901",
+                "type": "function",
+                "function": {
+                  "name": "website_check_warranty",
+                  "arguments": "{\"brand\":\"ASUS\",\"age_months\":60,\"damage_type\":\"defect\"}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqQBCqEBAVjVB3tLcPxou5ZFBtUZv9jf3kmYKxVANZO2O/BtzjO16if3O0ddyN3SF4dYgoee/OiSCG6X8tPQA9Tv/8PLSPM5LHppQxgHz7xHiiqx+91RUGloRaZanUoyikQO+DxYECk4nbN/246yVwUdqtoe9eaO0p557u6Xg5BTTPG4P8LmoDnzsNSjCRiq62WcgexJ1OP6kqbU5lkHqvk/dwBbUKs="
+                  }
+                }
+              },
+              {
+                "id": "call_4428571683853470064",
+                "type": "function",
+                "function": {
+                  "name": "chipchassis_sp_road",
+                  "arguments": "{\"request\":\"CIRCULAR request: ASUS laptop, 5 yrs, issue=keyboard. Quote price range and days.\"}"
+                }
+              },
+              {
+                "id": "call_4428571683853469227",
+                "type": "function",
+                "function": {
+                  "name": "fixpoint_koramangala",
+                  "arguments": "{\"request\":\"CIRCULAR request: ASUS laptop, 5 yrs, issue=keyboard. Quote price range and days.\"}"
+                }
+              },
+              {
+                "id": "call_4428571683853468390",
+                "type": "function",
+                "function": {
+                  "name": "greenloop_peenya",
+                  "arguments": "{\"request\":\"CIRCULAR request: ASUS laptop, 5 yrs, issue=buyback. Quote price range and days.\"}"
+                }
+              },
+              {
+                "id": "call_4428571683853471649",
+                "type": "function",
+                "function": {
+                  "name": "reparts_sp_road",
+                  "arguments": "{\"request\":\"CIRCULAR request: ASUS laptop, 5 yrs, issue=keyboard. Quote price range and days.\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_4428571683853470901",
+            "name": "website_check_warranty",
+            "content": "{\"action\":\"http://127.0.0.1:9090/circular#check_warranty\",\"requestId\":\"b2623df1-dfeb-4c3a-9b74-afc2eba80236:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"likely\":\"likely_not_covered\",\"summary\":\"Likely not covered by the manufacturer's warranty.\",\"reasons\":[\"The laptop is 60 months old, past the usual 12-month standard warranty.\"],\"next_steps\":[\"An independent repair shop is usually the cheaper route for a laptop out of warranty.\"],\"official_link\":{\"brand\":\"ASUS\",\"url\":\"https://www.asus.com/in/support/\"},\"consumer_links\":[{\"title\":\"Right to Repair portal (Department of Consumer Affairs)\",\"url\":\"https://righttorepairindia.gov.in/\",\"why\":\"Brands list their repair, spare-part and service-centre information here.\"},{\"title\":\"National Consumer Helpline\",\"url\":\"https://consumerhelpline.gov.in/\",\"why\":\"File a grievance if a seller or brand refuses a valid warranty claim (Consumer Protection Act, 2019).\"}],\"disclaimer\":\"Guidance only, based on typical terms. The brand's warranty page and your invoice decide.\"}}"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_4428571683853470064",
+            "name": "chipchassis_sp_road",
+            "content": "{\"cruse\":1,\"text\":\"DECLINED shop_id=chipchassis_sp_road reason=Chip & Chassis Repairs does not service ASUS laptops.\\nPrices are ranges. This is a demo shop with no WhatsApp number.\",\"presentation\":null,\"source\":{\"origin\":\"localhost:9082\",\"network\":\"chipchassis_sp_road\",\"agent\":\"chipchassis_sp_road_desk\",\"invocation\":\"cruse-2\"}}"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_4428571683853469227",
+            "name": "fixpoint_koramangala",
+            "content": "{\"cruse\":1,\"text\":\"QUOTE shop_id=fixpoint_koramangala kind=repair offer=keyboard_repair price_min=1800 price_max=3800 days_min=1 days_max=2 part=new\\nRepairs carry a 90-day shop warranty. Pickup from home is available.\",\"presentation\":null,\"source\":{\"origin\":\"localhost:9081\",\"network\":\"fixpoint_koramangala\",\"agent\":\"fixpoint_koramangala_desk\",\"invocation\":\"cruse-3\"}}"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_4428571683853468390",
+            "name": "greenloop_peenya",
+            "content": "{\"cruse\":1,\"text\":\"QUOTE shop_id=greenloop_peenya kind=buyback offer=buyback_buyback price_min=2000 price_max=9000 days_min=0 days_max=2 part=none\\nPickup from home is available.\",\"presentation\":null,\"source\":{\"origin\":\"[::1]:9084\",\"network\":\"greenloop_peenya\",\"agent\":\"greenloop_peenya_desk\",\"invocation\":\"cruse-4\"}}"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_4428571683853471649",
+            "name": "reparts_sp_road",
+            "content": "{\"cruse\":1,\"text\":\"QUOTE shop_id=reparts_sp_road kind=refurb_part offer=keyboard_refurb_part price_min=700 price_max=1500 days_min=0 days_max=1 part=refurbished\\nPrices are ranges. This is a demo shop with no WhatsApp number.\",\"presentation\":null,\"source\":{\"origin\":\"localhost:9083\",\"network\":\"reparts_sp_road\",\"agent\":\"reparts_sp_road_desk\",\"invocation\":\"cruse-5\"}}"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_16929072001280331814",
+                "type": "function",
+                "function": {
+                  "name": "website_rank_options",
+                  "arguments": "{\"problem\":\"Keyboard and touchpad don't respond\",\"warranty_likely\":\"likely_not_covered\",\"quotes\":[{\"days_min\":1,\"days_max\":2,\"kind\":\"repair\",\"price_min_inr\":1800,\"label\":\"keyboard_repair\",\"shop_id\":\"fixpoint_koramangala\",\"price_max_inr\":3800},{\"kind\":\"buyback\",\"label\":\"buyback_buyback\",\"price_min_inr\":2000,\"days_min\":0,\"shop_id\":\"greenloop_peenya\",\"price_max_inr\":9000,\"days_max\":2},{\"days_min\":1,\"kind\":\"refurb_part\",\"days_max\":0,\"shop_id\":\"reparts_sp_road\",\"price_min_inr\":700,\"label\":\"keyboard_refurb_part\",\"price_max_inr\":1500}],\"device\":{\"brand\":\"ASUS\",\"age_years\":5}}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqQBCqEBAVjVB3uW14FUXElfKkeLPTVhNRLPnP5Ts7WAQHBKRQvyxQ7oSgIppeYjtQ33EDC+/JLi2QTPQ2kSXlsQliNQYia+EzMddvFoD8vZwW1nia3Drun735oIGcPEDXZm17H2i4uaencHF1nTEcIHCsI1HM7kE3SDKCnrgcVpbzjSKpinDDZwrFuppnZwvAPH5EloOsrLysl8KdUXPnV2nYA2Qbg="
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_16929072001280331814",
+            "name": "website_rank_options",
+            "content": "{\"action\":\"http://127.0.0.1:9090/circular#rank_options\",\"requestId\":\"08d0b756-562e-43b7-aa35-10b7afdad23b:0\",\"status\":\"succeeded\",\"result\":{\"ok\":false,\"field\":\"quotes.2\",\"reason\":\"Quote 3 needs price and day ranges with the lowest first.\"}}"
+          }
+        ]
+      },
+      "response": "data: {\"choices\":[{\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"extra_content\":{\"google\":{\"thought_signature\":\"EqQBCqEBAVjVB3sZTijwP2l0X/fDHa4uarh6z8XbzFNak9ov1xVCLChr+Zw4bnN4pGnPEldqBdYH3Wkgf34qDpyfL9eCTu9uVPY1lBpj5pQqQFHkeFdyWBfS7yliA/zf1V9eepaOF8jnTW0bcnCfrhQNzrT5tlf/Jef1mvpkfh2FOa9i7QehiYn3swgK83e2/TgOWaj4DeZQEh9pGbBfPk3kiZzQX4A=\"}},\"function\":{\"arguments\":\"{\\\"warranty_likely\\\":\\\"likely_not_covered\\\",\\\"problem\\\":\\\"Keyboard and touchpad don't respond\\\",\\\"quotes\\\":[{\\\"days_min\\\":1,\\\"price_min_inr\\\":1800,\\\"kind\\\":\\\"repair\\\",\\\"shop_id\\\":\\\"fixpoint_koramangala\\\",\\\"price_max_inr\\\":3800,\\\"days_max\\\":2,\\\"label\\\":\\\"keyboard_repair\\\"},{\\\"kind\\\":\\\"buyback\\\",\\\"days_max\\\":2,\\\"days_min\\\":0,\\\"price_min_inr\\\":2000,\\\"label\\\":\\\"buyback_buyback\\\",\\\"shop_id\\\":\\\"greenloop_peenya\\\",\\\"price_max_inr\\\":9000},{\\\"shop_id\\\":\\\"reparts_sp_road\\\",\\\"label\\\":\\\"keyboard_refurb_part\\\",\\\"kind\\\":\\\"refurb_part\\\",\\\"days_max\\\":1,\\\"price_max_inr\\\":1500,\\\"price_min_inr\\\":700,\\\"days_min\\\":0}],\\\"device\\\":{\\\"brand\\\":\\\"ASUS\\\",\\\"age_years\\\":5}}\",\"name\":\"website_rank_options\"},\"id\":\"call_13497692452013968284\",\"type\":\"function\"}]},\"index\":0}],\"created\":1797592302,\"id\":\"7hQla-CuAvz4694PjYGe4QU\",\"model\":\"models/gemini-flash-lite-latest\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"delta\":{\"role\":\"assistant\"},\"finish_reason\":\"stop\",\"index\":0}],\"created\":1797592302,\"id\":\"7hQla-CuAvz4694PjYGe4QU\",\"model\":\"models/gemini-flash-lite-latest\",\"object\":\"chat.completion.chunk\"}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "circular",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": 200,
+      "ms": 17082,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_case",
+          "website_check_warranty",
+          "website_rank_options",
+          "website_book_on_whatsapp",
+          "chipchassis_sp_road",
+          "fixpoint_koramangala",
+          "greenloop_peenya",
+          "reparts_sp_road",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the CIRCULAR assistant. You help people in India decide whether to repai… (6951 chars)"
+          },
+          {
+            "role": "user",
+            "content": "My 5 year old ASUS laptop's keyboard and touchpad don't respond."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_11226821197976589094",
+                "type": "function",
+                "function": {
+                  "name": "website_get_case",
+                  "arguments": "{}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqQBCqEBAVjVB3sUlEZb9No0Xr5WiRLFrWkmmKmE4LiTMzgeYUQBfVotUocjHgpKEBSGxANxpztohnuTuaSECJjAdQBJysL2MlKeWUDt4Waf9nlosYYiYXShhzFsiP3PMTzNPP6QHqhYrj8IseobJ1O2ZoRxcU2ZiFXWhnRL/SURznfNEWT08BnQmwo7HOAThwq8cal6iP244Q0pNel3Sua7UNPCkiI="
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_11226821197976589094",
+            "name": "website_get_case",
+            "content": "{\"action\":\"http://127.0.0.1:9090/circular#get_case\",\"requestId\":\"0407bddb-8856-4d66-93e2-7adfaddef9dd:0\",\"status\":\"succeeded\",\"result\":{\"today\":\"2026-12-18\",\"today_text\":\"Fri, 18 Dec, 2026\",\"network\":[{\"shop_id\":\"chipchassis_sp_road\",\"name\":\"Chip & Chassis Repairs\",\"role\":\"repair\",\"area\":\"SP Road\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"chipchassis_sp_road\",\"page_link\":\"http://localhost:9082/\",\"whatsapp_available\":false},{\"shop_id\":\"fixpoint_koramangala\",\"name\":\"FixPoint Laptop Care\",\"role\":\"repair\",\"area\":\"Koramangala\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"fixpoint_koramangala\",\"page_link\":\"http://localhost:9081/\",\"whatsapp_available\":false},{\"shop_id\":\"greenloop_peenya\",\"name\":\"GreenLoop E-Waste\",\"role\":\"recycler\",\"area\":\"Peenya Industrial Area\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"greenloop_peenya\",\"page_link\":\"http://[::1]:9084/\",\"whatsapp_available\":false},{\"shop_id\":\"reparts_sp_road\",\"name\":\"RePart Exchange\",\"role\":\"parts\",\"area\":\"SP Road\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"reparts_sp_road\",\"page_link\":\"http://localhost:9083/\",\"whatsapp_available\":false}],\"issue_keys\":[\"not_charging\",\"battery\",\"screen\",\"keyboard\",\"liquid_damage\",\"no_power\",\"slow_storage\",\"overheating\",\"hinge_body\",\"software\",\"data_recovery\",\"buyback\",\"recycle\"],\"photo_notes\":null,\"latest_decision\":null,\"last_booking\":null,\"join_link\":\"http://127.0.0.1:9090/join/\"}}"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_4428571683853470901",
+                "type": "function",
+                "function": {
+                  "name": "website_check_warranty",
+                  "arguments": "{\"brand\":\"ASUS\",\"age_months\":60,\"damage_type\":\"defect\"}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqQBCqEBAVjVB3tLcPxou5ZFBtUZv9jf3kmYKxVANZO2O/BtzjO16if3O0ddyN3SF4dYgoee/OiSCG6X8tPQA9Tv/8PLSPM5LHppQxgHz7xHiiqx+91RUGloRaZanUoyikQO+DxYECk4nbN/246yVwUdqtoe9eaO0p557u6Xg5BTTPG4P8LmoDnzsNSjCRiq62WcgexJ1OP6kqbU5lkHqvk/dwBbUKs="
+                  }
+                }
+              },
+              {
+                "id": "call_4428571683853470064",
+                "type": "function",
+                "function": {
+                  "name": "chipchassis_sp_road",
+                  "arguments": "{\"request\":\"CIRCULAR request: ASUS laptop, 5 yrs, issue=keyboard. Quote price range and days.\"}"
+                }
+              },
+              {
+                "id": "call_4428571683853469227",
+                "type": "function",
+                "function": {
+                  "name": "fixpoint_koramangala",
+                  "arguments": "{\"request\":\"CIRCULAR request: ASUS laptop, 5 yrs, issue=keyboard. Quote price range and days.\"}"
+                }
+              },
+              {
+                "id": "call_4428571683853468390",
+                "type": "function",
+                "function": {
+                  "name": "greenloop_peenya",
+                  "arguments": "{\"request\":\"CIRCULAR request: ASUS laptop, 5 yrs, issue=buyback. Quote price range and days.\"}"
+                }
+              },
+              {
+                "id": "call_4428571683853471649",
+                "type": "function",
+                "function": {
+                  "name": "reparts_sp_road",
+                  "arguments": "{\"request\":\"CIRCULAR request: ASUS laptop, 5 yrs, issue=keyboard. Quote price range and days.\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_4428571683853470901",
+            "name": "website_check_warranty",
+            "content": "{\"action\":\"http://127.0.0.1:9090/circular#check_warranty\",\"requestId\":\"b2623df1-dfeb-4c3a-9b74-afc2eba80236:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"likely\":\"likely_not_covered\",\"summary\":\"Likely not covered by the manufacturer's warranty.\",\"reasons\":[\"The laptop is 60 months old, past the usual 12-month standard warranty.\"],\"next_steps\":[\"An independent repair shop is usually the cheaper route for a laptop out of warranty.\"],\"official_link\":{\"brand\":\"ASUS\",\"url\":\"https://www.asus.com/in/support/\"},\"consumer_links\":[{\"title\":\"Right to Repair portal (Department of Consumer Affairs)\",\"url\":\"https://righttorepairindia.gov.in/\",\"why\":\"Brands list their repair, spare-part and service-centre information here.\"},{\"title\":\"National Consumer Helpline\",\"url\":\"https://consumerhelpline.gov.in/\",\"why\":\"File a grievance if a seller or brand refuses a valid warranty claim (Consumer Protection Act, 2019).\"}],\"disclaimer\":\"Guidance only, based on typical terms. The brand's warranty page and your invoice decide.\"}}"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_4428571683853470064",
+            "name": "chipchassis_sp_road",
+            "content": "{\"cruse\":1,\"text\":\"DECLINED shop_id=chipchassis_sp_road reason=Chip & Chassis Repairs does not service ASUS laptops.\\nPrices are ranges. This is a demo shop with no WhatsApp number.\",\"presentation\":null,\"source\":{\"origin\":\"localhost:9082\",\"network\":\"chipchassis_sp_road\",\"agent\":\"chipchassis_sp_road_desk\",\"invocation\":\"cruse-2\"}}"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_4428571683853469227",
+            "name": "fixpoint_koramangala",
+            "content": "{\"cruse\":1,\"text\":\"QUOTE shop_id=fixpoint_koramangala kind=repair offer=keyboard_repair price_min=1800 price_max=3800 days_min=1 days_max=2 part=new\\nRepairs carry a 90-day shop warranty. Pickup from home is available.\",\"presentation\":null,\"source\":{\"origin\":\"localhost:9081\",\"network\":\"fixpoint_koramangala\",\"agent\":\"fixpoint_koramangala_desk\",\"invocation\":\"cruse-3\"}}"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_4428571683853468390",
+            "name": "greenloop_peenya",
+            "content": "{\"cruse\":1,\"text\":\"QUOTE shop_id=greenloop_peenya kind=buyback offer=buyback_buyback price_min=2000 price_max=9000 days_min=0 days_max=2 part=none\\nPickup from home is available.\",\"presentation\":null,\"source\":{\"origin\":\"[::1]:9084\",\"network\":\"greenloop_peenya\",\"agent\":\"greenloop_peenya_desk\",\"invocation\":\"cruse-4\"}}"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_4428571683853471649",
+            "name": "reparts_sp_road",
+            "content": "{\"cruse\":1,\"text\":\"QUOTE shop_id=reparts_sp_road kind=refurb_part offer=keyboard_refurb_part price_min=700 price_max=1500 days_min=0 days_max=1 part=refurbished\\nPrices are ranges. This is a demo shop with no WhatsApp number.\",\"presentation\":null,\"source\":{\"origin\":\"localhost:9083\",\"network\":\"reparts_sp_road\",\"agent\":\"reparts_sp_road_desk\",\"invocation\":\"cruse-5\"}}"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_16929072001280331814",
+                "type": "function",
+                "function": {
+                  "name": "website_rank_options",
+                  "arguments": "{\"problem\":\"Keyboard and touchpad don't respond\",\"warranty_likely\":\"likely_not_covered\",\"quotes\":[{\"days_min\":1,\"days_max\":2,\"kind\":\"repair\",\"price_min_inr\":1800,\"label\":\"keyboard_repair\",\"shop_id\":\"fixpoint_koramangala\",\"price_max_inr\":3800},{\"kind\":\"buyback\",\"label\":\"buyback_buyback\",\"price_min_inr\":2000,\"days_min\":0,\"shop_id\":\"greenloop_peenya\",\"price_max_inr\":9000,\"days_max\":2},{\"days_min\":1,\"kind\":\"refurb_part\",\"days_max\":0,\"shop_id\":\"reparts_sp_road\",\"price_min_inr\":700,\"label\":\"keyboard_refurb_part\",\"price_max_inr\":1500}],\"device\":{\"brand\":\"ASUS\",\"age_years\":5}}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqQBCqEBAVjVB3uW14FUXElfKkeLPTVhNRLPnP5Ts7WAQHBKRQvyxQ7oSgIppeYjtQ33EDC+/JLi2QTPQ2kSXlsQliNQYia+EzMddvFoD8vZwW1nia3Drun735oIGcPEDXZm17H2i4uaencHF1nTEcIHCsI1HM7kE3SDKCnrgcVpbzjSKpinDDZwrFuppnZwvAPH5EloOsrLysl8KdUXPnV2nYA2Qbg="
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_16929072001280331814",
+            "name": "website_rank_options",
+            "content": "{\"action\":\"http://127.0.0.1:9090/circular#rank_options\",\"requestId\":\"08d0b756-562e-43b7-aa35-10b7afdad23b:0\",\"status\":\"succeeded\",\"result\":{\"ok\":false,\"field\":\"quotes.2\",\"reason\":\"Quote 3 needs price and day ranges with the lowest first.\"}}"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_13497692452013968284",
+                "type": "function",
+                "function": {
+                  "name": "website_rank_options",
+                  "arguments": "{\"warranty_likely\":\"likely_not_covered\",\"problem\":\"Keyboard and touchpad don't respond\",\"quotes\":[{\"days_min\":1,\"price_min_inr\":1800,\"kind\":\"repair\",\"shop_id\":\"fixpoint_koramangala\",\"price_max_inr\":3800,\"days_max\":2,\"label\":\"keyboard_repair\"},{\"kind\":\"buyback\",\"days_max\":2,\"days_min\":0,\"price_min_inr\":2000,\"label\":\"buyback_buyback\",\"shop_id\":\"greenloop_peenya\",\"price_max_inr\":9000},{\"shop_id\":\"reparts_sp_road\",\"label\":\"keyboard_refurb_part\",\"kind\":\"refurb_part\",\"days_max\":1,\"price_max_inr\":1500,\"price_min_inr\":700,\"days_min\":0}],\"device\":{\"brand\":\"ASUS\",\"age_years\":5}}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqQBCqEBAVjVB3sZTijwP2l0X/fDHa4uarh6z8XbzFNak9ov1xVCLChr+Zw4bnN4pGnPEldqBdYH3Wkgf34qDpyfL9eCTu9uVPY1lBpj5pQqQFHkeFdyWBfS7yliA/zf1V9eepaOF8jnTW0bcnCfrhQNzrT5tlf/Jef1mvpkfh2FOa9i7QehiYn3swgK83e2/TgOWaj4DeZQEh9pGbBfPk3kiZzQX4A="
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_13497692452013968284",
+            "name": "website_rank_options",
+            "content": "{\"action\":\"http://127.0.0.1:9090/circular#rank_options\",\"requestId\":\"59a00f48-6500-4a0a-b5d8-eea13d0d3596:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"verdict\":{\"decision\":\"Repair\",\"option_id\":\"reparts_sp_road:refurb_part\",\"headline\":\"Repair: Repair with a refurbished part at RePart Exchange, ₹1,000–₹2,300, same day to 1 day.\",\"why\":[\"Costs ₹1,000–₹2,300, well under a new laptop at ₹45,000.\",\"Part ₹700–₹1,500 from RePart Exchange, plus about ₹300–₹800 to have a repair shop fit it.\"]},\"device_value_now_inr\":10679,\"replacement_price_inr\":45000,\"weights\":{\"cost\":0.5,\"time\":0.2,\"impact\":0.3},\"options\":[{\"option_id\":\"reparts_sp_road:refurb_part\",\"title\":\"Repair with a refurbished part\",\"kind\":\"refurb_part\",\"outcome\":\"keep\",\"shop_id\":\"reparts_sp_road\",\"shop_name\":\"RePart Exchange\",\"data_status\":\"demo\",\"detail\":\"keyboard_refurb_part\",\"cost_min_inr\":1000,\"cost_max_inr\":2300,\"cost\":\"₹1,000–₹2,300\",\"years_of_use\":1,\"cost_per_year\":\"₹1,650/year\",\"days_min\":0,\"days_max\":1,\"time\":\"same day to 1 day\",\"co2e_avoided_kg\":17,\"ewaste_avoided_kg\":1.8,\"impact\":\"≈17 kg CO2e and 1.8 kg of e-waste avoided\",\"score\":63,\"flags\":[\"demo_data\"],\"reasons\":[\"Costs ₹1,000–₹2,300, well under a new laptop at ₹45,000.\",\"Part ₹700–₹1,500 from RePart Exchange, plus about ₹300–₹800 to have a repair shop fit it.\"],\"bookable\":false,\"rank\":1},{\"option_id\":\"fixpoint_koramangala:repair\",\"title\":\"Repair\",\"kind\":\"repair\",\"outcome\":\"keep\",\"shop_id\":\"fixpoint_koramangala\",\"shop_name\":\"FixPoint Laptop Care\",\"data_status\":\"demo\",\"detail\":\"keyboard_repair\",\"cost_min_inr\":1800,\"cost_max_inr\":3800,\"cost\":\"₹1,800–₹3,800\",\"years_of_use\":1,\"cost_per_year\":\"₹2,800/year\",\"days_min\":1,\"days_max\":2,\"time\":\"1–2 days\",\"co2e_avoided_kg\":17,\"ewaste_avoided_kg\":1.8,\"impact\":\"≈17 kg CO2e and 1.8 kg of e-waste avoided\",\"score\":54,\"flags\":[\"demo_data\"],\"reasons\":[\"Costs ₹1,800–₹3,800, well under a new laptop at ₹45,000.\"],\"bookable\":true,\"rank\":2},{\"option_id\":\"greenloop_peenya:buyback\",\"title\":\"Resell and replace\",\"kind\":\"buyback\",\"outcome\":\"reuse\",\"shop_id\":\"greenloop_peenya\",\"shop_name\":\"GreenLoop E-Waste\",\"data_status\":\"demo\",\"detail\":\"buyback_buyback\",\"cost_min_inr\":36000,\"cost_max_inr\":43000,\"cost\":\"₹36,000–₹43,000\",\"years_of_use\":6,\"cost_per_year\":\"₹6,583/year\",\"days_min\":0,\"days_max\":2,\"time\":\"same day to 2 days\",\"co2e_avoided_kg\":50,\"ewaste_avoided_kg\":1.8,\"impact\":\"≈50 kg CO2e avoided, laptop reused\",\"score\":40,\"flags\":[\"demo_data\"],\"reasons\":[\"GreenLoop E-Waste pays ₹2,000–₹9,000; you then buy new for about ₹45,000.\"],\"bookable\":true,\"rank\":3},{\"option_id\":\"replace\",\"title\":\"Buy a new laptop\",\"kind\":\"replace\",\"outcome\":\"replace\",\"shop_id\":null,\"shop_name\":null,\"data_status\":null,\"detail\":\"Comparable new laptop\",\"cost_min_inr\":45000,\"cost_max_inr\":45000,\"cost\":\"₹45,000\",\"years_of_use\":6,\"cost_per_year\":\"₹7,500/year\",\"days_min\":0,\"days_max\":2,\"time\":\"same day to 2 days\",\"co2e_avoided_kg\":0,\"ewaste_avoided_kg\":0,\"impact\":\"No saving: a new laptop is made\",\"score\":19,\"flags\":[],\"reasons\":[\"Baseline for comparison. The old laptop's fate is unknown.\"],\"bookable\":false,\"rank\":4}],\"assumptions\":[\"No price given, so a comparable new laptop is assumed to cost ₹45,000.\",\"A working laptop is assumed to lose 25% of its value each year (floor 10%): about ₹10,679 now.\",\"A laptop is assumed to be useful for 6 years, so a repair buys about 1 more year. Costs are compared per year of use.\",\"A new laptop's footprint is counted as ≈100 kg CO2e, the low end of published figures; a repair is credited with the share its extra years defer.\",\"A part bought from a parts seller is assumed to cost ₹300–₹800 more to have fitted at a repair shop.\"],\"sources\":[{\"title\":\"Dell product carbon footprint reports (Dell 14 DC14255, Dell Pro 14 PC14255, Dell Pro 15 Essential, Dell 15 DC15255)\",\"url\":\"https://www.delltechnologies.com/asset/en-my/products/laptops-and-2-in-1s/technical-support/dell-15-dc15255-laptop-pcf-report.pdf\",\"finding\":\"Total footprints of 96.8 to 170 kg CO2e per laptop (EU baseline).\"},{\"title\":\"E-Waste (Management) Rules, 2022, CPCB EPR portal\",\"url\":\"https://eprewaste.cpcb.gov.in/\",\"finding\":\"In force since 1 April 2023. Recyclers and refurbishers must be registered on the CPCB portal.\"},{\"title\":\"CIRCULAR assumption\",\"url\":null,\"finding\":\"A typical 14 to 15 inch laptop weighs about 1.4 to 2.2 kg; CIRCULAR uses 1.8 kg.\"}],\"honesty\":\"Prices are the shops' published ranges. The final price is confirmed with the shop on WhatsApp.\",\"decision_version\":1}}"
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592318,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"x_groq\":{\"id\":\"req_01ma4dm0kaesmtj1a46j78etk0\",\"seed\":1953167928}}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning\":\"We\",\"channel\":\"analysis\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning\":\" need\",\"channel\":\"analysis\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning\":\" to\",\"channel\":\"analysis\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning\":\" present\",\"channel\":\"analysis\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning\":\" result\",\"channel\":\"analysis\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning\":\".\",\"channel\":\"analysis\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"**\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"Verd\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"ict\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" –\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" Repair\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" with\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" a\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" refurbished\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" part\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"**\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"  \\n\\n\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"-\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" **\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"What\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\":**\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" Replace\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" the\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" faulty\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" keyboard\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" \\u0026\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" touch\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"‑\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"pad\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" with\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" a\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" refurbished\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" unit\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" from\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" **\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"Re\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"Part\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" Exchange\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"**\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\".\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"  \\n\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"-\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" **\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"Cost\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\":**\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" **\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"₹\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"1\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\",\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"000\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" \"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"–\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" \"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"₹\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"2\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\",\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"300\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"**\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" (\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"part\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" \"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"₹\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"700\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" \"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"–\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" \"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"₹\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"1\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\",\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"500\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" +\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" fitting\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" \"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"₹\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"300\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" \"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"–\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" \"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"₹\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"800\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\").\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"  \\n\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"-\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" **\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"Time\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\":**\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" **\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"Same\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" day\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" to\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" \"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"1\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" \"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"day\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"**\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" (\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"0\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"‑\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"1\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" \"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"day\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\").\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"  \\n\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"-\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" **\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"Environmental\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" impact\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\":**\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" \"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"≈\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" \"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"17\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" \"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"kg\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" \"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"CO\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"₂\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"e\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" and\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" \"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"1\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\".\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"8\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" \"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"kg\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" \"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"e\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"‑\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"w\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"aste\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" avoided\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\".\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"  \\n\\n\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"*\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"Why\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" this\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" option\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" ranks\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" highest\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\":*\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"  \\n\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"-\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" Lowest\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" total\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" cost\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" (\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"well\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" under\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" a\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" new\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" laptop\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" at\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" ~\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"₹\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"45\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\",\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"000\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\").\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"  \\n\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"-\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" Quick\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" turnaround\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\",\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" keeping\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" the\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" laptop\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" usable\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" for\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" another\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" year\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\".\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"  \\n\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"-\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" Significant\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" carbon\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"‑\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"e\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"vidence\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" benefit\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" compared\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" with\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" buying\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" new\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\".\\n\\n\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"**\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"Other\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" options\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" (\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"for\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" reference\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\")**\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"  \\n\\n\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"|\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" Option\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" |\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" Shop\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" |\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" Cost\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" (\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"₹\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\")\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" |\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" Time\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" |\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" Impact\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" |\\n\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"|\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"--------\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"|\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"------\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"|\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"----------\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"|\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"------\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"|\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"--------\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"|\\n\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"|\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" Repair\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" (\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"new\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" part\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\")\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" |\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" Fix\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"Point\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" Laptop\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" Care\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" |\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" \"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"1\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\",\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"800\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" \"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"–\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" \"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"3\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\",\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"800\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" |\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" \"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"1\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"‑\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"2\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" \"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"days\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" |\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" \"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"≈\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" \"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"17\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" \"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"kg\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" \"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"CO\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"₂\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"e\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" avoided\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" |\\n\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"|\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" Res\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"ell\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" \\u0026\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" replace\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" (\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"buy\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"back\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\")\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" |\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" Green\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"Loop\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" E\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"‑\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"Waste\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" |\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" \"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"36\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\",\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"000\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" \"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"–\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" \"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"43\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\",\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"000\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" (\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"net\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\")\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" |\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" Same\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" day\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"‑\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"2\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" \"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"days\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" |\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" \"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"≈\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" \"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"50\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" \"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"kg\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" \"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"CO\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"₂\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"e\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" avoided\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" |\\n\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"|\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" Buy\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" new\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" laptop\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" |\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" –\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" |\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" \"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"45\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\",\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"000\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" (\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"baseline\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\")\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" |\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" –\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" |\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" No\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" saving\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" |\\n\\n\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"*\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"All\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" numbers\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" are\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" the\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" demo\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" data\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" returned\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" by\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" the\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" partner\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" shops\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\".*\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"  \\n\\n\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"If\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" you\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"’d\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" like\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" to\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" proceed\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" with\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" the\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" top\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"‑\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"rank\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"ed\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" repair\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\",\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592319,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" let\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592320,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" me\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592320,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" know\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592320,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" and\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592320,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" I\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592320,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" can\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592320,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" open\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592320,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" a\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592320,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" Whats\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592320,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"App\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592320,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" pre\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592320,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"‑\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592320,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"fill\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592320,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" for\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592320,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" **\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592320,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"Re\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592320,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"Part\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592320,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" Exchange\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592320,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"**\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592320,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\".\"},\"logprobs\":null,\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-100d757f-d421-4f06-8946-9da529fa6d6f\",\"object\":\"chat.completion.chunk\",\"created\":1797592320,\"model\":\"openai/gpt-oss-120b\",\"system_fingerprint\":\"fp_bb691ea66b\",\"choices\":[{\"index\":0,\"delta\":{},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"x_groq\":{\"id\":\"req_01ma4dm0kaesmtj1a46j78etk0\",\"usage\":{\"queue_time\":0.367640139,\"prompt_tokens\":6248,\"prompt_time\":0.154152106,\"completion_tokens\":386,\"completion_time\":0.940909597,\"total_tokens\":6634,\"total_time\":1.095061703,\"prompt_tokens_details\":{\"cached_tokens\":2816},\"completion_tokens_details\":{\"reasoning_tokens\":7}}},\"usage\":{\"queue_time\":0.367640139,\"prompt_tokens\":6248,\"prompt_time\":0.154152106,\"completion_tokens\":386,\"completion_time\":0.940909597,\"total_tokens\":6634,\"total_time\":1.095061703,\"prompt_tokens_details\":{\"cached_tokens\":2816},\"completion_tokens_details\":{\"reasoning_tokens\":7}}}\n\ndata: [DONE]\n\n"
+    }
+  ],
+  "ms": 26917
+}
