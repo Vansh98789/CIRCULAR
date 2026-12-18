@@ -1,0 +1,29 @@
+{
+  "slug": "greenloop_peenya",
+  "name": "GreenLoop E-Waste",
+  "tagline": "Laptop buyback and responsible e-waste take-back",
+  "role": "recycler",
+  "dataStatus": "demo",
+  "city": "Bengaluru",
+  "area": "Peenya Industrial Area",
+  "address": "Demo address, Peenya Industrial Area, Bengaluru",
+  "whatsapp": null,
+  "languages": ["English", "Kannada", "Hindi"],
+  "brands": [],
+  "pickup": true,
+  "repairWarrantyDays": 0,
+  "certification": "Demo site: no CPCB registration. A real recycler shows its registration number here.",
+  "hours": {
+    "mon": { "open": "09:30", "close": "18:00" },
+    "tue": { "open": "09:30", "close": "18:00" },
+    "wed": { "open": "09:30", "close": "18:00" },
+    "thu": { "open": "09:30", "close": "18:00" },
+    "fri": { "open": "09:30", "close": "18:00" },
+    "sat": { "open": "09:30", "close": "14:00" },
+    "sun": "closed"
+  },
+  "offers": [
+    { "issue": "buyback", "kind": "buyback", "label": "Buyback of working or repairable laptops", "priceMin": 2000, "priceMax": 9000, "daysMin": 0, "daysMax": 2, "partCondition": "none", "note": "Data wiped on request; price depends on model and condition." },
+    { "issue": "recycle", "kind": "recycle", "label": "Certified take-back of dead laptops", "priceMin": 0, "priceMax": 600, "daysMin": 0, "daysMax": 3, "partCondition": "none", "note": "Free home pickup for 3 or more devices." }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "slug": "reparts_sp_road",
+  "name": "RePart Exchange",
+  "tagline": "Tested refurbished laptop parts with a 3-month guarantee",
+  "role": "parts",
+  "dataStatus": "demo",
+  "city": "Bengaluru",
+  "area": "SP Road",
+  "address": "Demo address, SP Road, Bengaluru",
+  "whatsapp": null,
+  "languages": ["English", "Hindi", "Kannada"],
+  "brands": [],
+  "pickup": false,
+  "repairWarrantyDays": 0,
+  "hours": {
+    "mon": { "open": "10:00", "close": "19:30" },
+    "tue": { "open": "10:00", "close": "19:30" },
+    "wed": { "open": "10:00", "close": "19:30" },
+    "thu": { "open": "10:00", "close": "19:30" },
+    "fri": { "open": "10:00", "close": "19:30" },
+    "sat": { "open": "10:00", "close": "19:30" },
+    "sun": "closed"
+  },
+  "offers": [
+    { "issue": "battery", "kind": "refurb_part", "label": "Refurbished battery, tested above 85% health", "priceMin": 1600, "priceMax": 3200, "daysMin": 0, "daysMax": 1, "partCondition": "refurbished" },
+    { "issue": "screen", "kind": "refurb_part", "label": "Refurbished 15.6\" FHD panel", "priceMin": 2400, "priceMax": 4200, "daysMin": 0, "daysMax": 2, "partCondition": "refurbished" },
+    { "issue": "keyboard", "kind": "refurb_part", "label": "Refurbished keyboard", "priceMin": 700, "priceMax": 1500, "daysMin": 0, "daysMax": 1, "partCondition": "refurbished" },
+    { "issue": "not_charging", "kind": "new_part", "label": "DC jack or USB-C port board", "priceMin": 350, "priceMax": 1200, "daysMin": 0, "daysMax": 1, "partCondition": "new" },
+    { "issue": "slow_storage", "kind": "new_part", "label": "512 GB NVMe SSD", "priceMin": 2700, "priceMax": 3600, "daysMin": 0, "daysMax": 0, "partCondition": "new" }
+  ]
+}

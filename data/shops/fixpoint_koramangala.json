@@ -1,0 +1,34 @@
+{
+  "slug": "fixpoint_koramangala",
+  "name": "FixPoint Laptop Care",
+  "tagline": "Chip-level laptop repair, same-day charging fixes",
+  "role": "repair",
+  "dataStatus": "demo",
+  "city": "Bengaluru",
+  "area": "Koramangala",
+  "address": "Demo address, 5th Block, Koramangala, Bengaluru",
+  "whatsapp": null,
+  "languages": ["English", "Kannada", "Hindi", "Tamil"],
+  "brands": ["HP", "Dell", "Lenovo", "ASUS", "Acer"],
+  "pickup": true,
+  "repairWarrantyDays": 90,
+  "hours": {
+    "mon": { "open": "10:00", "close": "20:30" },
+    "tue": { "open": "10:00", "close": "20:30" },
+    "wed": { "open": "10:00", "close": "20:30" },
+    "thu": { "open": "10:00", "close": "20:30" },
+    "fri": { "open": "10:00", "close": "20:30" },
+    "sat": { "open": "10:00", "close": "20:30" },
+    "sun": "closed"
+  },
+  "offers": [
+    { "issue": "not_charging", "label": "Charging port or DC jack repair", "priceMin": 900, "priceMax": 2500, "daysMin": 0, "daysMax": 1, "partCondition": "new" },
+    { "issue": "battery", "label": "Battery replacement", "priceMin": 2800, "priceMax": 5500, "daysMin": 0, "daysMax": 2, "partCondition": "new" },
+    { "issue": "screen", "label": "Screen replacement (15.6\" FHD)", "priceMin": 4500, "priceMax": 9500, "daysMin": 1, "daysMax": 3, "partCondition": "new" },
+    { "issue": "keyboard", "label": "Keyboard replacement", "priceMin": 1800, "priceMax": 3800, "daysMin": 1, "daysMax": 2, "partCondition": "new" },
+    { "issue": "no_power", "label": "Motherboard chip-level repair", "priceMin": 3500, "priceMax": 12000, "daysMin": 2, "daysMax": 5, "partCondition": "none", "note": "Diagnosis first; no fix, no charge." },
+    { "issue": "liquid_damage", "label": "Liquid spill cleaning and repair", "priceMin": 2500, "priceMax": 11000, "daysMin": 2, "daysMax": 6, "partCondition": "none", "note": "Switch the laptop off and bring it in quickly." },
+    { "issue": "slow_storage", "label": "SSD upgrade with data transfer", "priceMin": 2600, "priceMax": 5200, "daysMin": 0, "daysMax": 1, "partCondition": "new" },
+    { "issue": "overheating", "label": "Fan cleaning and thermal paste", "priceMin": 700, "priceMax": 1500, "daysMin": 0, "daysMax": 0, "partCondition": "none" }
+  ]
+}

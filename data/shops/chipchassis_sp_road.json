@@ -1,0 +1,32 @@
+{
+  "slug": "chipchassis_sp_road",
+  "name": "Chip & Chassis Repairs",
+  "tagline": "Budget laptop repairs with refurbished parts, SP Road",
+  "role": "repair",
+  "dataStatus": "demo",
+  "city": "Bengaluru",
+  "area": "SP Road",
+  "address": "Demo address, SP Road, Bengaluru",
+  "whatsapp": null,
+  "languages": ["Kannada", "English", "Hindi", "Telugu"],
+  "brands": ["HP", "Dell", "Lenovo", "Acer"],
+  "pickup": false,
+  "repairWarrantyDays": 30,
+  "hours": {
+    "mon": { "open": "10:30", "close": "20:00" },
+    "tue": { "open": "10:30", "close": "20:00" },
+    "wed": { "open": "10:30", "close": "20:00" },
+    "thu": { "open": "10:30", "close": "20:00" },
+    "fri": { "open": "10:30", "close": "20:00" },
+    "sat": { "open": "10:30", "close": "20:00" },
+    "sun": { "open": "11:00", "close": "15:00" }
+  },
+  "offers": [
+    { "issue": "not_charging", "label": "Charging port repair", "priceMin": 700, "priceMax": 1800, "daysMin": 0, "daysMax": 1, "partCondition": "used" },
+    { "issue": "screen", "kind": "refurb_part", "label": "Screen replacement with a refurbished panel", "priceMin": 3200, "priceMax": 5800, "daysMin": 1, "daysMax": 2, "partCondition": "refurbished" },
+    { "issue": "keyboard", "kind": "refurb_part", "label": "Refurbished keyboard fitted", "priceMin": 1100, "priceMax": 2200, "daysMin": 0, "daysMax": 1, "partCondition": "refurbished" },
+    { "issue": "hinge_body", "label": "Hinge and body repair", "priceMin": 1200, "priceMax": 3500, "daysMin": 1, "daysMax": 3, "partCondition": "used" },
+    { "issue": "software", "label": "Windows reinstall and virus cleanup", "priceMin": 500, "priceMax": 1200, "daysMin": 0, "daysMax": 0, "partCondition": "none" },
+    { "issue": "buyback", "kind": "buyback", "label": "Buys broken laptops for parts", "priceMin": 1500, "priceMax": 7000, "daysMin": 0, "daysMax": 0, "partCondition": "none", "note": "Price depends on model and which parts still work." }
+  ]
+}
