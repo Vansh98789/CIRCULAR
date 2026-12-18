@@ -11,7 +11,7 @@ technical use of the spec, impact and idea quality.
 | --- | --- | --- |
 | Front | `sites/front/` | Orchestration, decision logic, WhatsApp booking |
 | Shop sites | `data/shops/*.json` + `templates/shop/` | Repair shops, parts seller, recycler. One template, different data |
-| Join kit | `sites/kit/` | Mobile form that generates a shop site (zip) |
+| Join kit | `sites/front/join/` | Mobile form that generates a shop site (zip), served by the front site |
 
 Each site is built into its own folder under `dist/<slug>/` and deployed to its own
 origin. Independent origins are what make "sites that never agreed to work together"
@@ -28,6 +28,9 @@ conformance failures and the starter kit exercises the same code the demo uses.
 Plain, tested code in `packages/core/decision.js`. The LLM extracts facts and explains the
 result. It does not compute it.
 
+- Cost per year of use: a repair buys the years the laptop has left (6-year life assumed),
+  and a new laptop buys a full life. This stops an expensive repair on an old laptop from
+  looking cheap.
 - Repair cost range versus replacement value of the device.
 - Warranty guidance, with a link to the brand's official warranty check.
 - Turnaround time from the shop replies.
