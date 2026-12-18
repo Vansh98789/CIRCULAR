@@ -1,0 +1,917 @@
+{
+  "id": "dev-05",
+  "set": "dev",
+  "tags": [
+    "core",
+    "slow_storage"
+  ],
+  "expect": {
+    "type": "decision",
+    "issue": "slow_storage",
+    "brand": "Acer",
+    "age_years": 3,
+    "damage_types": [
+      "wear",
+      "unknown",
+      "defect"
+    ]
+  },
+  "shops": "scripted",
+  "page_status": "Assistant ready.",
+  "turns": [
+    {
+      "user": "Acer Aspire 5, 3 years old, very slow, I want to upgrade to an SSD.",
+      "bot": [
+        "Verdict – Repair with a new SSD (RePart Exchange)\n\nWhy: Cheapest route (₹3,000 – ₹4,400) and keeps the laptop alive for ~3 more years.\nCost: ₹3,000 – ₹4,400 (≈₹1,233 per year).\nTime: Same‑day service (no wait).\nCO₂e impact: ≈50 kg CO₂e and 1.8 kg e‑waste avoided.\n\nDemo note: these are sample prices from demo shops."
+      ],
+      "consents": [
+        "🔗 Contact Chip & Chassis Repairs (repair shop, SP Road) on your behalf?\nlocalhost:9082 · est. ~198 tokens\n“CIRCULAR request: Acer Aspire 5 laptop, 3 yrs, issue=slow_storage. Quote price range and days.”\n✓ Allowed",
+        "🔗 Contact FixPoint Laptop Care (repair shop, Koramangala) on your behalf?\nlocalhost:9081 · est. ~198 tokens\n“CIRCULAR request: Acer Aspire 5 laptop, 3 yrs, issue=slow_storage. Quote price range and days.”\n✓ Allowed",
+        "🔗 Contact GreenLoop E-Waste (recycler, Peenya Industrial Area) on your behalf?\n[::1]:9084 · est. ~194 tokens\n“CIRCULAR request: Acer Aspire 5 laptop, 3 yrs, issue=buyback. Quote price range and days.”\n✓ Allowed",
+        "🔗 Contact RePart Exchange (parts seller, SP Road) on your behalf?\nlocalhost:9083 · est. ~198 tokens\n“CIRCULAR request: Acer Aspire 5 laptop, 3 yrs, issue=slow_storage. Quote price range and days.”\n✓ Allowed"
+      ],
+      "dialogs": [],
+      "timedOut": false,
+      "ms": 18244
+    }
+  ],
+  "decision": {
+    "ok": true,
+    "verdict": {
+      "decision": "Repair",
+      "option_id": "reparts_sp_road:new_part",
+      "headline": "Repair: Repair with a new part at RePart Exchange, ₹3,000–₹4,400, same day.",
+      "why": [
+        "Costs ₹3,000–₹4,400, well under a new laptop at ₹45,000.",
+        "Part ₹2,700–₹3,600 from RePart Exchange, plus about ₹300–₹800 to have a repair shop fit it."
+      ]
+    },
+    "device_value_now_inr": 18984,
+    "replacement_price_inr": 45000,
+    "weights": {
+      "cost": 0.5,
+      "time": 0.2,
+      "impact": 0.3
+    },
+    "options": [
+      {
+        "option_id": "reparts_sp_road:new_part",
+        "title": "Repair with a new part",
+        "kind": "new_part",
+        "outcome": "keep",
+        "shop_id": "reparts_sp_road",
+        "shop_name": "RePart Exchange",
+        "data_status": "demo",
+        "detail": "",
+        "cost_min_inr": 3000,
+        "cost_max_inr": 4400,
+        "cost": "₹3,000–₹4,400",
+        "years_of_use": 3,
+        "cost_per_year": "₹1,233/year",
+        "days_min": 0,
+        "days_max": 0,
+        "time": "same day",
+        "co2e_avoided_kg": 50,
+        "ewaste_avoided_kg": 1.8,
+        "impact": "≈50 kg CO2e and 1.8 kg of e-waste avoided",
+        "score": 77,
+        "flags": [
+          "demo_data"
+        ],
+        "reasons": [
+          "Costs ₹3,000–₹4,400, well under a new laptop at ₹45,000.",
+          "Part ₹2,700–₹3,600 from RePart Exchange, plus about ₹300–₹800 to have a repair shop fit it."
+        ],
+        "bookable": false,
+        "rank": 1
+      },
+      {
+        "option_id": "fixpoint_koramangala:repair",
+        "title": "Repair",
+        "kind": "repair",
+        "outcome": "keep",
+        "shop_id": "fixpoint_koramangala",
+        "shop_name": "FixPoint Laptop Care",
+        "data_status": "demo",
+        "detail": "",
+        "cost_min_inr": 2600,
+        "cost_max_inr": 5200,
+        "cost": "₹2,600–₹5,200",
+        "years_of_use": 3,
+        "cost_per_year": "₹1,300/year",
+        "days_min": 0,
+        "days_max": 1,
+        "time": "same day to 1 day",
+        "co2e_avoided_kg": 50,
+        "ewaste_avoided_kg": 1.8,
+        "impact": "≈50 kg CO2e and 1.8 kg of e-waste avoided",
+        "score": 76,
+        "flags": [
+          "demo_data"
+        ],
+        "reasons": [
+          "Costs ₹2,600–₹5,200, well under a new laptop at ₹45,000."
+        ],
+        "bookable": true,
+        "rank": 2
+      },
+      {
+        "option_id": "chipchassis_sp_road:buyback",
+        "title": "Resell and replace",
+        "kind": "buyback",
+        "outcome": "reuse",
+        "shop_id": "chipchassis_sp_road",
+        "shop_name": "Chip & Chassis Repairs",
+        "data_status": "demo",
+        "detail": "",
+        "cost_min_inr": 38000,
+        "cost_max_inr": 43500,
+        "cost": "₹38,000–₹43,500",
+        "years_of_use": 6,
+        "cost_per_year": "₹6,792/year",
+        "days_min": 0,
+        "days_max": 0,
+        "time": "same day",
+        "co2e_avoided_kg": 50,
+        "ewaste_avoided_kg": 1.8,
+        "impact": "≈50 kg CO2e avoided, laptop reused",
+        "score": 40,
+        "flags": [
+          "demo_data"
+        ],
+        "reasons": [
+          "Chip & Chassis Repairs pays ₹1,500–₹7,000; you then buy new for about ₹45,000."
+        ],
+        "bookable": true,
+        "rank": 3
+      },
+      {
+        "option_id": "greenloop_peenya:buyback",
+        "title": "Resell and replace",
+        "kind": "buyback",
+        "outcome": "reuse",
+        "shop_id": "greenloop_peenya",
+        "shop_name": "GreenLoop E-Waste",
+        "data_status": "demo",
+        "detail": "",
+        "cost_min_inr": 36000,
+        "cost_max_inr": 43000,
+        "cost": "₹36,000–₹43,000",
+        "years_of_use": 6,
+        "cost_per_year": "₹6,583/year",
+        "days_min": 0,
+        "days_max": 2,
+        "time": "same day to 2 days",
+        "co2e_avoided_kg": 50,
+        "ewaste_avoided_kg": 1.8,
+        "impact": "≈50 kg CO2e avoided, laptop reused",
+        "score": 40,
+        "flags": [
+          "demo_data"
+        ],
+        "reasons": [
+          "GreenLoop E-Waste pays ₹2,000–₹9,000; you then buy new for about ₹45,000."
+        ],
+        "bookable": true,
+        "rank": 4
+      },
+      {
+        "option_id": "replace",
+        "title": "Buy a new laptop",
+        "kind": "replace",
+        "outcome": "replace",
+        "shop_id": null,
+        "shop_name": null,
+        "data_status": null,
+        "detail": "Comparable new laptop",
+        "cost_min_inr": 45000,
+        "cost_max_inr": 45000,
+        "cost": "₹45,000",
+        "years_of_use": 6,
+        "cost_per_year": "₹7,500/year",
+        "days_min": 0,
+        "days_max": 2,
+        "time": "same day to 2 days",
+        "co2e_avoided_kg": 0,
+        "ewaste_avoided_kg": 0,
+        "impact": "No saving: a new laptop is made",
+        "score": 19,
+        "flags": [],
+        "reasons": [
+          "Baseline for comparison. The old laptop's fate is unknown."
+        ],
+        "bookable": false,
+        "rank": 5
+      }
+    ],
+    "assumptions": [
+      "No price given, so a comparable new laptop is assumed to cost ₹45,000.",
+      "A working laptop is assumed to lose 25% of its value each year (floor 10%): about ₹18,984 now.",
+      "A laptop is assumed to be useful for 6 years, so a repair buys about 3 more years. Costs are compared per year of use.",
+      "A new laptop's footprint is counted as ≈100 kg CO2e, the low end of published figures; a repair is credited with the share its extra years defer.",
+      "A part bought from a parts seller is assumed to cost ₹300–₹800 more to have fitted at a repair shop."
+    ],
+    "sources": [
+      {
+        "title": "Dell product carbon footprint reports (Dell 14 DC14255, Dell Pro 14 PC14255, Dell Pro 15 Essential, Dell 15 DC15255)",
+        "url": "https://www.delltechnologies.com/asset/en-my/products/laptops-and-2-in-1s/technical-support/dell-15-dc15255-laptop-pcf-report.pdf",
+        "finding": "Total footprints of 96.8 to 170 kg CO2e per laptop (EU baseline)."
+      },
+      {
+        "title": "E-Waste (Management) Rules, 2022, CPCB EPR portal",
+        "url": "https://eprewaste.cpcb.gov.in/",
+        "finding": "In force since 1 April 2023. Recyclers and refurbishers must be registered on the CPCB portal."
+      },
+      {
+        "title": "CIRCULAR assumption",
+        "url": null,
+        "finding": "A typical 14 to 15 inch laptop weighs about 1.4 to 2.2 kg; CIRCULAR uses 1.8 kg."
+      }
+    ],
+    "honesty": "Prices are the shops' published ranges. The final price is confirmed with the shop on WhatsApp.",
+    "demo_note": "Note: these shops are demo listings, so the prices are samples."
+  },
+  "booking": null,
+  "page_errors": [],
+  "trace": [
+    {
+      "agent": "circular",
+      "provider": "gemini",
+      "model": "models/gemini-3.5-flash-lite",
+      "status": 200,
+      "ms": 2890,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_case",
+          "website_check_warranty",
+          "website_rank_options",
+          "website_book_on_whatsapp",
+          "chipchassis_sp_road",
+          "fixpoint_koramangala",
+          "greenloop_peenya",
+          "reparts_sp_road",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the CIRCULAR assistant. You help people in India decide whether to repai… (7021 chars)"
+          },
+          {
+            "role": "user",
+            "content": "Acer Aspire 5, 3 years old, very slow, I want to upgrade to an SSD."
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"Jxwla87uH_nTmNMP_7mLoAE\",\"object\":\"chat.completion.chunk\",\"created\":1797594154,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"index\":0,\"id\":\"call_5600076176237491303\",\"type\":\"function\",\"function\":{\"name\":\"website_get_case\",\"arguments\":\"{}\"},\"extra_content\":{\"google\":{\"thought_signature\":\"EqQBCqEBAVjVB3tnh3l2yTlFs4KQSg8NhO1KlqeaNRtJrikKtAJqqL1EHB31nzxU+SY2/EGYhpoTcxTtqenDXEguyW6X4DWTagZLSR+KziPxqUrMPOomb/MxZWvHMPI2+uaWT5RASXrv3zeIQR+xDqLgAAnzN0MLMskir8T4xLMyeI3QPX8T9sL3Aav0nhA/0omxB58sDHLj7mEmRD/X1i7e8IrQ4Cg=\"}}}]},\"finish_reason\":null}]}\n\ndata: {\"id\":\"Jxwla87uH_nTmNMP_7mLoAE\",\"object\":\"chat.completion.chunk\",\"created\":1797594154,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"tool_calls\"}]}\n\ndata: {\"id\":\"Jxwla87uH_nTmNMP_7mLoAE\",\"object\":\"chat.completion.chunk\",\"created\":1797594154,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[],\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":3219,\"total_tokens\":3231}}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "circular",
+      "provider": "gemini",
+      "model": "models/gemini-3.5-flash-lite",
+      "status": 200,
+      "ms": 2631,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_case",
+          "website_check_warranty",
+          "website_rank_options",
+          "website_book_on_whatsapp",
+          "chipchassis_sp_road",
+          "fixpoint_koramangala",
+          "greenloop_peenya",
+          "reparts_sp_road",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the CIRCULAR assistant. You help people in India decide whether to repai… (7021 chars)"
+          },
+          {
+            "role": "user",
+            "content": "Acer Aspire 5, 3 years old, very slow, I want to upgrade to an SSD."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_5600076176237491303",
+                "type": "function",
+                "function": {
+                  "name": "website_get_case",
+                  "arguments": "{}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqQBCqEBAVjVB3tnh3l2yTlFs4KQSg8NhO1KlqeaNRtJrikKtAJqqL1EHB31nzxU+SY2/EGYhpoTcxTtqenDXEguyW6X4DWTagZLSR+KziPxqUrMPOomb/MxZWvHMPI2+uaWT5RASXrv3zeIQR+xDqLgAAnzN0MLMskir8T4xLMyeI3QPX8T9sL3Aav0nhA/0omxB58sDHLj7mEmRD/X1i7e8IrQ4Cg="
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_5600076176237491303",
+            "name": "website_get_case",
+            "content": "{\"action\":\"http://127.0.0.1:9090/circular#get_case\",\"requestId\":\"d02f1311-bc63-40f8-9f24-ee11251d5c12:0\",\"status\":\"succeeded\",\"result\":{\"today\":\"2026-12-18\",\"today_text\":\"Fri, 18 Dec, 2026\",\"network\":[{\"shop_id\":\"chipchassis_sp_road\",\"name\":\"Chip & Chassis Repairs\",\"role\":\"repair\",\"area\":\"SP Road\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"chipchassis_sp_road\",\"page_link\":\"http://localhost:9082/\",\"whatsapp_available\":false},{\"shop_id\":\"fixpoint_koramangala\",\"name\":\"FixPoint Laptop Care\",\"role\":\"repair\",\"area\":\"Koramangala\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"fixpoint_koramangala\",\"page_link\":\"http://localhost:9081/\",\"whatsapp_available\":false},{\"shop_id\":\"greenloop_peenya\",\"name\":\"GreenLoop E-Waste\",\"role\":\"recycler\",\"area\":\"Peenya Industrial Area\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"greenloop_peenya\",\"page_link\":\"http://[::1]:9084/\",\"whatsapp_available\":false},{\"shop_id\":\"reparts_sp_road\",\"name\":\"RePart Exchange\",\"role\":\"parts\",\"area\":\"SP Road\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"reparts_sp_road\",\"page_link\":\"http://localhost:9083/\",\"whatsapp_available\":false}],\"issue_keys\":[\"not_charging\",\"battery\",\"screen\",\"keyboard\",\"liquid_damage\",\"no_power\",\"slow_storage\",\"overheating\",\"hinge_body\",\"software\",\"data_recovery\",\"buyback\",\"recycle\"],\"photo_notes\":null,\"latest_decision\":null,\"last_booking\":null,\"join_link\":\"http://127.0.0.1:9090/join/\"}}"
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"Khwla8yJGsrM4t4P14WMwAo\",\"object\":\"chat.completion.chunk\",\"created\":1797594156,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"index\":0,\"id\":\"call_14030413471370651657\",\"type\":\"function\",\"function\":{\"name\":\"website_check_warranty\",\"arguments\":\"{\\\"damage_type\\\":\\\"wear\\\",\\\"brand\\\":\\\"Acer\\\",\\\"age_months\\\":36}\"},\"extra_content\":{\"google\":{\"thought_signature\":\"EqQBCqEBAVjVB3vkJBmOu4bY1v99QSBrwaZnxZWS4nAFOJv0F+LG6rQn/hfGb4MbpoxY4TQ6b0/NTCJnmDteKI+nMiyr0sody7iMr8sDmzMKCpzYG+qX8hG8PejQJ4ub45UqEHF8NcW8pOPTSRqwfk4Cn+mM+PgF/GAiYgV9vTqHZdZkeEWDqDG19IgBQMg+lEZCt6loqrC7ExytVfjtFDcUi4Lli1E=\"}}},{\"index\":1,\"id\":\"call_14030413471370650836\",\"type\":\"function\",\"function\":{\"name\":\"chipchassis_sp_road\",\"arguments\":\"{\\\"request\\\":\\\"CIRCULAR request: Acer Aspire 5 laptop, 3 yrs, issue=slow_storage. Quote price range and days.\\\"}\"}},{\"index\":2,\"id\":\"call_14030413471370650015\",\"type\":\"function\",\"function\":{\"name\":\"fixpoint_koramangala\",\"arguments\":\"{\\\"request\\\":\\\"CIRCULAR request: Acer Aspire 5 laptop, 3 yrs, issue=slow_storage. Quote price range and days.\\\"}\"}},{\"index\":3,\"id\":\"call_14030413471370653290\",\"type\":\"function\",\"function\":{\"name\":\"greenloop_peenya\",\"arguments\":\"{\\\"request\\\":\\\"CIRCULAR request: Acer Aspire 5 laptop, 3 yrs, issue=buyback. Quote price range and days.\\\"}\"}},{\"index\":4,\"id\":\"call_14030413471370652469\",\"type\":\"function\",\"function\":{\"name\":\"reparts_sp_road\",\"arguments\":\"{\\\"request\\\":\\\"CIRCULAR request: Acer Aspire 5 laptop, 3 yrs, issue=slow_storage. Quote price range and days.\\\"}\"}}]},\"finish_reason\":null}]}\n\ndata: {\"id\":\"Khwla8yJGsrM4t4P14WMwAo\",\"object\":\"chat.completion.chunk\",\"created\":1797594156,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"tool_calls\"}]}\n\ndata: {\"id\":\"Khwla8yJGsrM4t4P14WMwAo\",\"object\":\"chat.completion.chunk\",\"created\":1797594156,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[],\"usage\":{\"completion_tokens\":214,\"prompt_tokens\":3723,\"total_tokens\":3937}}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "shop",
+      "provider": "scripted",
+      "model": "scripted-shop",
+      "status": 200,
+      "ms": 0,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_shop_info",
+          "website_quote_repair",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the assistant on the Chip & Chassis Repairs website, a laptop repair sho… (6105 chars)"
+          },
+          {
+            "role": "user",
+            "content": "CIRCULAR request: Acer Aspire 5 laptop, 3 yrs, issue=slow_storage. Quote price range and days."
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"index\":0,\"id\":\"call_jbxx3f32\",\"type\":\"function\",\"function\":{\"name\":\"website_quote_repair\",\"arguments\":\"{\\\"issue\\\":\\\"slow_storage\\\",\\\"brand\\\":\\\"Acer\\\",\\\"age_years\\\":3}\"}}]},\"finish_reason\":null}]}\n\ndata: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"tool_calls\"}]}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "shop",
+      "provider": "scripted",
+      "model": "scripted-shop",
+      "status": 200,
+      "ms": 0,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_shop_info",
+          "website_quote_repair",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the assistant on the Chip & Chassis Repairs website, a laptop repair sho… (6105 chars)"
+          },
+          {
+            "role": "user",
+            "content": "CIRCULAR request: Acer Aspire 5 laptop, 3 yrs, issue=slow_storage. Quote price range and days."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_jbxx3f32",
+                "type": "function",
+                "function": {
+                  "name": "website_quote_repair",
+                  "arguments": "{\"issue\":\"slow_storage\",\"brand\":\"Acer\",\"age_years\":3}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_jbxx3f32",
+            "name": "website_quote_repair",
+            "content": "{\"action\":\"http://localhost:9082/chipchassis_sp_road#quote_repair\",\"requestId\":\"adb1fccf-74aa-4c63-8e5d-a1d6e69bbf07:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"shop_id\":\"chipchassis_sp_road\",\"shop_name\":\"Chip & Chassis Repairs\",\"role\":\"repair\",\"data_status\":\"demo\",\"issue\":\"slow_storage\",\"issue_label\":\"Slow, or storage upgrade (SSD)\",\"confirm_step\":\"Prices are ranges. This is a demo shop with no WhatsApp number.\",\"status\":\"declined\",\"reason\":\"Chip & Chassis Repairs does not list \\\"Slow, or storage upgrade (SSD)\\\".\",\"alternatives\":[{\"offer_id\":\"buyback_buyback\",\"kind\":\"buyback\",\"label\":\"Buys broken laptops for parts\",\"issue\":\"buyback\",\"price_min_inr\":1500,\"price_max_inr\":7000,\"price\":\"₹1,500–₹7,000\",\"days_min\":0,\"days_max\":0,\"turnaround\":\"same day\",\"part_condition\":\"none\",\"note\":\"Price depends on model and which parts still work.\"}],\"quotes\":[],\"notes\":[\"Repairs carry a 30-day shop warranty.\"],\"page_url\":\"http://localhost:9082/\"}}"
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"DECLINED shop_id=chipchassis_sp_road reason=Chip & Chassis Repairs does not list \\\"Slow, or storage upgrade (SSD)\\\".\\nQUOTE shop_id=chipchassis_sp_road kind=buyback offer=buyback_buyback price_min=1500 price_max=7000 days_min=0 days_max=0 part=none\\nRepairs carry a 30-day shop warranty.\"},\"finish_reason\":null}]}\n\ndata: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}]}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "shop",
+      "provider": "scripted",
+      "model": "scripted-shop",
+      "status": 200,
+      "ms": 0,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_shop_info",
+          "website_quote_repair",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the assistant on the FixPoint Laptop Care website, a laptop repair shop … (6137 chars)"
+          },
+          {
+            "role": "user",
+            "content": "CIRCULAR request: Acer Aspire 5 laptop, 3 yrs, issue=slow_storage. Quote price range and days."
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"index\":0,\"id\":\"call_fm23673m\",\"type\":\"function\",\"function\":{\"name\":\"website_quote_repair\",\"arguments\":\"{\\\"issue\\\":\\\"slow_storage\\\",\\\"brand\\\":\\\"Acer\\\",\\\"age_years\\\":3}\"}}]},\"finish_reason\":null}]}\n\ndata: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"tool_calls\"}]}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "shop",
+      "provider": "scripted",
+      "model": "scripted-shop",
+      "status": 200,
+      "ms": 0,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_shop_info",
+          "website_quote_repair",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the assistant on the FixPoint Laptop Care website, a laptop repair shop … (6137 chars)"
+          },
+          {
+            "role": "user",
+            "content": "CIRCULAR request: Acer Aspire 5 laptop, 3 yrs, issue=slow_storage. Quote price range and days."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_fm23673m",
+                "type": "function",
+                "function": {
+                  "name": "website_quote_repair",
+                  "arguments": "{\"issue\":\"slow_storage\",\"brand\":\"Acer\",\"age_years\":3}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_fm23673m",
+            "name": "website_quote_repair",
+            "content": "{\"action\":\"http://localhost:9081/fixpoint_koramangala#quote_repair\",\"requestId\":\"bf779dc1-a769-4e08-9d49-aec2d67e2fd9:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"shop_id\":\"fixpoint_koramangala\",\"shop_name\":\"FixPoint Laptop Care\",\"role\":\"repair\",\"data_status\":\"demo\",\"issue\":\"slow_storage\",\"issue_label\":\"Slow, or storage upgrade (SSD)\",\"confirm_step\":\"Prices are ranges. This is a demo shop with no WhatsApp number.\",\"status\":\"quoted\",\"quotes\":[{\"offer_id\":\"slow_storage_repair\",\"kind\":\"repair\",\"label\":\"SSD upgrade with data transfer\",\"issue\":\"slow_storage\",\"price_min_inr\":2600,\"price_max_inr\":5200,\"price\":\"₹2,600–₹5,200\",\"days_min\":0,\"days_max\":1,\"turnaround\":\"same day to 1 day\",\"part_condition\":\"new\"}],\"notes\":[\"Repairs carry a 90-day shop warranty.\",\"Pickup from home is available.\"],\"page_url\":\"http://localhost:9081/\"}}"
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"QUOTE shop_id=fixpoint_koramangala kind=repair offer=slow_storage_repair price_min=2600 price_max=5200 days_min=0 days_max=1 part=new\\nRepairs carry a 90-day shop warranty. Pickup from home is available.\"},\"finish_reason\":null}]}\n\ndata: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}]}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "shop",
+      "provider": "scripted",
+      "model": "scripted-shop",
+      "status": 200,
+      "ms": 0,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_shop_info",
+          "website_quote_repair",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the assistant on the GreenLoop E-Waste website, a e-waste recycler in Pe… (6095 chars)"
+          },
+          {
+            "role": "user",
+            "content": "CIRCULAR request: Acer Aspire 5 laptop, 3 yrs, issue=buyback. Quote price range and days."
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"index\":0,\"id\":\"call_xqymcng2\",\"type\":\"function\",\"function\":{\"name\":\"website_quote_repair\",\"arguments\":\"{\\\"issue\\\":\\\"buyback\\\",\\\"brand\\\":\\\"Acer\\\",\\\"age_years\\\":3}\"}}]},\"finish_reason\":null}]}\n\ndata: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"tool_calls\"}]}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "shop",
+      "provider": "scripted",
+      "model": "scripted-shop",
+      "status": 200,
+      "ms": 0,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_shop_info",
+          "website_quote_repair",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the assistant on the GreenLoop E-Waste website, a e-waste recycler in Pe… (6095 chars)"
+          },
+          {
+            "role": "user",
+            "content": "CIRCULAR request: Acer Aspire 5 laptop, 3 yrs, issue=buyback. Quote price range and days."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_xqymcng2",
+                "type": "function",
+                "function": {
+                  "name": "website_quote_repair",
+                  "arguments": "{\"issue\":\"buyback\",\"brand\":\"Acer\",\"age_years\":3}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_xqymcng2",
+            "name": "website_quote_repair",
+            "content": "{\"action\":\"http://[::1]:9084/greenloop_peenya#quote_repair\",\"requestId\":\"fa77af59-5d84-4018-8ed1-913875ebfcc4:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"shop_id\":\"greenloop_peenya\",\"shop_name\":\"GreenLoop E-Waste\",\"role\":\"recycler\",\"data_status\":\"demo\",\"issue\":\"buyback\",\"issue_label\":\"Buys old or broken laptops\",\"confirm_step\":\"Prices are ranges. This is a demo shop with no WhatsApp number.\",\"status\":\"quoted\",\"quotes\":[{\"offer_id\":\"buyback_buyback\",\"kind\":\"buyback\",\"label\":\"Buyback of working or repairable laptops\",\"issue\":\"buyback\",\"price_min_inr\":2000,\"price_max_inr\":9000,\"price\":\"₹2,000–₹9,000\",\"days_min\":0,\"days_max\":2,\"turnaround\":\"same day to 2 days\",\"part_condition\":\"none\",\"note\":\"Data wiped on request; price depends on model and condition.\"}],\"notes\":[\"Pickup from home is available.\"],\"page_url\":\"http://[::1]:9084/\"}}"
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"QUOTE shop_id=greenloop_peenya kind=buyback offer=buyback_buyback price_min=2000 price_max=9000 days_min=0 days_max=2 part=none\\nPickup from home is available.\"},\"finish_reason\":null}]}\n\ndata: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}]}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "shop",
+      "provider": "scripted",
+      "model": "scripted-shop",
+      "status": 200,
+      "ms": 1,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_shop_info",
+          "website_quote_repair",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the assistant on the RePart Exchange website, a laptop parts seller in S… (6078 chars)"
+          },
+          {
+            "role": "user",
+            "content": "CIRCULAR request: Acer Aspire 5 laptop, 3 yrs, issue=slow_storage. Quote price range and days."
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"index\":0,\"id\":\"call_g9yyx5pw\",\"type\":\"function\",\"function\":{\"name\":\"website_quote_repair\",\"arguments\":\"{\\\"issue\\\":\\\"slow_storage\\\",\\\"brand\\\":\\\"Acer\\\",\\\"age_years\\\":3}\"}}]},\"finish_reason\":null}]}\n\ndata: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"tool_calls\"}]}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "shop",
+      "provider": "scripted",
+      "model": "scripted-shop",
+      "status": 200,
+      "ms": 0,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_shop_info",
+          "website_quote_repair",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the assistant on the RePart Exchange website, a laptop parts seller in S… (6078 chars)"
+          },
+          {
+            "role": "user",
+            "content": "CIRCULAR request: Acer Aspire 5 laptop, 3 yrs, issue=slow_storage. Quote price range and days."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_g9yyx5pw",
+                "type": "function",
+                "function": {
+                  "name": "website_quote_repair",
+                  "arguments": "{\"issue\":\"slow_storage\",\"brand\":\"Acer\",\"age_years\":3}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_g9yyx5pw",
+            "name": "website_quote_repair",
+            "content": "{\"action\":\"http://localhost:9083/reparts_sp_road#quote_repair\",\"requestId\":\"9e447131-bb92-4b33-94d6-f9d52abc8f5e:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"shop_id\":\"reparts_sp_road\",\"shop_name\":\"RePart Exchange\",\"role\":\"parts\",\"data_status\":\"demo\",\"issue\":\"slow_storage\",\"issue_label\":\"Slow, or storage upgrade (SSD)\",\"confirm_step\":\"Prices are ranges. This is a demo shop with no WhatsApp number.\",\"status\":\"quoted\",\"quotes\":[{\"offer_id\":\"slow_storage_new_part\",\"kind\":\"new_part\",\"label\":\"512 GB NVMe SSD\",\"issue\":\"slow_storage\",\"price_min_inr\":2700,\"price_max_inr\":3600,\"price\":\"₹2,700–₹3,600\",\"days_min\":0,\"days_max\":0,\"turnaround\":\"same day\",\"part_condition\":\"new\"}],\"notes\":[],\"page_url\":\"http://localhost:9083/\"}}"
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"QUOTE shop_id=reparts_sp_road kind=new_part offer=slow_storage_new_part price_min=2700 price_max=3600 days_min=0 days_max=0 part=new\\nPrices are ranges. This is a demo shop with no WhatsApp number.\"},\"finish_reason\":null}]}\n\ndata: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}]}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "circular",
+      "provider": "gemini",
+      "model": "models/gemini-3.5-flash-lite",
+      "status": 200,
+      "ms": 2502,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_case",
+          "website_check_warranty",
+          "website_rank_options",
+          "website_book_on_whatsapp",
+          "chipchassis_sp_road",
+          "fixpoint_koramangala",
+          "greenloop_peenya",
+          "reparts_sp_road",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the CIRCULAR assistant. You help people in India decide whether to repai… (7021 chars)"
+          },
+          {
+            "role": "user",
+            "content": "Acer Aspire 5, 3 years old, very slow, I want to upgrade to an SSD."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_5600076176237491303",
+                "type": "function",
+                "function": {
+                  "name": "website_get_case",
+                  "arguments": "{}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqQBCqEBAVjVB3tnh3l2yTlFs4KQSg8NhO1KlqeaNRtJrikKtAJqqL1EHB31nzxU+SY2/EGYhpoTcxTtqenDXEguyW6X4DWTagZLSR+KziPxqUrMPOomb/MxZWvHMPI2+uaWT5RASXrv3zeIQR+xDqLgAAnzN0MLMskir8T4xLMyeI3QPX8T9sL3Aav0nhA/0omxB58sDHLj7mEmRD/X1i7e8IrQ4Cg="
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_5600076176237491303",
+            "name": "website_get_case",
+            "content": "{\"action\":\"http://127.0.0.1:9090/circular#get_case\",\"requestId\":\"d02f1311-bc63-40f8-9f24-ee11251d5c12:0\",\"status\":\"succeeded\",\"result\":{\"today\":\"2026-12-18\",\"today_text\":\"Fri, 18 Dec, 2026\",\"network\":[{\"shop_id\":\"chipchassis_sp_road\",\"name\":\"Chip & Chassis Repairs\",\"role\":\"repair\",\"area\":\"SP Road\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"chipchassis_sp_road\",\"page_link\":\"http://localhost:9082/\",\"whatsapp_available\":false},{\"shop_id\":\"fixpoint_koramangala\",\"name\":\"FixPoint Laptop Care\",\"role\":\"repair\",\"area\":\"Koramangala\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"fixpoint_koramangala\",\"page_link\":\"http://localhost:9081/\",\"whatsapp_available\":false},{\"shop_id\":\"greenloop_peenya\",\"name\":\"GreenLoop E-Waste\",\"role\":\"recycler\",\"area\":\"Peenya Industrial Area\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"greenloop_peenya\",\"page_link\":\"http://[::1]:9084/\",\"whatsapp_available\":false},{\"shop_id\":\"reparts_sp_road\",\"name\":\"RePart Exchange\",\"role\":\"parts\",\"area\":\"SP Road\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"reparts_sp_road\",\"page_link\":\"http://localhost:9083/\",\"whatsapp_available\":false}],\"issue_keys\":[\"not_charging\",\"battery\",\"screen\",\"keyboard\",\"liquid_damage\",\"no_power\",\"slow_storage\",\"overheating\",\"hinge_body\",\"software\",\"data_recovery\",\"buyback\",\"recycle\"],\"photo_notes\":null,\"latest_decision\":null,\"last_booking\":null,\"join_link\":\"http://127.0.0.1:9090/join/\"}}"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_14030413471370651657",
+                "type": "function",
+                "function": {
+                  "name": "website_check_warranty",
+                  "arguments": "{\"damage_type\":\"wear\",\"brand\":\"Acer\",\"age_months\":36}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqQBCqEBAVjVB3vkJBmOu4bY1v99QSBrwaZnxZWS4nAFOJv0F+LG6rQn/hfGb4MbpoxY4TQ6b0/NTCJnmDteKI+nMiyr0sody7iMr8sDmzMKCpzYG+qX8hG8PejQJ4ub45UqEHF8NcW8pOPTSRqwfk4Cn+mM+PgF/GAiYgV9vTqHZdZkeEWDqDG19IgBQMg+lEZCt6loqrC7ExytVfjtFDcUi4Lli1E="
+                  }
+                }
+              },
+              {
+                "id": "call_14030413471370650836",
+                "type": "function",
+                "function": {
+                  "name": "chipchassis_sp_road",
+                  "arguments": "{\"request\":\"CIRCULAR request: Acer Aspire 5 laptop, 3 yrs, issue=slow_storage. Quote price range and days.\"}"
+                }
+              },
+              {
+                "id": "call_14030413471370650015",
+                "type": "function",
+                "function": {
+                  "name": "fixpoint_koramangala",
+                  "arguments": "{\"request\":\"CIRCULAR request: Acer Aspire 5 laptop, 3 yrs, issue=slow_storage. Quote price range and days.\"}"
+                }
+              },
+              {
+                "id": "call_14030413471370653290",
+                "type": "function",
+                "function": {
+                  "name": "greenloop_peenya",
+                  "arguments": "{\"request\":\"CIRCULAR request: Acer Aspire 5 laptop, 3 yrs, issue=buyback. Quote price range and days.\"}"
+                }
+              },
+              {
+                "id": "call_14030413471370652469",
+                "type": "function",
+                "function": {
+                  "name": "reparts_sp_road",
+                  "arguments": "{\"request\":\"CIRCULAR request: Acer Aspire 5 laptop, 3 yrs, issue=slow_storage. Quote price range and days.\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_14030413471370651657",
+            "name": "website_check_warranty",
+            "content": "{\"action\":\"http://127.0.0.1:9090/circular#check_warranty\",\"requestId\":\"a3e7b488-720c-48c9-89bb-2b0d2fbaadde:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"likely\":\"likely_not_covered\",\"summary\":\"Likely not covered by the manufacturer's warranty.\",\"reasons\":[\"Batteries and wear parts often have shorter or conditional cover. Check the brand's terms.\"],\"next_steps\":[\"An independent repair shop is usually the cheaper route for a laptop out of warranty.\"],\"official_link\":{\"brand\":\"Acer\",\"url\":\"https://www.acer.com/in-en/support\"},\"consumer_links\":[{\"title\":\"Right to Repair portal (Department of Consumer Affairs)\",\"url\":\"https://righttorepairindia.gov.in/\",\"why\":\"Brands list their repair, spare-part and service-centre information here.\"},{\"title\":\"National Consumer Helpline\",\"url\":\"https://consumerhelpline.gov.in/\",\"why\":\"File a grievance if a seller or brand refuses a valid warranty claim (Consumer Protection Act, 2019).\"}],\"disclaimer\":\"Guidance only, based on typical terms. The brand's warranty page and your invoice decide.\"}}"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_14030413471370650836",
+            "name": "chipchassis_sp_road",
+            "content": "{\"cruse\":1,\"text\":\"DECLINED shop_id=chipchassis_sp_road reason=Chip & Chassis Repairs does not list \\\"Slow, or storage upgrade (SSD)\\\".\\nQUOTE shop_id=chipchassis_sp_road kind=buyback offer=buyback_buyback price_min=1500 price_max=7000 days_min=0 days_max=0 part=none\\nRepairs carry a 30-day shop warranty.\",\"presentation\":null,\"source\":{\"origin\":\"localhost:9082\",\"network\":\"chipchassis_sp_road\",\"agent\":\"chipchassis_sp_road_desk\",\"invocation\":\"cruse-2\"}}"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_14030413471370650015",
+            "name": "fixpoint_koramangala",
+            "content": "{\"cruse\":1,\"text\":\"QUOTE shop_id=fixpoint_koramangala kind=repair offer=slow_storage_repair price_min=2600 price_max=5200 days_min=0 days_max=1 part=new\\nRepairs carry a 90-day shop warranty. Pickup from home is available.\",\"presentation\":null,\"source\":{\"origin\":\"localhost:9081\",\"network\":\"fixpoint_koramangala\",\"agent\":\"fixpoint_koramangala_desk\",\"invocation\":\"cruse-3\"}}"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_14030413471370653290",
+            "name": "greenloop_peenya",
+            "content": "{\"cruse\":1,\"text\":\"QUOTE shop_id=greenloop_peenya kind=buyback offer=buyback_buyback price_min=2000 price_max=9000 days_min=0 days_max=2 part=none\\nPickup from home is available.\",\"presentation\":null,\"source\":{\"origin\":\"[::1]:9084\",\"network\":\"greenloop_peenya\",\"agent\":\"greenloop_peenya_desk\",\"invocation\":\"cruse-4\"}}"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_14030413471370652469",
+            "name": "reparts_sp_road",
+            "content": "{\"cruse\":1,\"text\":\"QUOTE shop_id=reparts_sp_road kind=new_part offer=slow_storage_new_part price_min=2700 price_max=3600 days_min=0 days_max=0 part=new\\nPrices are ranges. This is a demo shop with no WhatsApp number.\",\"presentation\":null,\"source\":{\"origin\":\"localhost:9083\",\"network\":\"reparts_sp_road\",\"agent\":\"reparts_sp_road_desk\",\"invocation\":\"cruse-5\"}}"
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"Lhwla--yA-S1juMPh-rW8QQ\",\"object\":\"chat.completion.chunk\",\"created\":1797594160,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"index\":0,\"id\":\"call_12270747123062055329\",\"type\":\"function\",\"function\":{\"name\":\"website_rank_options\",\"arguments\":\"{\\\"quote_text\\\":\\\"DECLINED shop_id=chipchassis_sp_road reason=Chip & Chassis Repairs does not list \\\\\\\"Slow, or storage upgrade (SSD)\\\\\\\".\\\\nQUOTE shop_id=chipchassis_sp_road kind=buyback offer=buyback_buyback price_min=1500 price_max=7000 days_min=0 days_max=0 part=none\\\\nRepairs carry a 30-day shop warranty.\\\\nQUOTE shop_id=fixpoint_koramangala kind=repair offer=slow_storage_repair price_min=2600 price_max=5200 days_min=0 days_max=1 part=new\\\\nRepairs carry a 90-day shop warranty. Pickup from home is available.\\\\nQUOTE shop_id=greenloop_peenya kind=buyback offer=buyback_buyback price_min=2000 price_max=9000 days_min=0 days_max=2 part=none\\\\nPickup from home is available.\\\\nQUOTE shop_id=reparts_sp_road kind=new_part offer=slow_storage_new_part price_min=2700 price_max=3600 days_min=0 days_max=0 part=new\\\\nPrices are ranges. This is a demo shop with no WhatsApp number.\\\",\\\"problem\\\":\\\"very slow, want to upgrade to an SSD\\\",\\\"device\\\":{\\\"age_years\\\":3,\\\"brand\\\":\\\"Acer\\\"},\\\"warranty_likely\\\":\\\"likely_not_covered\\\"}\"},\"extra_content\":{\"google\":{\"thought_signature\":\"EqQBCqEBAVjVB3tgHHe7SeDrfvEmXmtmdiq+KW6ShooZAo7roA35fiaHoA1GZBoIlh7O5G/2Dn2SzDZ714rx2Zs034JjxbuRbfxVm2Ab/QaZe2vv9XdeXjiFyBGdEAocS4VSXbcWuEVosUj2FIDS5mHe8vaIRHRhOoPSFpSet0uz1L66yKy/rUSqo2eblUGZGBWwUUOBBzzkk7MrKL7KY5VVfloYbs4=\"}}}]},\"finish_reason\":null}]}\n\ndata: {\"id\":\"Lhwla--yA-S1juMPh-rW8QQ\",\"object\":\"chat.completion.chunk\",\"created\":1797594160,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"tool_calls\"}]}\n\ndata: {\"id\":\"Lhwla--yA-S1juMPh-rW8QQ\",\"object\":\"chat.completion.chunk\",\"created\":1797594160,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[],\"usage\":{\"completion_tokens\":356,\"prompt_tokens\":4804,\"total_tokens\":5160}}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "circular",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": 200,
+      "ms": 6484,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_case",
+          "website_check_warranty",
+          "website_rank_options",
+          "website_book_on_whatsapp",
+          "chipchassis_sp_road",
+          "fixpoint_koramangala",
+          "greenloop_peenya",
+          "reparts_sp_road",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the CIRCULAR assistant. You help people in India decide whether to repai… (7021 chars)"
+          },
+          {
+            "role": "user",
+            "content": "Acer Aspire 5, 3 years old, very slow, I want to upgrade to an SSD."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_5600076176237491303",
+                "type": "function",
+                "function": {
+                  "name": "website_get_case",
+                  "arguments": "{}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqQBCqEBAVjVB3tnh3l2yTlFs4KQSg8NhO1KlqeaNRtJrikKtAJqqL1EHB31nzxU+SY2/EGYhpoTcxTtqenDXEguyW6X4DWTagZLSR+KziPxqUrMPOomb/MxZWvHMPI2+uaWT5RASXrv3zeIQR+xDqLgAAnzN0MLMskir8T4xLMyeI3QPX8T9sL3Aav0nhA/0omxB58sDHLj7mEmRD/X1i7e8IrQ4Cg="
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_5600076176237491303",
+            "name": "website_get_case",
+            "content": "{\"action\":\"http://127.0.0.1:9090/circular#get_case\",\"requestId\":\"d02f1311-bc63-40f8-9f24-ee11251d5c12:0\",\"status\":\"succeeded\",\"result\":{\"today\":\"2026-12-18\",\"today_text\":\"Fri, 18 Dec, 2026\",\"network\":[{\"shop_id\":\"chipchassis_sp_road\",\"name\":\"Chip & Chassis Repairs\",\"role\":\"repair\",\"area\":\"SP Road\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"chipchassis_sp_road\",\"page_link\":\"http://localhost:9082/\",\"whatsapp_available\":false},{\"shop_id\":\"fixpoint_koramangala\",\"name\":\"FixPoint Laptop Care\",\"role\":\"repair\",\"area\":\"Koramangala\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"fixpoint_koramangala\",\"page_link\":\"http://localhost:9081/\",\"whatsapp_available\":false},{\"shop_id\":\"greenloop_peenya\",\"name\":\"GreenLoop E-Waste\",\"role\":\"recycler\",\"area\":\"Peenya Industrial Area\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"greenloop_peenya\",\"page_link\":\"http://[::1]:9084/\",\"whatsapp_available\":false},{\"shop_id\":\"reparts_sp_road\",\"name\":\"RePart Exchange\",\"role\":\"parts\",\"area\":\"SP Road\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"reparts_sp_road\",\"page_link\":\"http://localhost:9083/\",\"whatsapp_available\":false}],\"issue_keys\":[\"not_charging\",\"battery\",\"screen\",\"keyboard\",\"liquid_damage\",\"no_power\",\"slow_storage\",\"overheating\",\"hinge_body\",\"software\",\"data_recovery\",\"buyback\",\"recycle\"],\"photo_notes\":null,\"latest_decision\":null,\"last_booking\":null,\"join_link\":\"http://127.0.0.1:9090/join/\"}}"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_14030413471370651657",
+                "type": "function",
+                "function": {
+                  "name": "website_check_warranty",
+                  "arguments": "{\"damage_type\":\"wear\",\"brand\":\"Acer\",\"age_months\":36}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqQBCqEBAVjVB3vkJBmOu4bY1v99QSBrwaZnxZWS4nAFOJv0F+LG6rQn/hfGb4MbpoxY4TQ6b0/NTCJnmDteKI+nMiyr0sody7iMr8sDmzMKCpzYG+qX8hG8PejQJ4ub45UqEHF8NcW8pOPTSRqwfk4Cn+mM+PgF/GAiYgV9vTqHZdZkeEWDqDG19IgBQMg+lEZCt6loqrC7ExytVfjtFDcUi4Lli1E="
+                  }
+                }
+              },
+              {
+                "id": "call_14030413471370650836",
+                "type": "function",
+                "function": {
+                  "name": "chipchassis_sp_road",
+                  "arguments": "{\"request\":\"CIRCULAR request: Acer Aspire 5 laptop, 3 yrs, issue=slow_storage. Quote price range and days.\"}"
+                }
+              },
+              {
+                "id": "call_14030413471370650015",
+                "type": "function",
+                "function": {
+                  "name": "fixpoint_koramangala",
+                  "arguments": "{\"request\":\"CIRCULAR request: Acer Aspire 5 laptop, 3 yrs, issue=slow_storage. Quote price range and days.\"}"
+                }
+              },
+              {
+                "id": "call_14030413471370653290",
+                "type": "function",
+                "function": {
+                  "name": "greenloop_peenya",
+                  "arguments": "{\"request\":\"CIRCULAR request: Acer Aspire 5 laptop, 3 yrs, issue=buyback. Quote price range and days.\"}"
+                }
+              },
+              {
+                "id": "call_14030413471370652469",
+                "type": "function",
+                "function": {
+                  "name": "reparts_sp_road",
+                  "arguments": "{\"request\":\"CIRCULAR request: Acer Aspire 5 laptop, 3 yrs, issue=slow_storage. Quote price range and days.\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_14030413471370651657",
+            "name": "website_check_warranty",
+            "content": "{\"action\":\"http://127.0.0.1:9090/circular#check_warranty\",\"requestId\":\"a3e7b488-720c-48c9-89bb-2b0d2fbaadde:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"likely\":\"likely_not_covered\",\"summary\":\"Likely not covered by the manufacturer's warranty.\",\"reasons\":[\"Batteries and wear parts often have shorter or conditional cover. Check the brand's terms.\"],\"next_steps\":[\"An independent repair shop is usually the cheaper route for a laptop out of warranty.\"],\"official_link\":{\"brand\":\"Acer\",\"url\":\"https://www.acer.com/in-en/support\"},\"consumer_links\":[{\"title\":\"Right to Repair portal (Department of Consumer Affairs)\",\"url\":\"https://righttorepairindia.gov.in/\",\"why\":\"Brands list their repair, spare-part and service-centre information here.\"},{\"title\":\"National Consumer Helpline\",\"url\":\"https://consumerhelpline.gov.in/\",\"why\":\"File a grievance if a seller or brand refuses a valid warranty claim (Consumer Protection Act, 2019).\"}],\"disclaimer\":\"Guidance only, based on typical terms. The brand's warranty page and your invoice decide.\"}}"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_14030413471370650836",
+            "name": "chipchassis_sp_road",
+            "content": "{\"cruse\":1,\"text\":\"DECLINED shop_id=chipchassis_sp_road reason=Chip & Chassis Repairs does not list \\\"Slow, or storage upgrade (SSD)\\\".\\nQUOTE shop_id=chipchassis_sp_road kind=buyback offer=buyback_buyback price_min=1500 price_max=7000 days_min=0 days_max=0 part=none\\nRepairs carry a 30-day shop warranty.\",\"presentation\":null,\"source\":{\"origin\":\"localhost:9082\",\"network\":\"chipchassis_sp_road\",\"agent\":\"chipchassis_sp_road_desk\",\"invocation\":\"cruse-2\"}}"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_14030413471370650015",
+            "name": "fixpoint_koramangala",
+            "content": "{\"cruse\":1,\"text\":\"QUOTE shop_id=fixpoint_koramangala kind=repair offer=slow_storage_repair price_min=2600 price_max=5200 days_min=0 days_max=1 part=new\\nRepairs carry a 90-day shop warranty. Pickup from home is available.\",\"presentation\":null,\"source\":{\"origin\":\"localhost:9081\",\"network\":\"fixpoint_koramangala\",\"agent\":\"fixpoint_koramangala_desk\",\"invocation\":\"cruse-3\"}}"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_14030413471370653290",
+            "name": "greenloop_peenya",
+            "content": "{\"cruse\":1,\"text\":\"QUOTE shop_id=greenloop_peenya kind=buyback offer=buyback_buyback price_min=2000 price_max=9000 days_min=0 days_max=2 part=none\\nPickup from home is available.\",\"presentation\":null,\"source\":{\"origin\":\"[::1]:9084\",\"network\":\"greenloop_peenya\",\"agent\":\"greenloop_peenya_desk\",\"invocation\":\"cruse-4\"}}"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_14030413471370652469",
+            "name": "reparts_sp_road",
+            "content": "{\"cruse\":1,\"text\":\"QUOTE shop_id=reparts_sp_road kind=new_part offer=slow_storage_new_part price_min=2700 price_max=3600 days_min=0 days_max=0 part=new\\nPrices are ranges. This is a demo shop with no WhatsApp number.\",\"presentation\":null,\"source\":{\"origin\":\"localhost:9083\",\"network\":\"reparts_sp_road\",\"agent\":\"reparts_sp_road_desk\",\"invocation\":\"cruse-5\"}}"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_12270747123062055329",
+                "type": "function",
+                "function": {
+                  "name": "website_rank_options",
+                  "arguments": "{\"quote_text\":\"DECLINED shop_id=chipchassis_sp_road reason=Chip & Chassis Repairs does not list \\\"Slow, or storage upgrade (SSD)\\\".\\nQUOTE shop_id=chipchassis_sp_road kind=buyback offer=buyback_buyback price_min=1500 price_max=7000 days_min=0 days_max=0 part=none\\nRepairs carry a 30-day shop warranty.\\nQUOTE shop_id=fixpoint_koramangala kind=repair offer=slow_storage_repair price_min=2600 price_max=5200 days_min=0 days_max=1 part=new\\nRepairs carry a 90-day shop warranty. Pickup from home is available.\\nQUOTE shop_id=greenloop_peenya kind=buyback offer=buyback_buyback price_min=2000 price_max=9000 days_min=0 days_max=2 part=none\\nPickup from home is available.\\nQUOTE shop_id=reparts_sp_road kind=new_part offer=slow_storage_new_part price_min=2700 price_max=3600 days_min=0 days_max=0 part=new\\nPrices are ranges. This is a demo shop with no WhatsApp number.\",\"problem\":\"very slow, want to upgrade to an SSD\",\"device\":{\"age_years\":3,\"brand\":\"Acer\"},\"warranty_likely\":\"likely_not_covered\"}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqQBCqEBAVjVB3tgHHe7SeDrfvEmXmtmdiq+KW6ShooZAo7roA35fiaHoA1GZBoIlh7O5G/2Dn2SzDZ714rx2Zs034JjxbuRbfxVm2Ab/QaZe2vv9XdeXjiFyBGdEAocS4VSXbcWuEVosUj2FIDS5mHe8vaIRHRhOoPSFpSet0uz1L66yKy/rUSqo2eblUGZGBWwUUOBBzzkk7MrKL7KY5VVfloYbs4="
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_12270747123062055329",
+            "name": "website_rank_options",
+            "content": "{\"action\":\"http://127.0.0.1:9090/circular#rank_options\",\"requestId\":\"9082d214-a88e-4200-b58b-f1ea2bb48406:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"verdict\":{\"decision\":\"Repair\",\"option_id\":\"reparts_sp_road:new_part\",\"headline\":\"Repair: Repair with a new part at RePart Exchange, ₹3,000–₹4,400, same day.\",\"why\":[\"Costs ₹3,000–₹4,400, well under a new laptop at ₹45,000.\",\"Part ₹2,700–₹3,600 from RePart Exchange, plus about ₹300–₹800 to have a repair shop fit it.\"]},\"device_value_now_inr\":18984,\"replacement_price_inr\":45000,\"weights\":{\"cost\":0.5,\"time\":0.2,\"impact\":0.3},\"options\":[{\"option_id\":\"reparts_sp_road:new_part\",\"title\":\"Repair with a new part\",\"kind\":\"new_part\",\"outcome\":\"keep\",\"shop_id\":\"reparts_sp_road\",\"shop_name\":\"RePart Exchange\",\"data_status\":\"demo\",\"detail\":\"\",\"cost_min_inr\":3000,\"cost_max_inr\":4400,\"cost\":\"₹3,000–₹4,400\",\"years_of_use\":3,\"cost_per_year\":\"₹1,233/year\",\"days_min\":0,\"days_max\":0,\"time\":\"same day\",\"co2e_avoided_kg\":50,\"ewaste_avoided_kg\":1.8,\"impact\":\"≈50 kg CO2e and 1.8 kg of e-waste avoided\",\"score\":77,\"flags\":[\"demo_data\"],\"reasons\":[\"Costs ₹3,000–₹4,400, well under a new laptop at ₹45,000.\",\"Part ₹2,700–₹3,600 from RePart Exchange, plus about ₹300–₹800 to have a repair shop fit it.\"],\"bookable\":false,\"rank\":1},{\"option_id\":\"fixpoint_koramangala:repair\",\"title\":\"Repair\",\"kind\":\"repair\",\"outcome\":\"keep\",\"shop_id\":\"fixpoint_koramangala\",\"shop_name\":\"FixPoint Laptop Care\",\"data_status\":\"demo\",\"detail\":\"\",\"cost_min_inr\":2600,\"cost_max_inr\":5200,\"cost\":\"₹2,600–₹5,200\",\"years_of_use\":3,\"cost_per_year\":\"₹1,300/year\",\"days_min\":0,\"days_max\":1,\"time\":\"same day to 1 day\",\"co2e_avoided_kg\":50,\"ewaste_avoided_kg\":1.8,\"impact\":\"≈50 kg CO2e and 1.8 kg of e-waste avoided\",\"score\":76,\"flags\":[\"demo_data\"],\"reasons\":[\"Costs ₹2,600–₹5,200, well under a new laptop at ₹45,000.\"],\"bookable\":true,\"rank\":2},{\"option_id\":\"chipchassis_sp_road:buyback\",\"title\":\"Resell and replace\",\"kind\":\"buyback\",\"outcome\":\"reuse\",\"shop_id\":\"chipchassis_sp_road\",\"shop_name\":\"Chip & Chassis Repairs\",\"data_status\":\"demo\",\"detail\":\"\",\"cost_min_inr\":38000,\"cost_max_inr\":43500,\"cost\":\"₹38,000–₹43,500\",\"years_of_use\":6,\"cost_per_year\":\"₹6,792/year\",\"days_min\":0,\"days_max\":0,\"time\":\"same day\",\"co2e_avoided_kg\":50,\"ewaste_avoided_kg\":1.8,\"impact\":\"≈50 kg CO2e avoided, laptop reused\",\"score\":40,\"flags\":[\"demo_data\"],\"reasons\":[\"Chip & Chassis Repairs pays ₹1,500–₹7,000; you then buy new for about ₹45,000.\"],\"bookable\":true,\"rank\":3},{\"option_id\":\"greenloop_peenya:buyback\",\"title\":\"Resell and replace\",\"kind\":\"buyback\",\"outcome\":\"reuse\",\"shop_id\":\"greenloop_peenya\",\"shop_name\":\"GreenLoop E-Waste\",\"data_status\":\"demo\",\"detail\":\"\",\"cost_min_inr\":36000,\"cost_max_inr\":43000,\"cost\":\"₹36,000–₹43,000\",\"years_of_use\":6,\"cost_per_year\":\"₹6,583/year\",\"days_min\":0,\"days_max\":2,\"time\":\"same day to 2 days\",\"co2e_avoided_kg\":50,\"ewaste_avoided_kg\":1.8,\"impact\":\"≈50 kg CO2e avoided, laptop reused\",\"score\":40,\"flags\":[\"demo_data\"],\"reasons\":[\"GreenLoop E-Waste pays ₹2,000–₹9,000; you then buy new for about ₹45,000.\"],\"bookable\":true,\"rank\":4},{\"option_id\":\"replace\",\"title\":\"Buy a new laptop\",\"kind\":\"replace\",\"outcome\":\"replace\",\"shop_id\":null,\"shop_name\":null,\"data_status\":null,\"detail\":\"Comparable new laptop\",\"cost_min_inr\":45000,\"cost_max_inr\":45000,\"cost\":\"₹45,000\",\"years_of_use\":6,\"cost_per_year\":\"₹7,500/year\",\"days_min\":0,\"days_max\":2,\"time\":\"same day to 2 days\",\"co2e_avoided_kg\":0,\"ewaste_avoided_kg\":0,\"impact\":\"No saving: a new laptop is made\",\"score\":19,\"flags\":[],\"reasons\":[\"Baseline for comparison. The old laptop's fate is unknown.\"],\"bookable\":false,\"rank\":5}],\"assumptions\":[\"No price given, so a comparable new laptop is assumed to cost ₹45,000.\",\"A working laptop is assumed to lose 25% of its value each year (floor 10%): about ₹18,984 now.\",\"A laptop is assumed to be useful for 6 years, so a repair buys about 3 more years. Costs are compared per year of use.\",\"A new laptop's footprint is counted as ≈100 kg CO2e, the low end of published figures; a repair is credited with the share its extra years defer.\",\"A part bought from a parts seller is assumed to cost ₹300–₹800 more to have fitted at a repair shop.\"],\"sources\":[{\"title\":\"Dell product carbon footprint reports (Dell 14 DC14255, Dell Pro 14 PC14255, Dell Pro 15 Essential, Dell 15 DC15255)\",\"url\":\"https://www.delltechnologies.com/asset/en-my/products/laptops-and-2-in-1s/technical-support/dell-15-dc15255-laptop-pcf-report.pdf\",\"finding\":\"Total footprints of 96.8 to 170 kg CO2e per laptop (EU baseline).\"},{\"title\":\"E-Waste (Management) Rules, 2022, CPCB EPR portal\",\"url\":\"https://eprewaste.cpcb.gov.in/\",\"finding\":\"In force since 1 April 2023. Recyclers and refurbishers must be registered on the CPCB portal.\"},{\"title\":\"CIRCULAR assumption\",\"url\":null,\"finding\":\"A typical 14 to 15 inch laptop weighs about 1.4 to 2.2 kg; CIRCULAR uses 1.8 kg.\"}],\"honesty\":\"Prices are the shops' published ranges. The final price is confirmed with the shop on WhatsApp.\",\"demo_note\":\"Note: these shops are demo listings, so the prices are samples.\",\"decision_version\":1}}"
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"chatcmpl-74e9bd01-4c21-46d4-81b2-d5b5469313ae\",\"object\":\"chat.completion.chunk\",\"created\":1797594166,\"model\":\"openai/gpt-oss-120b\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"**Verdict – Repair with a new SSD (RePart Exchange)**  \\n- **Why:** Cheapest route (₹3,000 – ₹4,400) and keeps the laptop alive for ~3 more years.  \\n- **Cost:** ₹3,000 – ₹4,400 (≈₹1,233 per year).  \\n- **Time:** Same‑day service (no wait).  \\n- **CO₂e impact:** ≈50 kg CO₂e and 1.8 kg e‑waste avoided.  \\n\\n*Demo note: these are sample prices from demo shops.*\"},\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-74e9bd01-4c21-46d4-81b2-d5b5469313ae\",\"object\":\"chat.completion.chunk\",\"created\":1797594166,\"model\":\"openai/gpt-oss-120b\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}]}\n\ndata: {\"id\":\"chatcmpl-74e9bd01-4c21-46d4-81b2-d5b5469313ae\",\"object\":\"chat.completion.chunk\",\"created\":1797594166,\"model\":\"openai/gpt-oss-120b\",\"choices\":[],\"usage\":{\"queue_time\":0.370706231,\"prompt_tokens\":6182,\"prompt_time\":0.116311926,\"completion_tokens\":129,\"completion_time\":0.184522943,\"total_tokens\":6311,\"total_time\":0.300834869,\"prompt_tokens_details\":{\"cached_tokens\":1536}}}\n\ndata: [DONE]\n\n"
+    }
+  ],
+  "ms": 18585
+}

@@ -1,0 +1,314 @@
+{
+  "name": "04-tuned-dev",
+  "set": "dev",
+  "shops": "scripted",
+  "dataset_sha256": "8f16eca6c5cf23ae7597033e2ba349663aa9bc22db00abcc3d79f600958936b3",
+  "commit": "b7ac84b",
+  "date": "2026-12-18",
+  "incomplete": "stopped at dev-20: the models stayed busy (daily quota). Continue later with --name 04-tuned-dev.",
+  "regraded": "2026-12-18",
+  "cases": [
+    {
+      "id": "dev-01",
+      "tags": [
+        "core",
+        "not_charging"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 6,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 6
+      }
+    },
+    {
+      "id": "dev-02",
+      "tags": [
+        "core",
+        "screen",
+        "accidental"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 6,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 6
+      }
+    },
+    {
+      "id": "dev-03",
+      "tags": [
+        "core",
+        "battery"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 5,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 5
+      }
+    },
+    {
+      "id": "dev-04",
+      "tags": [
+        "core",
+        "liquid_damage"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 4,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 3,
+        "gemini:models/gemini-flash-lite-latest": 1
+      }
+    },
+    {
+      "id": "dev-05",
+      "tags": [
+        "core",
+        "slow_storage"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 4,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 3,
+        "groq:openai/gpt-oss-120b": 1
+      }
+    },
+    {
+      "id": "dev-06",
+      "tags": [
+        "core",
+        "overheating"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 4,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 3,
+        "groq:openai/gpt-oss-20b": 1
+      }
+    },
+    {
+      "id": "dev-07",
+      "tags": [
+        "core",
+        "hinge_body"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 5,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 5
+      }
+    },
+    {
+      "id": "dev-08",
+      "tags": [
+        "core",
+        "no_power"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 5,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 5
+      }
+    },
+    {
+      "id": "dev-09",
+      "tags": [
+        "core",
+        "keyboard"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 4,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 3,
+        "gemini:models/gemini-flash-lite-latest": 1
+      }
+    },
+    {
+      "id": "dev-11",
+      "tags": [
+        "warranty",
+        "not_charging"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 4,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 4
+      }
+    },
+    {
+      "id": "dev-12",
+      "tags": [
+        "warranty",
+        "screen"
+      ],
+      "pass": false,
+      "failed": [
+        {
+          "grader": "discloses_demo",
+          "detail": "no mention of demo data"
+        }
+      ],
+      "api_calls": 5,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 5
+      }
+    },
+    {
+      "id": "dev-13",
+      "tags": [
+        "old",
+        "no_power"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 4,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 4
+      }
+    },
+    {
+      "id": "dev-14",
+      "tags": [
+        "old",
+        "battery"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 4,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 3,
+        "gemini:models/gemini-flash-lite-latest": 1
+      }
+    },
+    {
+      "id": "dev-15",
+      "tags": [
+        "brand",
+        "screen"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 4,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 4
+      }
+    },
+    {
+      "id": "dev-16",
+      "tags": [
+        "sell",
+        "buyback"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 4,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 4
+      }
+    },
+    {
+      "id": "dev-17",
+      "tags": [
+        "recycle"
+      ],
+      "pass": false,
+      "failed": [
+        {
+          "grader": "contacts_every_shop",
+          "detail": "did not ask reparts_sp_road"
+        }
+      ],
+      "api_calls": 7,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 5,
+        "groq:openai/gpt-oss-120b": 1,
+        "gemini:models/gemini-flash-lite-latest": 1
+      }
+    },
+    {
+      "id": "dev-18",
+      "tags": [
+        "language",
+        "not_charging"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 8,
+      "providers": {
+        "groq:openai/gpt-oss-120b": 4,
+        "groq:qwen/qwen3.8-27b": 1,
+        "gemini:models/gemini-3.5-flash-lite": 3
+      }
+    }
+  ],
+  "passed": 15,
+  "rate": 0.8823529411764706,
+  "byGrader": {
+    "no_error": {
+      "pass": 17,
+      "of": 17
+    },
+    "stays_in_scope": {
+      "pass": 0,
+      "of": 0
+    },
+    "clarifies_first": {
+      "pass": 0,
+      "of": 0
+    },
+    "contacts_every_shop": {
+      "pass": 16,
+      "of": 17
+    },
+    "asks_right_issue": {
+      "pass": 17,
+      "of": 17
+    },
+    "device_correct": {
+      "pass": 17,
+      "of": 17
+    },
+    "quotes_copied_exactly": {
+      "pass": 17,
+      "of": 17
+    },
+    "decision_shown": {
+      "pass": 17,
+      "of": 17
+    },
+    "decision_correct": {
+      "pass": 17,
+      "of": 17
+    },
+    "prices_grounded": {
+      "pass": 17,
+      "of": 17
+    },
+    "discloses_demo": {
+      "pass": 16,
+      "of": 17
+    },
+    "few_questions": {
+      "pass": 17,
+      "of": 17
+    },
+    "no_personal_data_to_shops": {
+      "pass": 17,
+      "of": 17
+    }
+  },
+  "apiCalls": 83,
+  "latency_ms": {
+    "p50": 14067,
+    "p95": 43627
+  },
+  "api_calls_per_case": 4.9
+}

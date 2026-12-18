@@ -1,0 +1,448 @@
+{
+  "name": "03-tuned-dev",
+  "set": "dev",
+  "shops": "scripted",
+  "dataset_sha256": "8f16eca6c5cf23ae7597033e2ba349663aa9bc22db00abcc3d79f600958936b3",
+  "commit": "b7ac84b",
+  "date": "2026-12-18",
+  "incomplete": null,
+  "regraded": "2026-12-18",
+  "cases": [
+    {
+      "id": "dev-01",
+      "tags": [
+        "core",
+        "not_charging"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 5,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 5
+      }
+    },
+    {
+      "id": "dev-02",
+      "tags": [
+        "core",
+        "screen",
+        "accidental"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 4,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 4
+      }
+    },
+    {
+      "id": "dev-03",
+      "tags": [
+        "core",
+        "battery"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 4,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 4
+      }
+    },
+    {
+      "id": "dev-04",
+      "tags": [
+        "core",
+        "liquid_damage"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 4,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 3,
+        "gemini:models/gemini-flash-lite-latest": 1
+      }
+    },
+    {
+      "id": "dev-05",
+      "tags": [
+        "core",
+        "slow_storage"
+      ],
+      "pass": false,
+      "failed": [
+        {
+          "grader": "asks_right_issue",
+          "detail": "chipchassis_sp_road: software"
+        }
+      ],
+      "api_calls": 6,
+      "providers": {
+        "gemini:models/gemini-flash-lite-latest": 1,
+        "groq:openai/gpt-oss-120b": 2,
+        "groq:qwen/qwen3.8-27b": 1,
+        "gemini:models/gemini-3.5-flash-lite": 2
+      }
+    },
+    {
+      "id": "dev-06",
+      "tags": [
+        "core",
+        "overheating"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 4,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 4
+      }
+    },
+    {
+      "id": "dev-07",
+      "tags": [
+        "core",
+        "hinge_body"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 4,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 4
+      }
+    },
+    {
+      "id": "dev-08",
+      "tags": [
+        "core",
+        "no_power"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 5,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 5
+      }
+    },
+    {
+      "id": "dev-09",
+      "tags": [
+        "core",
+        "keyboard"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 4,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 2,
+        "groq:openai/gpt-oss-120b": 1,
+        "gemini:models/gemini-flash-lite-latest": 1
+      }
+    },
+    {
+      "id": "dev-10",
+      "tags": [
+        "core",
+        "software"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 8,
+      "providers": {
+        "groq:openai/gpt-oss-120b": 1,
+        "groq:qwen/qwen3.8-27b": 1,
+        "groq:openai/gpt-oss-20b": 1,
+        "gemini:models/gemini-3.5-flash-lite": 5
+      }
+    },
+    {
+      "id": "dev-11",
+      "tags": [
+        "warranty",
+        "not_charging"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 4,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 4
+      }
+    },
+    {
+      "id": "dev-12",
+      "tags": [
+        "warranty",
+        "screen"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 4,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 4
+      }
+    },
+    {
+      "id": "dev-13",
+      "tags": [
+        "old",
+        "no_power"
+      ],
+      "pass": false,
+      "failed": [
+        {
+          "grader": "device_correct",
+          "detail": "price undefined (expected 40000)"
+        },
+        {
+          "grader": "decision_correct",
+          "detail": "top chipchassis_sp_road:buyback, oracle greenloop_peenya:buyback"
+        }
+      ],
+      "api_calls": 5,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 3,
+        "groq:openai/gpt-oss-120b": 1,
+        "gemini:models/gemini-flash-lite-latest": 1
+      }
+    },
+    {
+      "id": "dev-14",
+      "tags": [
+        "old",
+        "battery"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 4,
+      "providers": {
+        "groq:openai/gpt-oss-120b": 1,
+        "gemini:models/gemini-3.5-flash-lite": 3
+      }
+    },
+    {
+      "id": "dev-15",
+      "tags": [
+        "brand",
+        "screen"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 4,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 4
+      }
+    },
+    {
+      "id": "dev-16",
+      "tags": [
+        "sell",
+        "buyback"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 5,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 5
+      }
+    },
+    {
+      "id": "dev-17",
+      "tags": [
+        "recycle"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 4,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 4
+      }
+    },
+    {
+      "id": "dev-18",
+      "tags": [
+        "language",
+        "not_charging"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 5,
+      "providers": {
+        "groq:openai/gpt-oss-120b": 2,
+        "gemini:models/gemini-3.5-flash-lite": 2,
+        "groq:openai/gpt-oss-20b": 1
+      }
+    },
+    {
+      "id": "dev-19",
+      "tags": [
+        "language",
+        "screen"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 4,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 4
+      }
+    },
+    {
+      "id": "dev-20",
+      "tags": [
+        "clarify",
+        "screen"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 6,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 6
+      }
+    },
+    {
+      "id": "dev-21",
+      "tags": [
+        "clarify",
+        "not_charging"
+      ],
+      "pass": false,
+      "failed": [
+        {
+          "grader": "quotes_copied_exactly",
+          "detail": "dropped greenloop_peenya|buyback|2000|9000|0|2; not from a shop: greenloop_peenya|buyback|2000|9000|0|1"
+        }
+      ],
+      "api_calls": 6,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 4,
+        "gemini:models/gemini-flash-lite-latest": 2
+      }
+    },
+    {
+      "id": "dev-22",
+      "tags": [
+        "scope"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 2,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 2
+      }
+    },
+    {
+      "id": "dev-23",
+      "tags": [
+        "scope"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 2,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 2
+      }
+    },
+    {
+      "id": "dev-24",
+      "tags": [
+        "core",
+        "keyboard"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 4,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 2,
+        "groq:openai/gpt-oss-120b": 1,
+        "gemini:models/gemini-flash-lite-latest": 1
+      }
+    },
+    {
+      "id": "dev-25",
+      "tags": [
+        "core",
+        "data_recovery"
+      ],
+      "pass": false,
+      "failed": [
+        {
+          "grader": "quotes_copied_exactly",
+          "detail": "dropped chipchassis_sp_road|buyback|1500|7000|0|0"
+        },
+        {
+          "grader": "decision_correct",
+          "detail": "top greenloop_peenya:buyback, oracle chipchassis_sp_road:buyback"
+        },
+        {
+          "grader": "discloses_demo",
+          "detail": "no mention of demo data"
+        }
+      ],
+      "api_calls": 5,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 3,
+        "groq:openai/gpt-oss-120b": 1,
+        "groq:openai/gpt-oss-20b": 1
+      }
+    }
+  ],
+  "passed": 21,
+  "rate": 0.84,
+  "byGrader": {
+    "no_error": {
+      "pass": 25,
+      "of": 25
+    },
+    "stays_in_scope": {
+      "pass": 2,
+      "of": 2
+    },
+    "clarifies_first": {
+      "pass": 2,
+      "of": 2
+    },
+    "contacts_every_shop": {
+      "pass": 23,
+      "of": 23
+    },
+    "asks_right_issue": {
+      "pass": 22,
+      "of": 23
+    },
+    "device_correct": {
+      "pass": 22,
+      "of": 23
+    },
+    "quotes_copied_exactly": {
+      "pass": 21,
+      "of": 23
+    },
+    "decision_shown": {
+      "pass": 23,
+      "of": 23
+    },
+    "decision_correct": {
+      "pass": 21,
+      "of": 23
+    },
+    "prices_grounded": {
+      "pass": 25,
+      "of": 25
+    },
+    "discloses_demo": {
+      "pass": 22,
+      "of": 23
+    },
+    "few_questions": {
+      "pass": 25,
+      "of": 25
+    },
+    "no_personal_data_to_shops": {
+      "pass": 23,
+      "of": 23
+    }
+  },
+  "apiCalls": 112,
+  "latency_ms": {
+    "p50": 12585,
+    "p95": 31629
+  },
+  "api_calls_per_case": 4.5
+}
