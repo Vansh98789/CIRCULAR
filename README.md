@@ -41,8 +41,8 @@ Built for the Open Agentic Web Challenge.
 - Every site publishes `agent-manifest.json`, `<network>.network.json`, `links.json`,
   discovery files and `bridge/`, and runs the reference browser runtime (`vendor/runtime/`,
   copied unchanged).
-- The visitor picks the model and key in **AI model settings**. The default is Google AI
-  Studio (free tier). Groq, OpenRouter, Otari, OpenAI and Anthropic also work.
+- The site pays for model calls through its proxy (`publisher_funded`). The optional
+  "Use your own AI key" panel lets a visitor pick another provider and key instead.
 - The front site lists each shop's network URL in its agent's `tools` and each origin in
   `allowed_peers`. Partners see only the request text, never the chat or the key.
 - Bookings are `irreversible` actions with a browser confirmation.
@@ -53,29 +53,42 @@ Checked results (local, no real model key): all five sites **PASS** the Stage 1
 conformance check (`conformance/check_site.mjs`), with only the expected `S2 site.https`
 warning for local http. All pass `build_network.mjs --check` and `check_partner.mjs`.
 
+## Who pays for the AI
+
+CIRCULAR does, so customers never need a key. The sites' manifests set
+`llm_router.publisher_funded`, and the runtime sends model calls to CIRCULAR's own proxy
+(`server/llm-proxy.js`). The proxy adds the site's Gemini or Groq key from a server
+secret, falls back to the other provider when one is busy, and enforces allowed origins,
+the network's model only, a per-visitor hourly limit, a daily total and a `max_tokens`
+cap. Anyone who prefers can still use their own key under "Use your own AI key"; it goes
+straight to their provider and never touches the proxy.
+
 ## Run it locally
 
 Needs Node.js 22+ and a clone of
 [cognizant-ai-labs/agentic-web](https://github.com/cognizant-ai-labs/agentic-web) next to
 this repo (or set `AGENTIC_WEB_DIR`). It provides the build, partner and conformance checks.
 
+1. Copy `.env.example` to `.env` and set `GEMINI_API_KEY` (and optionally `GROQ_API_KEY`).
+2. Build and serve:
+
+   ```shell
+   npm run build          # build every site into dist/local/
+   npm run serve          # every site on its own origin, plus the model proxy on :8787
+   ```
+
+3. Open http://127.0.0.1:8090/ (CIRCULAR) and http://127.0.0.1:8090/join/ (list a shop).
+   Shops run on `localhost:8081`–`8083` and `[::1]:8084`.
+
+Checks:
+
 ```shell
 npm test               # unit tests
-npm run build          # build every site into dist/local/
 npm run check          # build_network.mjs --check on every site
-npm run serve          # serve each site on its own origin
+npm run check:partners # check_partner.mjs on every site (servers running)
+npm run check:kit      # a kit-made zip passes build_network.mjs --check (servers running)
+npm run shots          # desktop and phone screenshots into dist/shots/
 ```
-
-Then open http://127.0.0.1:8090/ (CIRCULAR) and http://127.0.0.1:8090/join/ (the kit).
-Shops run on `localhost:8081`–`8083` and `[::1]:8084`. With the servers running:
-
-```shell
-npm run check:partners # check_partner.mjs on every site
-npm run check:kit      # a kit-made zip passes build_network.mjs --check
-```
-
-On `localhost` the runtime keeps your key in a cookie other local pages can read, so use a
-key with a spending limit, and delete the saved setup afterwards.
 
 ## Deploy
 

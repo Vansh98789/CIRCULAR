@@ -1,56 +1,57 @@
 # Deploy
 
-Each site must have its own origin, so CIRCULAR's partners stay independent. The default
-plan is one Cloudflare Pages project per site. Every built folder has a `_headers` file
-that Cloudflare Pages and Netlify read. It sets:
+Each site gets its own origin, so CIRCULAR's partners stay independent: one Cloudflare
+Pages project per site, plus one Cloudflare Worker for the model proxy. Run
+`npx wrangler login` once first.
 
-- `Access-Control-Allow-Origin: *` on the public agent files (the manifest, network,
-  `links.json`, `agent-mcp.json`, `.well-known/` files, and `shop.json` or
-  `network-directory.json`);
-- the sandbox worker's Content-Security-Policy;
-- no framing limits on `bridge/`, which partners load in a hidden frame.
+## 1. The model proxy
 
-## Steps
+Put your keys in `.env` (see `.env.example`), then:
 
-1. Pick the addresses. Edit `config/sites.json` → `envs.prod`. The defaults are
-   `https://<project>.pages.dev`.
-2. Build and check:
+```shell
+npm run deploy:proxy
+```
 
-   ```shell
-   npm run build:prod
-   npm run check:prod
-   ```
+This stores `GEMINI_API_KEY` (and `GROQ_API_KEY`, if set) as Worker secrets, never in
+any file, and deploys `server/worker.js` with `ALLOWED_ORIGINS` set to the production
+sites in `config/sites.json`. Wrangler prints the Worker's address, such as
+`https://circular-llm.<your-subdomain>.workers.dev`.
 
-3. Log in to Cloudflare once with `npx wrangler login`, then:
+Put that address plus `/v1` in `config/sites.json` → `envs.prod.proxy`.
 
-   ```shell
-   node tools/deploy.mjs         # shows the commands
-   node tools/deploy.mjs --yes   # deploys every site
-   ```
+Set a spending limit on the key in the provider's console too. The proxy's own limits
+(`DAILY_LIMIT`, `PER_VISITOR_HOURLY`, `MAX_TOKENS` in `server/wrangler.toml`) count per
+Worker instance, so the provider's limit is the hard stop.
 
-4. If Cloudflare gives any project another address (the name was taken), put the real
-   address in `config/sites.json`, then build, check and deploy again. The front site's
-   partner URLs and `allowed_peers` must match the shops' real origins exactly.
-5. Check every live site the way judges do, from the agentic-web repo:
+## 2. The sites
 
-   ```shell
-   CONFORMANCE_GEMINI_API_KEY=<a test key with a low limit> node conformance/check_site.mjs https://circular-india.pages.dev/
-   ```
+```shell
+npm run build:prod
+npm run check:prod
+node tools/deploy.mjs --yes
+```
 
-   Repeat for each shop. With the key set, the check also makes one real model request.
-   In PowerShell, set the key with `$env:CONFORMANCE_GEMINI_API_KEY = "<key>"`.
-6. Open the live front site, add your key in **AI model settings**, and run the demo
-   script in [SUBMISSION.md](SUBMISSION.md).
+Every built folder has a `_headers` file (CORS on the public agent files, the sandbox
+worker's CSP) that Cloudflare Pages and Netlify read.
 
-## Netlify or GitHub Pages instead
+If Cloudflare gives any project another address (the name was taken), put the real
+address in `config/sites.json`, then run `npm run deploy:proxy` again (its allowed origins
+change) and build, check and deploy the sites again.
 
-- **Netlify:** deploy each `dist/prod/<site>/` folder as its own site. `_headers` works as is.
-- **GitHub Pages:** one repository per site. GitHub Pages already sends
-  `Access-Control-Allow-Origin: *`. It ignores `_headers`, so the sandbox worker CSP is
-  not set there.
+## 3. Check the live sites
+
+From the agentic-web repo, the same check judges run:
+
+```powershell
+$env:CONFORMANCE_GEMINI_API_KEY = "<a test key with a low limit>"
+node conformance/check_site.mjs https://circular-india.pages.dev/
+```
+
+Repeat for each shop. Then open the live site and run through the demo script in
+[SUBMISSION.md](SUBMISSION.md).
 
 ## Getting listed
 
 Once live, open a pull request on the agentic-web repo that adds rows to
 `docs/agentic_websites.md` for the front site and each shop, and consider registering in
-the NANDA Index. Both are public, so do them when the sites are final.
+the NANDA Index.
