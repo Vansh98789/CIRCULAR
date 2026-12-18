@@ -12,7 +12,9 @@
   background: var(--wash);
 }
 * { box-sizing: border-box; }
-body { margin: 0; }
+[hidden] { display: none !important; }
+body { margin: 0; overflow-wrap: break-word; }
+main, section, form > *, .facts > * { min-width: 0; }
 .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
 a { color: var(--theme); }
 h1, h2 { line-height: 1.2; }

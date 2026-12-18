@@ -11,7 +11,9 @@
   background: #f3f6f2;
 }
 * { box-sizing: border-box; }
-body { margin: 0; }
+[hidden] { display: none !important; }
+body { margin: 0; overflow-wrap: break-word; }
+fieldset, .two > *, .svc-fields > * { min-width: 0; }
 .wrap { max-width: 720px; margin: 0 auto; padding: 0 16px; }
 .kit-top { background: var(--green); color: #fff; padding: 16px 0 24px; }
 .kit-top a { color: #fff; }

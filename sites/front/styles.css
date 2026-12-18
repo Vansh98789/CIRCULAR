@@ -14,7 +14,9 @@
   background: var(--wash);
 }
 * { box-sizing: border-box; }
-body { margin: 0; }
+[hidden] { display: none !important; }
+body { margin: 0; overflow-wrap: break-word; }
+.layout > *, .panel { min-width: 0; }
 .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
 a { color: var(--green-2); }
 h1, h2, h3 { line-height: 1.2; }
@@ -94,4 +96,5 @@ pre.message { white-space: pre-wrap; background: var(--wash); padding: 12px; bor
 }
 #agent-app.ns-composed-app [data-ns-slot="chat"] { height: 600px; }
 .assistant-note { color: var(--muted); font-size: .88rem; }
+.assistant.panel { margin-top: 0; }
 @media (max-width: 760px) { #agent-app.ns-composed-app [data-ns-slot="chat"] { height: 70vh; } }
