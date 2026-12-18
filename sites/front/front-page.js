@@ -1,13 +1,28 @@
 // The CIRCULAR front page: one page object that owns the case (photo notes), the
-// warranty guidance, the ranking and the booking. The page's own controls and the
+// warranty guidance, the ranking and the booking. The page's own buttons and the
 // assistant's site actions call the same methods on App.page.
 import { DIRECTORY } from "./network-directory.js";
 import { rankOptions } from "./packages/core/decision.js";
 import { warrantyGuidance } from "./packages/core/warranty.js";
 import { bookingMessage, whatsappLink } from "./packages/core/whatsapp.js";
 import { ISSUES } from "./packages/core/shop-schema.js";
+import { confirmDialog } from "./dialog.js";
 
-const ROLE_LABEL = { repair: "Repair shop", parts: "Parts seller", recycler: "Recycler" };
+const ROLE_LABEL = { repair: "Repair shop", parts: "Parts seller", recycler: "Recycler & buyback" };
+const ROLE_ICON = { repair: "🛠️", parts: "🔩", recycler: "♻️" };
+
+function el(tag, props = {}, ...children) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children.filter((c) => c !== null && c !== undefined && c !== false));
+  return node;
+}
+
+export const BOOKING_DIALOG = {
+  title: "Message this shop on WhatsApp?",
+  sentence: "WhatsApp opens with this message ready. You send it, and the shop confirms the price and a time.",
+  confirm: "Open WhatsApp",
+  decline: "Not now",
+};
 
 class FrontPage {
   constructor(directory) {
@@ -68,7 +83,6 @@ class FrontPage {
 
   setPhotoNotes(text) {
     this.photoNotes = String(text || "").replace(/\s+/g, " ").trim().slice(0, 600);
-    this.renderPhotoNotes();
   }
 
   // Operations ---------------------------------------------------------------------------
@@ -81,12 +95,13 @@ class FrontPage {
    * Rank the options and show them in the decision panel. Replaces only that panel.
    */
   rankOptions(args) {
-    const result = rankOptions(args, this.directory);
+    const { problem, ...input } = args || {};
+    const result = rankOptions(input, this.directory);
     if (!result.ok) {
       return result;
     }
     this.decision = result;
-    this.decisionInput = structuredClone(args);
+    this.decisionInput = { ...structuredClone(input), problem: String(problem || "").trim().slice(0, 120) };
     this.version += 1;
     this.renderDecision();
     return { ...result, decision_version: this.version };
@@ -126,6 +141,20 @@ class FrontPage {
     return { ok: true, option, shop, device, message, link: whatsappLink(shop.whatsapp, message), demo: !shop.whatsapp };
   }
 
+  /**
+   * The dialog's details for a booking, from the same check.
+   */
+  bookingDetails(check) {
+    return {
+      "Shop": `${check.shop.name}, ${check.shop.area}${check.demo ? " (demo)" : ""}`,
+      "Option": check.option.title,
+      "Listed price": check.option.kind === "buyback" || check.option.kind === "recycle" ? "Shop quotes on WhatsApp" : check.option.cost,
+      "Laptop": check.device,
+      "To": check.demo ? "You pick the contact (demo shop)" : `+${check.shop.whatsapp}`,
+      "Message": check.message,
+    };
+  }
+
   bookOnWhatsApp(args) {
     const check = this.checkBooking(args);
     if (!check.ok) {
@@ -149,44 +178,46 @@ class FrontPage {
       status: opened ? "whatsapp_opened" : "link_ready",
       what_happens_next: opened
         ? "WhatsApp opened in a new tab with the message. The visitor sends it; the shop confirms the price and time."
-        : "The browser blocked the new tab. The decision panel now shows an Open WhatsApp button.",
+        : "The browser blocked the new tab. The page now shows an Open WhatsApp button.",
       shop: check.shop.name,
       option: check.option.title,
       demo_shop: check.demo,
     };
   }
 
+  /**
+   * The page's own Book button: the same check, the same dialog, then the same booking.
+   */
+  async bookFromPage(optionId) {
+    const d = this.decisionInput || {};
+    const device = `${d.device?.brand || "My"} laptop${Number.isFinite(d.device?.age_years) ? `, about ${d.device.age_years} years old` : ""}`;
+    const option = this.decision?.options.find((o) => o.option_id === optionId);
+    const args = { option_id: optionId, device, problem: d.problem || option?.detail || "Needs a check" };
+    const check = this.checkBooking(args);
+    if (!check.ok) {
+      this.renderNotice(check.reason);
+      return;
+    }
+    if (await confirmDialog({ ...BOOKING_DIALOG, details: this.bookingDetails(check) })) {
+      this.bookOnWhatsApp(args);
+    }
+  }
+
   // Rendering ----------------------------------------------------------------------------
 
   renderDirectory() {
     const list = document.getElementById("network-list");
+    const count = document.getElementById("shop-count");
+    if (count) count.textContent = String(this.directory.length);
     if (!list) return;
-    list.replaceChildren(...this.directory.map((d) => {
-      const li = document.createElement("li");
-      li.className = `site site-${d.role}`;
-      const a = document.createElement("a");
-      a.href = d.page_url;
-      a.target = "_blank";
-      a.rel = "noopener";
-      a.textContent = d.name;
-      const meta = document.createElement("span");
-      meta.className = "site-meta";
-      meta.textContent = `${ROLE_LABEL[d.role]} · ${d.area}`;
-      const badge = document.createElement("span");
-      badge.className = `badge ${d.data_status}`;
-      badge.textContent = d.data_status === "demo" ? "Demo data" : "Owner-verified";
-      const origin = document.createElement("code");
-      origin.textContent = new URL(d.page_url).host;
-      li.append(a, meta, badge, origin);
-      return li;
-    }));
-  }
-
-  renderPhotoNotes() {
-    const box = document.getElementById("photo-notes");
-    if (!box) return;
-    box.textContent = this.photoNotes ? `Photo notes: ${this.photoNotes}` : "";
-    box.hidden = !this.photoNotes;
+    list.replaceChildren(...this.directory.map((d) => el("li", { className: "shop" },
+      el("div", { className: "shop-top" },
+        el("span", { className: `shop-icon ${d.role}`, textContent: ROLE_ICON[d.role], ariaHidden: "true" }),
+        el("div", {}, el("h3", { textContent: d.name }), el("p", { className: "sub", textContent: `${ROLE_LABEL[d.role]} · ${d.area}` }))),
+      el("div", { className: "shop-foot" },
+        d.data_status === "demo" ? el("span", { className: "tag tag-demo", textContent: "Demo" }) : el("span", { className: "tag", textContent: "Verified" }),
+        el("a", { href: d.page_url, target: "_blank", rel: "noopener", textContent: "Visit shop →" })),
+    )));
   }
 
   renderDecision() {
@@ -194,70 +225,54 @@ class FrontPage {
     if (!panel) return;
     const d = this.decision;
     panel.hidden = false;
-    document.getElementById("decision-verdict").textContent = d.verdict.headline;
-    const why = document.getElementById("decision-why");
-    why.replaceChildren(...d.verdict.why.map((w) => Object.assign(document.createElement("li"), { textContent: w })));
+    const verdict = document.getElementById("decision-heading");
+    verdict.textContent = d.verdict.headline;
+    document.getElementById("decision-why").replaceChildren(...d.verdict.why.map((w) => el("li", { textContent: w })));
 
-    const list = document.getElementById("decision-options");
-    const max = Math.max(...d.options.map((o) => o.score), 1);
-    list.replaceChildren(...d.options.map((o) => {
-      const li = document.createElement("li");
-      li.className = `option outcome-${o.outcome}${o.rank === 1 ? " top" : ""}`;
-      const head = document.createElement("div");
-      head.className = "option-head";
-      const title = document.createElement("strong");
-      title.textContent = `${o.rank}. ${o.title}`;
-      const where = document.createElement("span");
-      where.className = "option-where";
-      where.textContent = o.shop_name ? `${o.shop_name}${o.data_status === "demo" ? " (demo)" : ""}` : o.detail;
-      head.append(title, where);
-      const bar = document.createElement("div");
-      bar.className = "score";
-      bar.style.setProperty("--w", `${Math.round((o.score / max) * 100)}%`);
-      bar.setAttribute("aria-label", `Score ${o.score} of 100`);
-      bar.textContent = `${o.score}`;
-      const facts = document.createElement("dl");
-      facts.className = "option-facts";
-      for (const [k, v] of [["Cost", o.cost], ["Per year of use", o.cost_per_year], ["Time", o.time], ["Impact", o.impact]]) {
-        facts.append(Object.assign(document.createElement("dt"), { textContent: k }), Object.assign(document.createElement("dd"), { textContent: v }));
+    document.getElementById("decision-options").replaceChildren(...d.options.map((o) => {
+      const where = o.shop_name ? `${o.shop_name}${o.data_status === "demo" ? " · demo" : ""}` : o.detail;
+      const foot = el("div", { className: "option-foot" },
+        o.reasons.length ? el("details", {}, el("summary", { textContent: "Why" }), el("ul", {}, ...o.reasons.map((r) => el("li", { textContent: r })))) : el("span"));
+      if (o.bookable) {
+        const book = el("button", { type: "button", className: "btn btn-wa", textContent: "Book on WhatsApp" });
+        book.addEventListener("click", () => this.bookFromPage(o.option_id));
+        foot.append(book);
       }
-      const reasons = document.createElement("ul");
-      reasons.className = "option-reasons";
-      reasons.replaceChildren(...o.reasons.map((r) => Object.assign(document.createElement("li"), { textContent: r })));
-      li.append(head, bar, facts, reasons);
-      return li;
+      return el("li", { className: `option${o.rank === 1 ? " top" : ""}` },
+        el("div", { className: "option-top" },
+          el("span", { className: "rank", textContent: String(o.rank) }),
+          el("div", { className: "option-name" }, el("h3", { textContent: o.title }), el("p", { textContent: where })),
+          o.rank === 1 ? el("span", { className: "best", textContent: "Best pick" }) : null),
+        el("div", { className: "stats" },
+          el("div", { className: "stat" }, el("span", { textContent: "Cost" }), el("strong", { textContent: o.cost })),
+          el("div", { className: "stat" }, el("span", { textContent: "Time" }), el("strong", { textContent: o.time })),
+          el("div", { className: "stat eco" }, el("span", { textContent: "CO₂ saved" }), el("strong", { textContent: o.co2e_avoided_kg ? `≈${o.co2e_avoided_kg} kg` : "—" }))),
+        foot);
     }));
 
-    const assumptions = document.getElementById("decision-assumptions");
-    assumptions.replaceChildren(...d.assumptions.map((a) => Object.assign(document.createElement("li"), { textContent: a })));
-    const sources = document.getElementById("decision-sources");
-    sources.replaceChildren(...d.sources.map((s) => {
-      const li = document.createElement("li");
-      if (s.url) {
-        const a = Object.assign(document.createElement("a"), { href: s.url, textContent: s.title, target: "_blank", rel: "noopener" });
-        li.append(a, document.createTextNode(`: ${s.finding}`));
-      } else {
-        li.textContent = `${s.title}: ${s.finding}`;
-      }
-      return li;
-    }));
+    document.getElementById("decision-assumptions").replaceChildren(...d.assumptions.map((a) => el("li", { textContent: a })));
+    document.getElementById("decision-sources").replaceChildren(...d.sources.map((s) => (s.url
+      ? el("li", {}, el("a", { href: s.url, textContent: s.title, target: "_blank", rel: "noopener" }), `: ${s.finding}`)
+      : el("li", { textContent: `${s.title}: ${s.finding}` }))));
     document.getElementById("booking-result").replaceChildren();
+    // Bring the result into view without taking focus from the chat.
+    requestAnimationFrame(() => panel.scrollIntoView({ behavior: "smooth", block: "start" }));
   }
 
   renderBooking(check, opened) {
     const box = document.getElementById("booking-result");
     if (!box) return;
-    box.replaceChildren();
-    const p = document.createElement("p");
-    p.textContent = opened
-      ? `WhatsApp opened in a new tab for ${check.shop.name}. Send the message there; the shop confirms the price and time.`
-      : `Your message to ${check.shop.name} is ready.`;
-    const a = Object.assign(document.createElement("a"), { className: "button", href: check.link, target: "_blank", rel: "noopener", textContent: "Open WhatsApp" });
-    const pre = Object.assign(document.createElement("pre"), { className: "message", textContent: check.message });
-    box.append(p, a, pre);
-    if (check.demo) {
-      box.append(Object.assign(document.createElement("p"), { className: "hint", textContent: "Demo shop: no real number, so WhatsApp asks you to pick a recipient." }));
-    }
+    box.replaceChildren(
+      el("strong", { textContent: opened ? `WhatsApp is open for ${check.shop.name}.` : `Your message to ${check.shop.name} is ready.` }),
+      el("p", { textContent: opened ? "Send the message there. The shop will confirm the price and a time." : "Tap the button to open WhatsApp." }),
+      el("a", { className: "btn btn-wa", href: check.link, target: "_blank", rel: "noopener", textContent: "Open WhatsApp" }),
+      check.demo ? el("p", { className: "foot-note", textContent: "This is a demo shop, so WhatsApp will ask you to pick a contact." }) : null,
+    );
+  }
+
+  renderNotice(text) {
+    const box = document.getElementById("booking-result");
+    if (box) box.replaceChildren(el("p", { textContent: text }));
   }
 }
 

@@ -3,9 +3,9 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>CIRCULAR · Give every broken laptop a second chance</title>
-    <meta name="description" content="Describe a broken laptop. CIRCULAR asks independent repair, parts and recycling sites for quotes and ranks repair, reuse, resell or recycle by cost, time and carbon.">
-    <meta name="theme-color" content="#14532d">
+    <title>CIRCULAR · Repair, resell or recycle your laptop</title>
+    <meta name="description" content="Broken laptop? CIRCULAR gets quotes from independent repairers, parts sellers and recyclers near you and shows the smartest option by cost, time and carbon.">
+    <meta name="theme-color" content="#0b6e4f">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="agent-manifest" href="agent-manifest.json">
     <link rel="stylesheet" href="assistant.css">
@@ -14,95 +14,139 @@
     <script type="module" src="site.js"></script>
   </head>
   <body>
-    <header class="hero">
-      <nav class="wrap nav">
-        <a class="logo" href="./"><span aria-hidden="true">◎</span> CIRCULAR</a>
-        <a class="nav-link" href="join/">Join as a shop</a>
-      </nav>
-      <div class="wrap hero-body">
-        <h1>Give every broken laptop a second chance.</h1>
-        <p class="lede">Describe what's wrong. CIRCULAR asks independent repair, parts and recycling shops for quotes, then ranks <strong>repair, reuse, resell or recycle</strong> by cost, time and carbon, and shows its reasoning.</p>
-        <ol class="steps">
-          <li><strong>Describe</strong> the laptop, and add a photo if you like.</li>
-          <li><strong>Approve</strong> each shop site before anything is sent.</li>
-          <li><strong>Compare</strong> ranked options with their reasons.</li>
-          <li><strong>Book</strong> on WhatsApp, after you confirm.</li>
-        </ol>
+    <header class="nav">
+      <div class="wrap nav-row">
+        <a class="brand" href="./" aria-label="CIRCULAR home">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="52 17" stroke-linecap="round"/><path d="M25 5.5l3.5 7-7.5.5z" fill="currentColor"/></svg>
+          CIRCULAR
+        </a>
+        <nav class="nav-links" aria-label="Main">
+          <a href="#shops">Shops</a>
+          <a href="#how">How it works</a>
+          <a class="nav-cta" href="join/">List your shop</a>
+        </nav>
       </div>
     </header>
 
-    <main class="wrap layout">
-      <div class="col-main">
-        <section id="assistant" class="assistant panel" aria-labelledby="assistant-heading">
-          <h2 id="assistant-heading">Ask CIRCULAR</h2>
-          <p class="assistant-note">Runs in your browser on your own AI key, which goes only to the provider you pick. Your messages go to that provider. Each shop site sees only the short request on its consent card, never this chat or your key.</p>
-          <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still browse the network below.</p>
-          <div id="agent-app">
-            <div data-ns-slot="header"></div>
-            <div class="assistant-panels">
-              <div data-ns-slot="chat"></div>
-              <div data-ns-slot="agents"></div>
-            </div>
-            <div data-ns-slot="settings"></div>
+    <main>
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow"><span class="dot" aria-hidden="true"></span> Laptops · Bengaluru</span>
+            <h1>Broken laptop?<br><span class="hl">Find the smartest fix.</span></h1>
+            <p class="lede">Quotes from independent repairers, parts sellers and recyclers near you, ranked by cost, time and carbon.</p>
+            <ul class="props">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l7 4v6c0 5-3.4 8.6-7 10-3.6-1.4-7-5-7-10V6z"/></svg>You approve every shop we ask</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg>Compare repair, resale and recycling</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l2-5a8 8 0 1 1 3 3z"/></svg>Book with the shop on WhatsApp</li>
+            </ul>
           </div>
-        </section>
 
-        <section id="decision" class="panel decision" aria-labelledby="decision-heading" hidden>
-          <h2 id="decision-heading">Your decision</h2>
-          <p id="decision-verdict" class="verdict"></p>
-          <ul id="decision-why" class="why"></ul>
+          <div class="app-card" id="assistant">
+            <div class="app-head">
+              <div class="avatar" aria-hidden="true">
+                <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="10" fill="none" stroke="currentColor" stroke-width="3.5" stroke-dasharray="46 17" stroke-linecap="round"/></svg>
+              </div>
+              <div>
+                <h2 class="app-title">CIRCULAR assistant</h2>
+                <p class="app-sub"><span class="live" aria-hidden="true"></span><span>Connected to <span id="shop-count">4</span> local shops</span></p>
+              </div>
+              <button id="reset-chat" class="icon-btn" type="button" title="New chat" aria-label="New chat">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v5h5"/></svg>
+              </button>
+            </div>
+            <p id="assistant-status" class="sr-only" role="status">Loading the assistant…</p>
+            <div id="agent-app">
+              <div data-ns-slot="header"></div>
+              <div class="assistant-panels">
+                <div data-ns-slot="chat"></div>
+                <div data-ns-slot="agents"></div>
+              </div>
+              <details class="byok">
+                <summary>Use your own AI key</summary>
+                <div data-ns-slot="settings"></div>
+              </details>
+            </div>
+            <div class="chips" id="chips" aria-label="Common problems">
+              <button type="button" data-prompt="My laptop won't charge.">Won't charge</button>
+              <button type="button" data-prompt="My laptop screen is cracked.">Cracked screen</button>
+              <button type="button" data-prompt="My laptop battery drains very fast.">Battery dies fast</button>
+              <button type="button" data-prompt="I spilled water on my laptop.">Spilled liquid</button>
+              <button type="button" data-prompt="My laptop won't turn on at all.">Won't turn on</button>
+              <button type="button" data-prompt="My old laptop is dead. Can I sell or recycle it?">Sell or recycle</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="decision" class="decision" aria-labelledby="decision-heading" hidden>
+        <div class="wrap">
+          <div class="verdict-card">
+            <p class="kicker">Our recommendation</p>
+            <h2 id="decision-heading" class="verdict" tabindex="-1"></h2>
+            <ul id="decision-why" class="why"></ul>
+          </div>
           <ol id="decision-options" class="options"></ol>
-          <div id="booking-result" aria-live="polite"></div>
-          <details class="how">
-            <summary>How this was ranked</summary>
-            <p>Plain code, not the AI, ranks the options: 50% cost per year of use, 20% time, 30% carbon. Repairs that cost more than half a new laptop, more than the laptop is worth, or that may void a warranty are marked down.</p>
-            <h3>Assumptions</h3>
-            <ul id="decision-assumptions"></ul>
-            <h3>Sources</h3>
-            <ul id="decision-sources"></ul>
+          <div id="booking-result" class="booking-result" aria-live="polite"></div>
+          <details class="how-ranked">
+            <summary>How we ranked these</summary>
+            <p>Scored by cost per year of use (50%), time (20%) and carbon saved (30%). Repairs that cost more than half a new laptop, more than the laptop is worth, or that might void a warranty are marked down. Prices are the shops' ranges; the shop confirms the final price.</p>
+            <div class="ranked-cols">
+              <div><h3>Assumptions</h3><ul id="decision-assumptions"></ul></div>
+              <div><h3>Sources</h3><ul id="decision-sources"></ul></div>
+            </div>
           </details>
-        </section>
-      </div>
+        </div>
+      </section>
 
-      <aside class="col-side">
-        <section class="panel" aria-labelledby="photo-heading">
-          <h2 id="photo-heading">Add a photo <span class="opt">optional</span></h2>
-          <p class="hint">Your own vision model describes the damage. Only that text joins your case; shops never get the photo.</p>
-          <label class="file">
-            <input id="photo-input" type="file" accept="image/*" capture="environment">
-            <span>Choose or take a photo</span>
-          </label>
-          <img id="photo-preview" alt="Your laptop photo" hidden>
-          <label class="small">Vision model
-            <input id="photo-model" maxlength="80" autocomplete="off" placeholder="models/gemini-3.8-flash">
-          </label>
-          <button id="photo-describe" type="button">Describe the damage</button>
-          <p id="photo-status" class="hint" aria-live="polite"></p>
-          <p id="photo-notes" class="notes" hidden></p>
-        </section>
+      <section id="shops" class="section">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Shops on CIRCULAR</h2>
+            <a class="link-arrow" href="join/">List your shop free →</a>
+          </div>
+          <ul id="network-list" class="shop-grid"></ul>
+        </div>
+      </section>
 
-        <section class="panel" aria-labelledby="network-heading">
-          <h2 id="network-heading">The network</h2>
-          <p class="hint">Independent sites, each on its own web address, with its own agent network. CIRCULAR only connects them.</p>
-          <ul id="network-list" class="sites"></ul>
-          <p><a class="button wide" href="join/">Run a repair shop? Join in five minutes</a></p>
-        </section>
+      <section id="how" class="section how">
+        <div class="wrap">
+          <h2>How it works</h2>
+          <ol class="how-grid">
+            <li><span class="how-n">1</span><h3>Tell us what's wrong</h3><p>Type it, or snap a photo of the damage.</p></li>
+            <li><span class="how-n">2</span><h3>Shops quote</h3><p>Independent local shops reply with price ranges and turnaround.</p></li>
+            <li><span class="how-n">3</span><h3>Pick and book</h3><p>See the best option and message the shop on WhatsApp.</p></li>
+          </ol>
+        </div>
+      </section>
 
-        <section class="panel honest" aria-labelledby="honest-heading">
-          <h2 id="honest-heading">What's real here</h2>
-          <ul>
-            <li>Every site is a real, separately hosted open agentic website.</li>
-            <li>Shops marked <span class="badge demo">Demo data</span> have illustrative prices and no real WhatsApp number.</li>
-            <li>Prices are ranges. The shop confirms the final price on WhatsApp.</li>
-            <li>Warranty answers are guidance. The brand's page and your invoice decide.</li>
-          </ul>
-        </section>
-      </aside>
+      <section class="section">
+        <div class="wrap">
+          <div class="cta-band">
+            <div>
+              <h2>Run a repair shop?</h2>
+              <p>Get your own shop website and be found by customers. Free, no coding, ready in minutes.</p>
+            </div>
+            <a class="btn btn-light" href="join/">List your shop</a>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="foot">
-      <div class="wrap">
-        <p><strong>CIRCULAR</strong> is an open agentic website: its agent network is public at <a href="agent-manifest.json">agent-manifest.json</a>, runs in your browser and follows the Open Agentic Web spec. Other agent sites can call it to rank a laptop's options.</p>
+      <div class="wrap foot-row">
+        <div>
+          <a class="brand brand-sm" href="./">CIRCULAR</a>
+          <p class="foot-note">Give every broken laptop a second chance.</p>
+        </div>
+        <ul class="foot-links">
+          <li><a href="join/">List your shop</a></li>
+          <li><a href="agent-manifest.json">Agent manifest</a></li>
+          <li><a href="circular.network.json">Agent network</a></li>
+        </ul>
+      </div>
+      <div class="wrap foot-legal">
+        <p>Shops marked <span class="tag tag-demo">Demo</span> are sample listings. Prices are ranges; shops confirm the final price. Warranty answers are guidance. Chats are processed by our AI provider; shops only see the short request you approve.</p>
       </div>
     </footer>
   </body>

@@ -23,6 +23,7 @@ export function rankSchema(shopIds) {
     additionalProperties: false,
     required: ["device", "quotes"],
     properties: {
+      problem: { type: "string", maxLength: 120, description: "What is wrong, in the visitor's words, such as Won't charge." },
       device: {
         type: "object",
         additionalProperties: false,

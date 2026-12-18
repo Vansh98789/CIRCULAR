@@ -1,18 +1,15 @@
-// Mounts the CIRCULAR assistant, shows its own confirmation dialog before a booking and
-// focuses each consent card. Adapted from the agentify-website skill's templates/site.js.
-import { App } from "./front-page.js";
+// Mounts the CIRCULAR assistant into the app card, adds the quick-start chips and the
+// photo button to its composer, and asks before a booking. Adapted from the
+// agentify-website skill's templates/site.js.
+import { App, BOOKING_DIALOG } from "./front-page.js";
 import { Photo } from "./photo.js";
+import { confirmDialog } from "./dialog.js";
 
 export class AssistantMount {
-  static GREETING = "Hi! Tell me what's wrong with your laptop: the brand, roughly how old it is, and what happened. I'll ask the CIRCULAR shops for quotes (you approve each one) and rank repair, reuse, resell or recycle.";
+  static GREETING = "Hi! What's going on with your laptop? Tell me the brand, roughly how old it is, and what happened.";
 
   static DIALOGS = {
-    book_on_whatsapp: {
-      title: "Open WhatsApp with this booking message?",
-      sentence: "WhatsApp opens with the message below for the shop. You send it yourself, and nothing is booked until the shop replies.",
-      confirm: "Open WhatsApp",
-      decline: "Don't open WhatsApp",
-    },
+    book_on_whatsapp: BOOKING_DIALOG,
   };
 
   static async start() {
@@ -24,22 +21,26 @@ export class AssistantMount {
         originUrl: siteBase,
         sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", siteBase).href,
       });
-      AssistantMount.engine = booted.engine;
-      AssistantMount.defaultReview = booted.engine.onActionConfirm;
-      booted.engine.onActionConfirm = AssistantMount.review;
-      AssistantMount.defaultConsent = booted.engine.onConsent;
-      booted.engine.onConsent = AssistantMount.consent;
-      Photo.attach(booted.engine);
-      const needsKey = AssistantMount.needsKey(booted.engine);
-      status.textContent = needsKey
-        ? "Add your own AI key in AI model settings below to start. Google AI Studio and Groq both have free tiers."
-        : "Assistant ready. It runs in your browser on your own key.";
-      if (!needsKey) {
+      const engine = booted.engine;
+      AssistantMount.engine = engine;
+      AssistantMount.defaultReview = engine.onActionConfirm;
+      engine.onActionConfirm = AssistantMount.review;
+      AssistantMount.defaultConsent = engine.onConsent;
+      engine.onConsent = AssistantMount.consent;
+      AssistantMount.enhanceComposer(engine);
+      const needsKey = AssistantMount.needsKey(engine);
+      if (needsKey) {
+        status.className = "assistant-alert";
+        status.textContent = "The assistant is offline right now. Add your own AI key below to use it.";
+        document.querySelector("#agent-app .byok")?.setAttribute("open", "");
+      } else {
+        status.textContent = "Assistant ready.";
         AssistantMount.greet();
       }
-      return booted.engine;
+      return engine;
     } catch (error) {
-      status.textContent = "The assistant could not load. You can still browse the network below.";
+      status.className = "assistant-alert";
+      status.textContent = "The assistant couldn't load. Please refresh the page.";
       console.error("Assistant startup failed", error);
       return null;
     }
@@ -58,6 +59,43 @@ export class AssistantMount {
     }
   }
 
+  /**
+   * Put the quick-start chips above the composer, the photo button inside it, and wire
+   * the header's New chat button to the runtime's own.
+   */
+  static enhanceComposer(engine) {
+    const bar = document.querySelector("#agent-app .ns-inputbar");
+    const input = document.querySelector("#ns-input");
+    const send = document.querySelector("#ns-send");
+    if (!bar || !input || !send) return;
+    input.placeholder = "Describe the problem…";
+    input.setAttribute("aria-label", "Describe your laptop's problem");
+    input.setAttribute("enterkeyhint", "send");
+
+    const chips = document.getElementById("chips");
+    if (chips) {
+      bar.before(chips);
+      chips.addEventListener("click", (event) => {
+        const button = event.target.closest("button[data-prompt]");
+        if (!button || send.disabled) return;
+        input.value = button.dataset.prompt;
+        send.click();
+      });
+      const hide = () => { chips.hidden = true; };
+      send.addEventListener("click", hide);
+      input.addEventListener("keydown", (e) => { if (e.key === "Enter") hide(); });
+    }
+
+    Photo.mount(bar, input, engine);
+
+    document.getElementById("reset-chat")?.addEventListener("click", () => {
+      document.getElementById("ns-newchat")?.click();
+      if (chips) chips.hidden = false;
+      AssistantMount.greet();
+      input.focus();
+    });
+  }
+
   static async review(items) {
     let confirmed = false;
     const pageOrigin = new URL(document.URL).origin;
@@ -74,7 +112,7 @@ export class AssistantMount {
       if (content.refusal) {
         throw new Error(content.refusal);
       }
-      confirmed = await new Promise(AssistantMount.openDialog.bind(null, content));
+      confirmed = await confirmDialog(content);
     } else {
       confirmed = await AssistantMount.defaultReview(items);
     }
@@ -114,10 +152,11 @@ export class AssistantMount {
     } catch (error) {
       console.error("Could not add details to the confirmation dialog", error);
     }
+    const { refusal, ...shown } = details;
     return {
       ...AssistantMount.DIALOGS[item.action],
-      details: details,
-      refusal: details.refusal,
+      details: shown,
+      refusal,
       exact: `${item.action} on ${item.origin} (${item.effect})\n${JSON.stringify(item.arguments, null, 2)}`,
     };
   }
@@ -128,66 +167,9 @@ export class AssistantMount {
       if (!check.ok) {
         return { refusal: check.reason };
       }
-      return {
-        "Shop": `${check.shop.name}, ${check.shop.area}${check.demo ? " (demo shop)" : ""}`,
-        "Option": check.option.title,
-        "Listed cost": `${check.option.cost} (a range; the shop confirms)`,
-        "Laptop": check.device,
-        "Sent to": check.demo ? "You choose the recipient (demo shop, no number)" : `WhatsApp +${check.shop.whatsapp}`,
-        "Message": check.message,
-      };
+      return App.page.bookingDetails(check);
     }
     return {};
-  }
-
-  static openDialog(content, resolve) {
-    const dialog = document.createElement("dialog");
-    dialog.className = "assistant-review";
-    dialog.setAttribute("aria-labelledby", "assistant-review-title");
-    const heading = document.createElement("h2");
-    heading.id = "assistant-review-title";
-    heading.textContent = content.title;
-    heading.tabIndex = -1;
-    heading.autofocus = true;
-    const sentence = document.createElement("p");
-    sentence.textContent = content.sentence;
-    dialog.append(heading, sentence);
-    const exact = document.createElement("details");
-    const exactLabel = document.createElement("summary");
-    exactLabel.textContent = "Technical details";
-    const exactText = document.createElement("pre");
-    exactText.textContent = content.exact;
-    exact.append(exactLabel, exactText);
-    const entries = Object.entries(content.details);
-    if (entries.length) {
-      const list = document.createElement("dl");
-      for (const [label, value] of entries) {
-        const term = document.createElement("dt");
-        term.textContent = label;
-        const description = document.createElement("dd");
-        description.textContent = String(value);
-        list.append(term, description);
-      }
-      dialog.append(list);
-    } else {
-      exact.open = true;
-    }
-    const confirmButton = document.createElement("button");
-    confirmButton.textContent = content.confirm;
-    confirmButton.addEventListener("click", dialog.close.bind(dialog, "confirm"));
-    const declineButton = document.createElement("button");
-    declineButton.className = "assistant-decline";
-    declineButton.textContent = content.decline;
-    declineButton.addEventListener("click", dialog.close.bind(dialog, "decline"));
-    dialog.addEventListener("close", AssistantMount.finishDialog.bind(null, dialog, resolve));
-    dialog.append(exact, confirmButton, declineButton);
-    document.body.append(dialog);
-    dialog.showModal();
-  }
-
-  static finishDialog(dialog, resolve) {
-    dialog.remove();
-    resolve(dialog.returnValue === "confirm");
   }
 
   static keepFocusInChat() {
