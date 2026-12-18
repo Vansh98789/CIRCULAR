@@ -11,10 +11,22 @@ import path from "node:path";
 import { ROOT } from "./paths.mjs";
 import { loadEnv } from "./env.mjs";
 import { createProxy } from "../server/llm-proxy.js";
+import { isShopRequest, scriptedShopStep, toSse } from "../evals/lib/scripted-shop.js";
+
+function agentOf(body) {
+  const system = (body?.messages || []).filter((m) => m.role === "system").map((m) => (typeof m.content === "string" ? m.content : "")).join("\n");
+  if (system.includes("You are the CIRCULAR assistant")) return "circular";
+  if (system.includes("You are the assistant on the")) return "shop";
+  return "other";
+}
 
 const args = process.argv.slice(2);
 const envName = args.includes("--env") ? args[args.indexOf("--env") + 1] : "local";
 const dumpDir = args.includes("--dump") ? path.resolve(args[args.indexOf("--dump") + 1]) : null;
+// --eval turns on the eval harness's hooks (evals/run.mjs): it tags model calls with the
+// current case, records each call, and can stand in for the shops' model. Local only.
+const evalMode = args.includes("--eval");
+const evalState = { id: null, shops: "live", trace: [] };
 
 loadEnv();
 const config = JSON.parse(await readFile(path.join(ROOT, "config", "sites.json"), "utf8"));
@@ -49,13 +61,60 @@ const server = http.createServer(async (req, res) => {
       chunks.push(chunk);
     }
     const hasBody = req.method !== "GET" && req.method !== "HEAD" && req.method !== "OPTIONS";
+    const raw = Buffer.concat(chunks);
+    if (evalMode && req.url.startsWith("/eval/")) {
+      if (req.method === "POST" && req.url === "/eval/case") {
+        const next = JSON.parse(raw.toString("utf8") || "{}");
+        Object.assign(evalState, { id: next.id || null, shops: next.shops === "scripted" ? "scripted" : "live", trace: [] });
+        res.writeHead(204).end();
+      } else if (req.url === "/eval/trace") {
+        res.writeHead(200, { "Content-Type": "application/json" }).end(JSON.stringify({ id: evalState.id, shops: evalState.shops, trace: evalState.trace }));
+      } else {
+        res.writeHead(404).end();
+      }
+      return;
+    }
+    const isChat = evalMode && req.method === "POST" && req.url.replace(/\/+$/, "").endsWith("/chat/completions");
+    let body = null;
+    if (isChat) {
+      try {
+        body = JSON.parse(raw.toString("utf8"));
+      } catch {
+        body = null;
+      }
+    }
+    const started = Date.now();
+    const origin = req.headers.origin || "";
+    if (isChat && body && evalState.shops === "scripted" && isShopRequest(body)) {
+      const step = scriptedShopStep(body);
+      const sse = toSse(step);
+      evalState.trace.push({ agent: "shop", provider: "scripted", model: "scripted-shop", status: 200, ms: Date.now() - started, request: body, response: sse });
+      res.writeHead(200, { "Content-Type": "text/event-stream", "Access-Control-Allow-Origin": origin, Vary: "Origin" });
+      res.end(sse);
+      return;
+    }
     const request = new Request(new URL(req.url, sites.proxy), {
       method: req.method,
       headers: Object.entries(req.headers).filter(([, v]) => typeof v === "string"),
-      body: hasBody ? Buffer.concat(chunks) : undefined,
+      body: hasBody ? raw : undefined,
     });
     const response = await proxy.handle(request, req.socket.remoteAddress || "local");
     res.writeHead(response.status, Object.fromEntries(response.headers));
+    if (isChat && body) {
+      // Buffer the reply so the call can be recorded whole. The page reads it the same way.
+      const text = response.body ? await response.text() : "";
+      evalState.trace.push({
+        agent: agentOf(body),
+        provider: response.headers.get("X-Circular-Provider") || null,
+        model: response.headers.get("X-Circular-Model") || null,
+        status: response.status,
+        ms: Date.now() - started,
+        request: body,
+        response: text,
+      });
+      res.end(text);
+      return;
+    }
     if (response.body) {
       for await (const chunk of response.body) res.write(chunk);
     }

@@ -282,4 +282,7 @@ export class App {
 
 if (typeof document !== "undefined" && document.getElementById("network-list")) {
   App.page.renderDirectory();
+  // Read-only handle for the eval harness (evals/run.mjs), which reads the decision and
+  // booking state the page shows. It exposes nothing the page doesn't already show.
+  window.__circular = { state: () => App.page.getState(), decision: () => App.page.decision };
 }

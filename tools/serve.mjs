@@ -27,6 +27,7 @@ function run(label, list) {
 if (sites.proxy) {
   const proxyArgs = [path.join(ROOT, "tools", "proxy.mjs"), "--env", envName];
   if (args.includes("--dump")) proxyArgs.push("--dump", args[args.indexOf("--dump") + 1]);
+  if (args.includes("--eval")) proxyArgs.push("--eval");
   const proxy = run("proxy", proxyArgs);
   proxy.on("exit", (code) => {
     if (code) console.error("[proxy] stopped. The sites will ask for a key until it runs. Check .env.");
