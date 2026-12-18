@@ -1,0 +1,14 @@
+# CIRCULAR's model proxy on Cloudflare Workers.
+# Keys are secrets, never in this file:
+#   npx wrangler secret put GEMINI_API_KEY --config server/wrangler.toml
+#   npx wrangler secret put GROQ_API_KEY --config server/wrangler.toml   (optional fallback)
+# ALLOWED_ORIGINS is passed at deploy time from config/sites.json by tools/deploy.mjs.
+name = "circular-llm"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+LLM_PROVIDER = "gemini"
+DAILY_LIMIT = "500"
+PER_VISITOR_HOURLY = "40"
+MAX_TOKENS = "4096"

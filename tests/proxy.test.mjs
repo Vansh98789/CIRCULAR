@@ -1,0 +1,124 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { createProxy, Limits, readConfig } from "../server/llm-proxy.js";
+
+const ORIGIN = "https://circular.example";
+const ENV = { GEMINI_API_KEY: "g-key", GROQ_API_KEY: "q-key", LLM_PROVIDER: "gemini", ALLOWED_ORIGINS: `${ORIGIN},https://shop.example` };
+const BODY = { model: "models/gemini-3.8-flash", stream: true, messages: [{ role: "user", content: "hi" }] };
+
+function req(body = BODY, headers = {}) {
+  return new Request("https://proxy.example/v1/chat/completions", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Origin: ORIGIN, ...headers },
+    body: typeof body === "string" ? body : JSON.stringify(body),
+  });
+}
+
+function fakeFetch(replies) {
+  const calls = [];
+  const fn = async (url, init) => {
+    calls.push({ url, init, body: JSON.parse(init.body) });
+    const r = replies.shift() ?? { status: 200, body: "data: {}\n\n" };
+    if (r.throws) throw new Error("down");
+    return new Response(r.body ?? "", { status: r.status, headers: { "Content-Type": r.type ?? "text/event-stream" } });
+  };
+  fn.calls = calls;
+  return fn;
+}
+
+test("forwards with the site's key, never the browser's, and streams back", async () => {
+  const fetch = fakeFetch([{ status: 200, body: "data: ok\n\n" }]);
+  const proxy = createProxy(ENV, { fetch, log: () => {} });
+  const res = await proxy.handle(req(BODY, { Authorization: "Bearer visitor-key" }), "1.1.1.1");
+  assert.equal(res.status, 200);
+  assert.equal(await res.text(), "data: ok\n\n");
+  assert.equal(res.headers.get("Access-Control-Allow-Origin"), ORIGIN);
+  assert.equal(fetch.calls[0].init.headers.Authorization, "Bearer g-key");
+  assert.match(fetch.calls[0].url, /generativelanguage/);
+  assert.equal(fetch.calls[0].body.max_tokens, 4096);
+});
+
+test("refuses other origins and other models", async () => {
+  const proxy = createProxy(ENV, { fetch: fakeFetch([]), log: () => {} });
+  assert.equal((await proxy.handle(req(BODY, { Origin: "https://evil.example" }))).status, 403);
+  const res = await proxy.handle(req({ ...BODY, model: "gpt-5" }));
+  assert.equal(res.status, 400);
+  assert.equal(res.headers.get("Content-Type"), "text/plain; charset=utf-8");
+});
+
+test("answers the CORS preflight only for allowed origins", async () => {
+  const proxy = createProxy(ENV, { fetch: fakeFetch([]), log: () => {} });
+  const ok = await proxy.handle(new Request("https://proxy.example/v1/chat/completions", { method: "OPTIONS", headers: { Origin: ORIGIN } }));
+  assert.equal(ok.status, 204);
+  assert.match(ok.headers.get("Access-Control-Allow-Headers"), /Content-Type/);
+  const no = await proxy.handle(new Request("https://proxy.example/v1/chat/completions", { method: "OPTIONS", headers: { Origin: "https://x.example" } }));
+  assert.equal(no.status, 403);
+});
+
+test("falls back to the second provider when the first is busy", async () => {
+  const fetch = fakeFetch([{ status: 429, body: "slow down" }, { status: 200, body: "data: groq\n\n" }]);
+  const proxy = createProxy(ENV, { fetch, log: () => {} });
+  const res = await proxy.handle(req());
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get("X-Circular-Provider"), "groq");
+  assert.equal(fetch.calls[1].body.model, "openai/gpt-oss-120b");
+  assert.equal(fetch.calls[1].init.headers.Authorization, "Bearer q-key");
+});
+
+test("does not retry a request the provider rejects", async () => {
+  const fetch = fakeFetch([{ status: 400, body: "bad" }]);
+  const proxy = createProxy(ENV, { fetch, log: () => {} });
+  const res = await proxy.handle(req());
+  assert.equal(res.status, 400);
+  assert.equal(fetch.calls.length, 1);
+});
+
+test("photos go to the vision model", async () => {
+  const fetch = fakeFetch([{ status: 200 }]);
+  const proxy = createProxy({ ...ENV, LLM_PROVIDER: "groq" }, { fetch, log: () => {} });
+  await proxy.handle(req({ ...BODY, messages: [{ role: "user", content: [{ type: "text", text: "x" }, { type: "image_url", image_url: { url: "data:image/jpeg;base64,AA" } }] }] }));
+  assert.equal(fetch.calls[0].body.model, "meta-llama/llama-4-scout-17b-16e-instruct");
+});
+
+test("caps max_tokens and rejects oversize bodies", async () => {
+  const fetch = fakeFetch([{ status: 200 }]);
+  const proxy = createProxy({ ...ENV, MAX_TOKENS: "500", MAX_BODY_BYTES: "300" }, { fetch, log: () => {} });
+  await proxy.handle(req({ ...BODY, max_tokens: 99999 }));
+  assert.equal(fetch.calls[0].body.max_tokens, 500);
+  const big = await proxy.handle(req({ ...BODY, messages: [{ role: "user", content: "x".repeat(400) }] }));
+  assert.equal(big.status, 413);
+});
+
+test("limits per visitor per hour and per day", () => {
+  let now = Date.UTC(2026, 11, 18, 10);
+  const limits = new Limits(3, 2, () => now);
+  assert.equal(limits.take("a"), null);
+  assert.equal(limits.take("a"), null);
+  assert.match(limits.take("a"), /this hour/);
+  assert.equal(limits.take("b"), null);
+  assert.match(limits.take("c"), /Today's/);
+  now += 24 * 3600_000;
+  assert.equal(limits.take("a"), null);
+});
+
+test("a visitor over the limit gets a plain-text message the chat can show", async () => {
+  const proxy = createProxy({ ...ENV, PER_VISITOR_HOURLY: "1" }, { fetch: fakeFetch([{ status: 200 }, { status: 200 }]), log: () => {} });
+  await proxy.handle(req(), "9.9.9.9");
+  const res = await proxy.handle(req(), "9.9.9.9");
+  assert.equal(res.status, 429);
+  assert.match(await res.text(), /limit/);
+});
+
+test("with no key set, it refuses politely and logs why", async () => {
+  const logs = [];
+  const proxy = createProxy({ ALLOWED_ORIGINS: ORIGIN }, { fetch: fakeFetch([]), log: (m) => logs.push(m) });
+  assert.equal((await proxy.handle(req())).status, 503);
+  assert.match(logs[0], /no provider key/);
+  assert.deepEqual(readConfig({ GROQ_API_KEY: "k" }).providers.map((p) => p.id), ["groq"]);
+});
+
+test("publishes only the network's model", async () => {
+  const proxy = createProxy(ENV, { fetch: fakeFetch([]), log: () => {} });
+  const res = await proxy.handle(new Request("https://proxy.example/v1/models", { headers: { Origin: ORIGIN } }));
+  assert.deepEqual((await res.json()).data.map((m) => m.id), ["models/gemini-3.8-flash"]);
+});
