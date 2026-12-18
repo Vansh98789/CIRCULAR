@@ -65,6 +65,14 @@ test("falls back to the second provider when the first is busy", async () => {
   assert.equal(fetch.calls[1].init.headers.Authorization, "Bearer q-key");
 });
 
+test("falls back to the second provider when the first refuses our key", async () => {
+  const fetch = fakeFetch([{ status: 403, body: "API_KEY_SERVICE_BLOCKED" }, { status: 200, body: "data: groq\n\n" }]);
+  const proxy = createProxy(ENV, { fetch, log: () => {} });
+  const res = await proxy.handle(req());
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get("X-Circular-Provider"), "groq");
+});
+
 test("does not retry a request the provider rejects", async () => {
   const fetch = fakeFetch([{ status: 400, body: "bad" }]);
   const proxy = createProxy(ENV, { fetch, log: () => {} });
@@ -77,7 +85,7 @@ test("photos go to the vision model", async () => {
   const fetch = fakeFetch([{ status: 200 }]);
   const proxy = createProxy({ ...ENV, LLM_PROVIDER: "groq" }, { fetch, log: () => {} });
   await proxy.handle(req({ ...BODY, messages: [{ role: "user", content: [{ type: "text", text: "x" }, { type: "image_url", image_url: { url: "data:image/jpeg;base64,AA" } }] }] }));
-  assert.equal(fetch.calls[0].body.model, "meta-llama/llama-4-scout-17b-16e-instruct");
+  assert.equal(fetch.calls[0].body.model, "qwen/qwen3.8-27b");
 });
 
 test("caps max_tokens and rejects oversize bodies", async () => {

@@ -27,7 +27,8 @@ export const PROVIDERS = {
     chatVar: "GROQ_MODEL",
     visionVar: "GROQ_VISION_MODEL",
     chat: "openai/gpt-oss-120b",
-    vision: "meta-llama/llama-4-scout-17b-16e-instruct",
+    // Groq retired Llama 4 Scout on some accounts; Qwen 3.8 27B reads images.
+    vision: "qwen/qwen3.8-27b",
   },
 };
 
@@ -237,8 +238,9 @@ export function createProxy(env, options = {}) {
       const detail = (await response.text().catch(() => "")).slice(0, 500);
       log(`circular-proxy: ${provider.id} answered ${response.status}: ${detail}`);
       last = { status: response.status };
-      // Busy or down: try the next provider. Anything else is about the request itself.
-      if (response.status !== 429 && response.status < 500) break;
+      // Busy, down, or this provider refused our key (401/403): try the next provider.
+      // Anything else is about the request itself, and another provider would refuse it too.
+      if (![401, 402, 403, 429].includes(response.status) && response.status < 500) break;
     }
     const status = last && last.status >= 400 && last.status < 500 && last.status !== 429 ? 400 : 503;
     return text(status, status === 400 ? "The assistant couldn't handle that request. Please rephrase it or start a new chat." : BUSY, origin);
