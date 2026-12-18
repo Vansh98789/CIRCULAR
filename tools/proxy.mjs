@@ -6,7 +6,7 @@
 // --dump writes each request a provider refused, with the provider's reason, to DIR, so
 // a failing conversation can be inspected. The files hold the conversation, not keys.
 import http from "node:http";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { appendFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { ROOT } from "./paths.mjs";
 import { loadEnv } from "./env.mjs";
@@ -45,7 +45,11 @@ const onReject = dumpDir
     console.error(`circular-proxy: wrote ${file}`);
   }
   : undefined;
-const proxy = createProxy(process.env, { onReject });
+// One JSON line per chat request, for node tools/monitor.mjs. No conversation, no key.
+const monitorFile = path.join(ROOT, "dist", "monitor", `requests-${envName}.jsonl`);
+await mkdir(path.dirname(monitorFile), { recursive: true });
+const onRequest = (entry) => appendFile(monitorFile, `${JSON.stringify({ case: evalMode ? evalState.id : undefined, ...entry })}\n`);
+const proxy = createProxy(process.env, { onReject, onRequest });
 if (!proxy.config.providers.length) {
   console.error("ERROR: no AI key found. Copy .env.example to .env and set GEMINI_API_KEY (or GROQ_API_KEY).");
   process.exit(1);

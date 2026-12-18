@@ -297,6 +297,26 @@ test("a caller that didn't ask for a stream gets JSON", async () => {
   assert.equal((await res.json()).choices[0].message.content, "plain");
 });
 
+test("every chat request is reported for monitoring, without the conversation or key", async () => {
+  const entries = [];
+  const fetch = fakeFetch([LIMITED, { status: 200, body: done("ok") }]);
+  const proxy = createProxy(GROQ_FIRST, { fetch, log: () => {}, onRequest: (e) => entries.push(e) });
+  await proxy.handle(req({ ...BODY, messages: [{ role: "user", content: "my secret laptop story" }] }), "9.9.9.9");
+  assert.equal(entries.length, 1);
+  const e = entries[0];
+  assert.equal(e.status, 200);
+  assert.equal(e.provider, "groq");
+  assert.equal(e.model, "openai/gpt-oss-20b");
+  assert.equal(e.fallbacks, 1);
+  assert.deepEqual(e.attempts.map((a) => a.outcome), ["rate", "ok"]);
+  assert.deepEqual(e.tokens, { prompt: 10, completion: 2, total: 12 });
+  const text = JSON.stringify(e);
+  for (const secret of ["secret laptop story", "q-key", "g-key", "9.9.9.9"]) assert.ok(!text.includes(secret), secret);
+  // Preflights and model lists are not chat requests.
+  await proxy.handle(new Request("https://proxy.example/v1/models", { headers: { Origin: ORIGIN } }));
+  assert.equal(entries.length, 1);
+});
+
 test("publishes only the network's model", async () => {
   const proxy = createProxy(ENV, { fetch: fakeFetch([]), log: () => {} });
   const res = await proxy.handle(new Request("https://proxy.example/v1/models", { headers: { Origin: ORIGIN } }));

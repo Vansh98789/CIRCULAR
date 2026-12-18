@@ -267,7 +267,40 @@ export function createProxy(env, options = {}) {
     });
   }
 
+  /**
+   * Handle one request, and report each chat request to options.onRequest: when it came,
+   * how long it took, which providers and models were tried and how each went, which
+   * answered, and the tokens used. Never the conversation, the key or the visitor's address.
+   */
   async function handle(request, visitor = "unknown") {
+    const rec = { attempts: [], chat: false };
+    const started = Date.now();
+    const response = await serve(request, visitor, rec);
+    if (rec.chat && options.onRequest) {
+      const answered = rec.attempts.find((a) => a.outcome === "ok");
+      const entry = {
+        ts: new Date(started).toISOString(),
+        origin: request.headers.get("Origin") || "",
+        status: response.status,
+        ms: Date.now() - started,
+        vision: rec.vision || false,
+        provider: answered?.provider || null,
+        model: answered?.model || null,
+        fallbacks: Math.max(0, rec.attempts.length - 1),
+        attempts: rec.attempts,
+        tokens: rec.tokens || null,
+        refused: rec.refused || null,
+      };
+      try {
+        await options.onRequest(entry);
+      } catch {
+        // Monitoring never breaks a request.
+      }
+    }
+    return response;
+  }
+
+  async function serve(request, visitor, rec) {
     const url = new URL(request.url);
     const origin = request.headers.get("Origin") || "";
     const path = url.pathname.replace(/\/+$/, "");
@@ -310,12 +343,15 @@ export function createProxy(env, options = {}) {
     if (!config.allowedModels.includes(body.model)) {
       return text(400, `This assistant only runs CIRCULAR's model (${config.allowedModels.join(", ")}).`, origin);
     }
+    rec.chat = true;
     const refusal = limits.take(visitor);
     if (refusal) {
+      rec.refused = "visitor or daily limit";
       return text(429, refusal, origin);
     }
 
     const vision = hasImage(body.messages);
+    rec.vision = vision;
     const maxTokens = Math.min(int(body.max_tokens, config.maxTokens), config.maxTokens);
     // Every provider and model to try, in order. Each model has its own rate limit, so
     // when one is over its limit the next often still has room.
@@ -332,7 +368,7 @@ export function createProxy(env, options = {}) {
     const refusedRequest = new Set();
     for (const attempt of attempts) {
       if (skip.has(attempt.provider.id)) continue;
-      const result = await tryOnce(attempt, body, maxTokens, origin);
+      const result = await tryOnce(attempt, body, maxTokens, origin, rec);
       if (result.response) return result.response;
       if (result.kind === "key") skip.add(attempt.provider.id);
       if (result.kind === "provider") {
@@ -345,7 +381,7 @@ export function createProxy(env, options = {}) {
     // All busy, but one frees up within seconds: wait once and try it again.
     if (retryable && soonest <= config.maxWaitMs) {
       await sleep(soonest + 250);
-      const result = await tryOnce(retryable, body, maxTokens, origin);
+      const result = await tryOnce(retryable, body, maxTokens, origin, rec);
       if (result.response) return result.response;
     }
     // Only when every provider with a working key refused the request itself is the
@@ -382,7 +418,21 @@ export function createProxy(env, options = {}) {
    *   "key" when the provider refused our key, "down", or "request" when the request
    *   itself was refused and no other provider should be tried.
    */
-  async function tryOnce({ provider, model }, body, maxTokens, origin) {
+  async function tryOnce(attempt, body, maxTokens, origin, rec) {
+    const t0 = Date.now();
+    const result = await tryOnceRaw(attempt, body, maxTokens, origin);
+    rec?.attempts.push({ provider: attempt.provider.id, model: attempt.model, outcome: result.response ? "ok" : result.kind, ms: Date.now() - t0 });
+    if (result.response && rec) {
+      try {
+        rec.tokens = JSON.parse(result.response.headers.get("X-Circular-Usage") || "null");
+      } catch {
+        rec.tokens = null;
+      }
+    }
+    return result;
+  }
+
+  async function tryOnceRaw({ provider, model }, body, maxTokens, origin) {
     // Ask for the whole reply, not a stream, so it can be checked before the page sees it:
     // a stream that breaks off mid-reply (seen in eval run 02) would reach the visitor as
     // half a sentence. A complete reply also reports its token use. The page still gets a
