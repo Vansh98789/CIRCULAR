@@ -162,7 +162,7 @@ export async function generateShopSite(profile, readTemplate, readLib) {
     agentTools: SHOP_ACTIONS,
     tags: ["agentified-website", "circular", `circular-${profile.role}`],
   });
-  const files = agentFiles(config, manifest);
+  const files = agentFiles(config, manifest, { extraCors: ["/shop.json"] });
   for (const name of SHOP_STATIC_FILES) {
     files.set(name, await readTemplate(name));
   }

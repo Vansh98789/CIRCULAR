@@ -145,7 +145,7 @@ export function agentFiles(config, manifest, o = {}) {
   }
   files.set("bridge/agent-manifest.json", json({ networks: [{ name }], actions: bridgeActions }));
   files.set("bridge/action-bridge.html", ACTION_BRIDGE_HTML);
-  files.set("_headers", headersFile(name));
+  files.set("_headers", headersFile(name, o.extraCors || []));
   return files;
 }
 
@@ -153,7 +153,7 @@ export function agentFiles(config, manifest, o = {}) {
  * The _headers file for Netlify and Cloudflare Pages: CORS on the public agent files, the
  * sandbox worker's CSP, and no framing limits on bridge/ (callers load it in a frame).
  */
-export function headersFile(name) {
+export function headersFile(name, extraCors = []) {
   const cors = [
     "/agent-manifest.json",
     `/${name}.network.json`,
@@ -161,7 +161,7 @@ export function headersFile(name) {
     "/agent-mcp.json",
     `/.well-known/${PROTOCOL}.json`,
     `/.well-known/${PROTOCOL}-agent.json`,
-    "/shop.json",
+    ...extraCors,
   ];
   const lines = [];
   for (const p of cors) {
