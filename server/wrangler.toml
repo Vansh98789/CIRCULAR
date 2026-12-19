@@ -7,6 +7,13 @@ name = "circular-llm"
 main = "worker.js"
 compatibility_date = "2026-12-01"
 
+# Optional: keep visitors' feedback (cleaned of personal details) in Workers KV.
+#   npx wrangler kv namespace create FEEDBACK
+# then uncomment and paste the id it prints:
+# [[kv_namespaces]]
+# binding = "FEEDBACK"
+# id = "<the namespace id>"
+
 [vars]
 LLM_PROVIDER = "gemini"
 DAILY_LIMIT = "500"

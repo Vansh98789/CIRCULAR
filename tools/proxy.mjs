@@ -49,7 +49,11 @@ const onReject = dumpDir
 const monitorFile = path.join(ROOT, "dist", "monitor", `requests-${envName}.jsonl`);
 await mkdir(path.dirname(monitorFile), { recursive: true });
 const onRequest = (entry) => appendFile(monitorFile, `${JSON.stringify({ case: evalMode ? evalState.id : undefined, ...entry })}\n`);
-const proxy = createProxy(process.env, { onReject, onRequest });
+// Visitors' feedback, already cleaned of personal details, for node evals/feedback.mjs.
+const feedbackFile = path.join(ROOT, "dist", "feedback", `feedback-${envName}.jsonl`);
+await mkdir(path.dirname(feedbackFile), { recursive: true });
+const onFeedback = (entry) => appendFile(feedbackFile, `${JSON.stringify(entry)}\n`);
+const proxy = createProxy(process.env, { onReject, onRequest, onFeedback });
 if (!proxy.config.providers.length) {
   console.error("ERROR: no AI key found. Copy .env.example to .env and set GEMINI_API_KEY (or GROQ_API_KEY).");
   process.exit(1);

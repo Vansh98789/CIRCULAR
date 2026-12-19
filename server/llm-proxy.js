@@ -9,6 +9,10 @@
 // Because the proxy's URL is public, it enforces its own limits: allowed origins only,
 // allowed models only, a per-visitor hourly limit, a daily total, a request size limit and
 // a max_tokens cap. A browser's Authorization header is never forwarded.
+//
+// It also takes visitors' feedback on a decision (POST <base_url>/feedback), cleaned of
+// personal details, for the eval feedback loop (evals/feedback.mjs).
+import { cleanFeedback } from "../packages/core/feedback.js";
 
 export const PROVIDERS = {
   gemini: {
@@ -239,6 +243,40 @@ export function createProxy(env, options = {}) {
   const limits = new Limits(config.dailyLimit, config.perVisitorHourly, options.now);
   const warnedKeys = new Set();
   const badModels = new Set();
+  // Feedback has its own, smaller allowance, so it can't use up the chat's.
+  const feedbackLimits = new Limits(int(env.FEEDBACK_DAILY_LIMIT, 1000), int(env.FEEDBACK_PER_VISITOR_HOURLY, 20), options.now);
+
+  /**
+   * Store one visitor's feedback on a decision, cleaned by cleanFeedback (no phone
+   * numbers, emails or long digit runs), through options.onFeedback.
+   */
+  async function feedback(request, origin, visitor) {
+    if (!origin || !config.allowedOrigins.includes(origin)) {
+      return text(403, "Feedback is only taken from CIRCULAR's own sites.", origin);
+    }
+    const raw = await request.text();
+    if (raw.length > 16_000) return text(413, "That feedback is too long.", origin);
+    let payload;
+    try {
+      payload = JSON.parse(raw);
+    } catch {
+      return text(400, "The feedback was not valid JSON.", origin);
+    }
+    const cleaned = cleanFeedback(payload);
+    if (!cleaned.ok) return text(400, cleaned.reason, origin);
+    const refusal = feedbackLimits.take(visitor);
+    if (refusal) return text(429, "Thanks, we already have your feedback for now.", origin);
+    const entry = { id: `fb_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`, ts: new Date().toISOString(), origin, ...cleaned.feedback };
+    try {
+      await options.onFeedback?.(entry);
+    } catch (error) {
+      log(`circular-proxy: could not store feedback: ${error.message}`);
+      return text(503, "Feedback couldn't be saved right now.", origin);
+    }
+    const headers = cors(origin);
+    headers.set("Content-Type", "application/json");
+    return new Response(JSON.stringify({ ok: true, id: entry.id }), { status: 201, headers });
+  }
 
   function cors(origin) {
     const headers = new Headers({ Vary: "Origin" });
@@ -312,6 +350,9 @@ export function createProxy(env, options = {}) {
       const headers = cors(origin);
       headers.set("Content-Type", "application/json");
       return new Response(JSON.stringify({ object: "list", data: config.allowedModels.map((id) => ({ id, object: "model", owned_by: "circular" })) }), { headers });
+    }
+    if (request.method === "POST" && path.endsWith("/feedback")) {
+      return feedback(request, origin, visitor);
     }
     if (request.method !== "POST" || !path.endsWith("/chat/completions")) {
       return text(404, "Not found.", origin);
