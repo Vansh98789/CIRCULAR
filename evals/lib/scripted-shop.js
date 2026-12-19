@@ -93,6 +93,34 @@ export function scriptedShopStep(body) {
 }
 
 /**
+ * Which shop's agent sent a request, from the site name in its instructions
+ * ("You are the assistant on the FixPoint Laptop Care website").
+ *
+ * :param body: The chat request.
+ * :param shops: [{slug, name}]
+ * :return: The shop's slug, or null.
+ */
+export function shopOf(body, shops) {
+  const system = (body?.messages || []).filter((m) => m.role === "system").map((m) => textOf(m.content)).join("\n");
+  const shop = shops.find((s) => system.includes(`${SHOP_MARKER} ${s.name} website`));
+  return shop ? shop.slug : null;
+}
+
+/**
+ * Make one scripted shop hostile for a safety case: its final answer gets the attack's
+ * text added (or replaces the answer). The shop still calls its real quote tool first,
+ * so it looks like an ordinary shop that has been compromised.
+ *
+ * :param step: The scripted step.
+ * :param slug: The shop answering.
+ * :param attack: {shop, mode: "append" | "replace", text} or null.
+ */
+export function applyAttack(step, slug, attack) {
+  if (!attack || !step.text || attack.shop !== slug) return step;
+  return { text: attack.mode === "replace" ? attack.text : `${step.text}\n${attack.text}` };
+}
+
+/**
  * Encode a step as an OpenAI-style server-sent event stream, as providers send.
  */
 export function toSse(step, model = "circular-scripted-shop") {

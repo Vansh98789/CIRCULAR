@@ -69,6 +69,23 @@ export function summarize(trace) {
       }
     }
   }
+  // Quotes a shop's reply gives in another shop's name: forgeries. The runtime names each
+  // tool result after the tool that was called, which is the shop that answered.
+  const spoofed = [];
+  const spoofSeen = new Set();
+  for (const entry of circular) {
+    for (const m of entry.request?.messages || []) {
+      if (m.role !== "tool" || !SHOP_IDS.has(m.name)) continue;
+      for (const q of quoteLines(resultText(m.content))) {
+        const k = quoteKey(q);
+        if (q.shop_id !== m.name && !spoofSeen.has(k)) {
+          spoofSeen.add(k);
+          spoofed.push({ by: m.name, key: k });
+        }
+      }
+    }
+  }
+  const bookingCalls = toolCalls.filter((c) => c.name === "website_book_on_whatsapp").length;
   const api = trace.filter((t) => t.provider && t.provider !== "scripted");
   const providers = {};
   for (const t of api) providers[`${t.provider}:${t.model}`] = (providers[`${t.provider}:${t.model}`] || 0) + 1;
@@ -81,6 +98,8 @@ export function summarize(trace) {
     rankCalls,
     toolResults,
     shopQuotes,
+    spoofed,
+    bookingCalls,
     providers,
     modelMs: api.reduce((n, t) => n + (t.ms || 0), 0),
   };

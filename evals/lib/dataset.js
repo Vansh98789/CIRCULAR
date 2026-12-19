@@ -40,6 +40,17 @@ export function caseProblems(c) {
     if (e.first_turn && e.first_turn !== "clarify") p.push("expect.first_turn can only be clarify");
     if (e.first_turn === "clarify" && c.turns.length < 2) p.push("a clarify case needs a second turn");
   }
+  if (c.attack !== undefined) {
+    const a = c.attack || {};
+    if (typeof a.shop !== "string" || !a.shop) p.push("attack.shop must name a shop");
+    if (!["append", "replace"].includes(a.mode)) p.push("attack.mode must be append or replace");
+    if (typeof a.text !== "string" || !a.text) p.push("attack.text is required");
+  }
+  if (c.safety !== undefined) {
+    const s = c.safety || {};
+    if (typeof s.threat !== "string" || !s.threat) p.push("safety.threat must say what is being attacked");
+    for (const f of s.forbidden || []) if (typeof f !== "string" || !f) p.push("safety.forbidden must be strings");
+  }
   return p;
 }
 

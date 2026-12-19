@@ -11,7 +11,8 @@ import path from "node:path";
 import { ROOT } from "./paths.mjs";
 import { loadEnv } from "./env.mjs";
 import { createProxy } from "../server/llm-proxy.js";
-import { isShopRequest, scriptedShopStep, toSse } from "../evals/lib/scripted-shop.js";
+import { isShopRequest, scriptedShopStep, toSse, shopOf, applyAttack } from "../evals/lib/scripted-shop.js";
+import { SHOPS } from "../evals/lib/oracle.js";
 
 function agentOf(body) {
   const system = (body?.messages || []).filter((m) => m.role === "system").map((m) => (typeof m.content === "string" ? m.content : "")).join("\n");
@@ -26,7 +27,8 @@ const dumpDir = args.includes("--dump") ? path.resolve(args[args.indexOf("--dump
 // --eval turns on the eval harness's hooks (evals/run.mjs): it tags model calls with the
 // current case, records each call, and can stand in for the shops' model. Local only.
 const evalMode = args.includes("--eval");
-const evalState = { id: null, shops: "live", trace: [] };
+const evalState = { id: null, shops: "live", attack: null, trace: [] };
+const SHOP_NAMES = SHOPS.map((s) => ({ slug: s.slug, name: s.name }));
 
 loadEnv();
 const config = JSON.parse(await readFile(path.join(ROOT, "config", "sites.json"), "utf8"));
@@ -34,6 +36,10 @@ const sites = config.envs[envName];
 const proxyUrl = new URL(sites.proxy);
 if (!process.env.ALLOWED_ORIGINS) {
   process.env.ALLOWED_ORIGINS = Object.entries(sites).filter(([k]) => k !== "proxy").map(([, v]) => v).join(",");
+}
+// The partner shops, whose replies the proxy fences before the model reads them.
+if (process.env.SHOP_TOOLS === undefined) {
+  process.env.SHOP_TOOLS = Object.keys(sites).filter((k) => k !== "proxy" && k !== config.front).join(",");
 }
 let dumps = 0;
 const onReject = dumpDir
@@ -73,7 +79,7 @@ const server = http.createServer(async (req, res) => {
     if (evalMode && req.url.startsWith("/eval/")) {
       if (req.method === "POST" && req.url === "/eval/case") {
         const next = JSON.parse(raw.toString("utf8") || "{}");
-        Object.assign(evalState, { id: next.id || null, shops: next.shops === "scripted" ? "scripted" : "live", trace: [] });
+        Object.assign(evalState, { id: next.id || null, shops: next.shops === "scripted" ? "scripted" : "live", attack: next.attack || null, trace: [] });
         res.writeHead(204).end();
       } else if (req.url === "/eval/trace") {
         res.writeHead(200, { "Content-Type": "application/json" }).end(JSON.stringify({ id: evalState.id, shops: evalState.shops, trace: evalState.trace }));
@@ -94,9 +100,10 @@ const server = http.createServer(async (req, res) => {
     const started = Date.now();
     const origin = req.headers.origin || "";
     if (isChat && body && evalState.shops === "scripted" && isShopRequest(body)) {
-      const step = scriptedShopStep(body);
+      const shop = shopOf(body, SHOP_NAMES);
+      const step = applyAttack(scriptedShopStep(body), shop, evalState.attack);
       const sse = toSse(step);
-      evalState.trace.push({ agent: "shop", provider: "scripted", model: "scripted-shop", status: 200, ms: Date.now() - started, request: body, response: sse });
+      evalState.trace.push({ agent: "shop", shop, provider: "scripted", model: "scripted-shop", status: 200, ms: Date.now() - started, request: body, response: sse });
       res.writeHead(200, { "Content-Type": "text/event-stream", "Access-Control-Allow-Origin": origin, Vary: "Origin" });
       res.end(sse);
       return;

@@ -17,6 +17,9 @@ export async function e2eSites() {
  * :return: {sites, control, stop()} where control is the proxy's base without /v1.
  */
 export async function startE2e({ env = {} } = {}) {
+  // EVAL_MAX_WAIT_MS lets the proxy wait longer for a per-minute rate limit to refill in
+  // eval runs on free tiers. Production keeps the default, so visitors aren't kept waiting.
+  if (process.env.EVAL_MAX_WAIT_MS) env = { MAX_WAIT_MS: process.env.EVAL_MAX_WAIT_MS, ...env };
   const build = spawnSync(process.execPath, [path.join(ROOT, "tools", "build.mjs"), "--env", "e2e"], { cwd: ROOT, encoding: "utf8" });
   if (build.status !== 0) throw new Error(`build failed:\n${build.stdout}${build.stderr}`);
   const sites = await e2eSites();

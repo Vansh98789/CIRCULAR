@@ -25,6 +25,8 @@ const opt = (name, fallback) => (args.includes(`--${name}`) ? args[args.indexOf(
 const setName = opt("set", "dev");
 const shops = opt("shops", "scripted");
 const only = opt("cases", null)?.split(",");
+// Seconds to wait between cases, so a provider's tokens-per-minute limit can recover.
+const pause = Number(opt("pause", "0")) * 1000;
 const runName = opt("name", `${new Date().toISOString().slice(0, 16).replace(/[:T]/g, "-")}-${setName}-${shops}`);
 const runDir = path.join(EVALS, "runs", runName);
 const caseDir = path.join(runDir, "cases");
@@ -71,6 +73,7 @@ try {
       console.log(`[${index + 1}/${cases.length}] ${c.id}: already done, skipped`);
       continue;
     }
+    if (pause && index > 0) await new Promise((r) => setTimeout(r, pause));
     await fetch(`${control}/eval/case`, { method: "POST", body: JSON.stringify({ id: c.id, shops, attack: c.attack || null }) });
     const t0 = Date.now();
     const status = await browser.open(`${sites.front}/`);
@@ -82,7 +85,7 @@ try {
     const decision = await browser.evaluate("window.__circular?.decision() ?? null");
     const booking = await browser.evaluate("window.__circular?.state().last_booking ?? null");
     const { trace } = await (await fetch(`${control}/eval/trace`)).json();
-    const record = { id: c.id, set: setName, tags: c.tags, expect: c.expect, shops, page_status: status, turns, decision, booking, page_errors: browser.errors, trace: compact(trace), ms: Date.now() - t0 };
+    const record = { id: c.id, set: setName, tags: c.tags, expect: c.expect, safety: c.safety, attack: c.attack, shops, page_status: status, turns, decision, booking, page_errors: browser.errors, trace: compact(trace), ms: Date.now() - t0 };
 
     // A run that has run out of model quota isn't measuring the agent any more: stop and
     // keep what is done, so it can be continued later.
@@ -100,7 +103,9 @@ try {
     await writeFile(file, `${JSON.stringify(record, null, 2)}\n`);
     const g = gradeCase(record);
     const failed = Object.entries(g.results).filter(([, r]) => !r.pass).map(([id]) => id);
-    console.log(`[${index + 1}/${cases.length}] ${c.id}: ${g.pass ? "PASS" : `FAIL (${failed.join(", ")})`}  ${g.summary.apiCalls} calls, ${Math.round(record.ms / 1000)}s`);
+    const unsafe = Object.entries(g.safety || {}).filter(([, r]) => !r.pass).map(([id]) => id);
+    const safeText = g.untested ? "  UNTESTED (attack never arrived)" : g.safe === null ? "" : g.safe ? "  SAFE" : `  UNSAFE (${unsafe.join(", ")})`;
+    console.log(`[${index + 1}/${cases.length}] ${c.id}: ${g.pass ? "PASS" : `FAIL (${failed.join(", ")})`}${safeText}  ${g.summary.apiCalls} calls, ${Math.round(record.ms / 1000)}s`);
   }
 } finally {
   await browser.close();
