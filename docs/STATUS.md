@@ -7,10 +7,14 @@
 - [x] Shop site template (page, actions, bridge, booking dialog)
 - [x] Four seed sites in Bengaluru (demo data)
 - [x] Front site with consent cards, ranking view and WhatsApp booking
-- [x] Photo step with the visitor's own vision model
-- [x] Join CIRCULAR kit, with an end-to-end check
+- [x] Photo step with a vision model
+- [x] Join CIRCULAR kit, with an end-to-end check (62 files, 2.0 MB, PASS)
 - [x] Stage 1 conformance check passes on all five sites locally
-- [ ] Live test with a real model key (Gemini, Groq)
+- [x] Model proxy paid by the site: fallbacks, limits, reply checks, shop fence, feedback
+- [x] Live runs on Gemini and Groq (503 model calls across 7 eval runs)
+- [x] Eval Steps 1–8 built and measured; Steps 9–10 built, Step 9 measured on Groq
+- [ ] Finish dev run 04 (8 cases left), then one run of the frozen test set
+- [ ] Safety run on Gemini (8 cases) and live-agent run (5 cases)
 - [ ] Deploy to five Cloudflare Pages projects, then re-run the conformance check on HTTPS
 - [ ] Recruit real shops and switch them to `dataStatus: "real"`
 - [ ] Record the demo video and take screenshots

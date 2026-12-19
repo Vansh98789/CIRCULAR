@@ -2,7 +2,16 @@
 
 **What it proves:** regressions can't merge.
 
-**Headline:** Gate at 85% on the frozen test set, checked on every push with no model calls.
+## At a glance
+
+| | |
+| --- | --- |
+| Gate | **85%** pass rate on the frozen test set: at least 22 of 25 cases |
+| Runs on | Every push to `main` and every pull request |
+| Model calls, secrets | 0 and 0: CI re-grades committed traces, so it is deterministic |
+| What a push must pass | 82 unit tests, 4 dataset files valid, test-set hash unchanged, the eval gate, and all 5 sites through the spec's `build_network.mjs --check` in 2 environments (local and production) |
+| Ways the gate fails | 3: score under 85%, run made on a changed dataset, or re-grading gives a different score than committed |
+| Current state | Red by design: no test run is committed yet ([Status](#status)) |
 
 ## Two workflows
 
@@ -28,6 +37,16 @@ red check always means a real problem.
 ## Status
 
 The test set has not been run yet (it is run once, after tuning stops), so the gate
-correctly reports `no complete test run is committed` until then.
+correctly reports `no complete test run is committed` until then. A gate that passed with
+no evidence would be worse than a red check.
+
+## Why 85%
+
+At 25 cases the gate needs 22 passes (21/25 is 84%, under the line), so it allows 3
+failures. The tuned dev runs scored 22/25 and 21/25 ([Step 5](05-run-and-tune.md)), so
+the gate sits right at what the agent does on a good day. That is deliberate: it is
+strict enough that a change breaking one behaviour across a few cases fails, and the
+cost is that one noisy run can fail too. A noisy failure is answered with a new committed
+run, not by lowering the bar.
 
 Next: [Step 7, monitoring](07-monitoring.md)

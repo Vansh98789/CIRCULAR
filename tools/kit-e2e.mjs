@@ -10,9 +10,10 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { ROOT, DIST, skillDir } from "./paths.mjs";
 
+const envName = process.argv.includes("--env") ? process.argv[process.argv.indexOf("--env") + 1] : "local";
 const config = JSON.parse(await readFile(path.join(ROOT, "config", "sites.json"), "utf8"));
-const base = `${config.envs.local.front}/`;
-const front = path.join(DIST, "local", "front");
+const base = `${config.envs[envName].front}/`;
+const front = path.join(DIST, envName, "front");
 const imp = (rel) => import(pathToFileURL(path.join(front, rel)).href);
 const { validateShop } = await imp("packages/core/shop-schema.js");
 const { generateShopSite } = await imp("packages/sitegen/shop-site.js");

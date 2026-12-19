@@ -2,8 +2,18 @@
 
 **What it proves:** real failures become tests.
 
-**Headline:** 👎 → cleaned report → candidate → reviewed dev case. 8 of 8 end-to-end checks
-pass in a real browser, and the phone number typed into the test report never reaches storage.
+## At a glance
+
+| | |
+| --- | --- |
+| End-to-end | **8/8** checks pass in headless Chrome on the real page (2026-12-18) |
+| Personal data | Scrubbed twice (page and proxy); phones in 5 formats, emails, UPI ids, Aadhaar-style numbers; "₹1,20,000" kept |
+| Abuse limits | CIRCULAR's origins only, 16 KB per report, 20 reports per visitor per hour |
+| Storage | Local file, or Worker log + Workers KV with a 1-year expiry; no visitor address |
+| Human step | 1 required: a person sets the issue key and damage type before a report becomes a case |
+| Where cases go | Dev only; the frozen test set is untouched |
+| Tests | 5 unit tests ([`tests/feedback.test.mjs`](../../tests/feedback.test.mjs)) |
+| Bugs found building it | 1 scrubber bug (a trailing comma hid a phone number) |
 
 ## The path
 

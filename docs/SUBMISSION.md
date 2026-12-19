@@ -20,8 +20,8 @@ repairers are invisible online: most have a WhatsApp number and a shop sign, not
 
 CIRCULAR is an open agentic website that turns "my laptop won't charge" into a ranked,
 explainable decision: repair, reuse a refurbished part, resell or recycle. Its assistant
-runs in the visitor's browser on their own key (Google AI Studio's free tier by default,
-or Groq and others). It:
+runs in the visitor's browser, and CIRCULAR pays for the model through its own proxy
+(Gemini Flash-Lite first, 5 fallbacks), so a visitor needs no key. It:
 
 - asks one or two questions and checks rules-based warranty guidance, with the brand's
   official warranty page;
@@ -45,6 +45,16 @@ and BYOK settings. Partner calls go through `tools` URLs, `allowed_peers` and
 return only public prices. Bookings are `irreversible` and need confirmation. CIRCULAR's
 own bridge shares its ranking, so other agentic websites can call it. Every site passes
 the Stage 1 conformance check.
+
+**Evidence.** A 10-step evaluation runs real conversations on the real site in headless
+Chrome, on real models, graded by 20 rule-based graders against an oracle computed from
+the shops' data. The dev score went from 10/25 to 22/25; the biggest cause of failure (10
+of 15 cases) was a bug in our own quote code, which only end-to-end grading exposed. 8
+attacks, from hostile shops and visitors, found 3 holes: forged quotes, shop-started
+bookings, and shop text reaching the model. All 3 are closed in code: the page ranks only
+replies the runtime delivered from each shop's origin, booking needs the visitor to ask,
+and the proxy strips shop replies to their QUOTE lines. 503 model calls are committed
+with full traces; 82 unit tests and the eval gate run in CI with no model calls.
 
 **Honesty.** The seed shops are demo data and say so everywhere. Prices are ranges.
 Warranty answers are guidance. Carbon numbers are cited estimates.

@@ -3,7 +3,16 @@
 **What it proves:** the whole multi-site flow works end to end, with every agent on a
 real model.
 
-**Headline:** built and unit-tested; the live run is next (see Status).
+## At a glance
+
+| | |
+| --- | --- |
+| Agents per case | 5 on real models: CIRCULAR plus 4 shop networks, each loaded from its own origin |
+| Cases | 5 ([`e2e.jsonl`](../../evals/datasets/e2e.jsonl)): charging, screen, battery, a 9-year-old laptop, selling |
+| Graders | All 13 usefulness graders + `shops_quote_correctly` |
+| Cost | About 12 model calls a case, about 60 for the set, versus 4.5 a case with scripted shops |
+| Grader tested | Against a correct shop and a shop agent that misreads its own price by ₹100 |
+| Status | **Not yet run**: needs Gemini quota on the same day as the frozen test run |
 
 ## What is different from the main eval
 

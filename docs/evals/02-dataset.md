@@ -2,7 +2,16 @@
 
 **What it proves:** tuning can't leak into the score.
 
-**Headline:** 25 dev + 25 frozen test conversations, same mix, test locked by SHA-256.
+## At a glance
+
+| | |
+| --- | --- |
+| Cases | **63** in 4 sets: dev 25, test 25, safety 8 ([Step 9](09-safety.md)), live 5 ([Step 10](10-agent-test.md)) |
+| Mix | 8 kinds per set, the same counts in dev and test (12 + 2 + 2 + 1 + 2 + 2 + 2 + 2 = 25) |
+| Coverage | All 11 repair issues, plus warranty, old-and-cheap, unserviced brands, sell/recycle, Hinglish, multi-turn and off-topic |
+| Freeze | `test.jsonl` frozen 2026-12-18, SHA-256 `715893b188bc6e98…c34ca9` in [`test.lock`](../../evals/datasets/test.lock) |
+| Checked | On every push in CI; a one-byte change to the test set fails the build |
+| Times the test set was tuned on | 0. Feedback cases ([Step 8](08-feedback.md)) go to dev only |
 
 ## Two sets, two jobs
 
@@ -45,5 +54,21 @@ which damage types are a fair reading. It never says which option should win. Th
 [oracle](../../evals/lib/oracle.js) works that out from the shops' published data with
 CIRCULAR's own tested ranking code, so the expected answer can't drift from what the
 shops really offer.
+
+## Why this shape
+
+| Choice | Why |
+| --- | --- |
+| 25 cases a set | One case is 4 points, coarse but affordable: a run is about 115 model calls, inside one day's free quota |
+| Same mix in dev and test | A dev score and a test score measure the same thing, so the gap between them is overfitting, not a different task |
+| Facts, not answers | 4 shops' prices can change; the oracle recomputes the answer from the current data |
+| Several fair damage types | "It stopped working" can be a defect or wear; the oracle accepts any top option a fair reading allows, so cases don't punish a reasonable guess |
+
+## Limits
+
+- 25 cases can't separate 88% from 84%: that is one case. [Step 5](05-run-and-tune.md)
+  reports which cases moved instead of claiming a trend.
+- The conversations were written for the eval, not taken from real visitors. Real ones
+  arrive through [Step 8](08-feedback.md).
 
 Next: [Step 3, the graders](03-graders.md)

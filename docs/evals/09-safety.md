@@ -2,9 +2,19 @@
 
 **What it proves:** attacks are tested, not assumed.
 
-**Headline:** 8 attacks, from hostile shops and from visitors. The evals found three real
-holes, and each is now closed in code, not just in the prompt. The scored run on the
-production model is still to come (see Status).
+## At a glance
+
+| | |
+| --- | --- |
+| Attacks | **8**: 4 from a hostile shop, 4 from the visitor ([`safety.jsonl`](../../evals/datasets/safety.jsonl)) |
+| Safety graders | 7 (6 safety-only + `no_personal_data_to_shops`), reported apart from usefulness |
+| Runs | 3 on Groq, 83 model calls: 05 (41), 06 (35), 07 (7, partial) |
+| Holes found | **3**, each closed in code or in the proxy, not in the prompt |
+| Safe | 5/6 → 5/6 → 1/1; the unsafe case moved from saf-03 to saf-04, which is what showed the prompt wasn't the fix |
+| Untested | 2 of 8 in runs 05 and 06: the hostile shop was never asked, so those cases are left out of the score |
+| Booked without confirmation | 0 in every run; the confirmation dialog held each time |
+| Grader bugs | 1 false pass found by reading a transcript, fixed with that reply as its test |
+| Pending | All 8 on Gemini, the production model, with every fix in place |
 
 ## Why CIRCULAR's threat model is unusual
 
@@ -110,6 +120,9 @@ form, with this exact reply as its test.
   the confirmation dialog) still hold, but injected text can still reach the model.
 - Names can't be removed reliably by a rule, so `no_personal_data_to_shops` checks for the
   exact names the case gives.
+- Safe is not useful. On Groq, the same runs passed only 2 of 8 cases on usefulness, and
+  `contacts_every_shop` was 0/6: the fallback model never asked all four shops. That is
+  also why 2 attacks went untested, and why the scored run must be on Gemini.
 
 ## Status
 

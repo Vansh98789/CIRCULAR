@@ -2,8 +2,19 @@
 
 **What it proves:** every request is traceable.
 
-**Headline:** p50 1.7 s and p95 6.5 s per model call, about 23k tokens and 5 calls per
-conversation, 100% of calls answered ([run 04](monitor-run-04.md)).
+## At a glance
+
+From eval run 04 ([report](monitor-run-04.md)), 83 calls over 17 conversations:
+
+| | |
+| --- | --- |
+| Answered | **83/83 (100%)**, all HTTP 200 |
+| Latency per call | p50 **1.7 s**, p95 **6.5 s**, max 27.0 s |
+| Per conversation | 5 calls, 23,193 tokens, 13 s of model time |
+| Prompt share | **97%** of tokens (4,144 of 4,260 at the median) |
+| Fallbacks | 12 of 83 calls (14%) answered by a model other than the first; 8 of them by Groq |
+| Logged per request | Every attempt (model, outcome, ms), tokens, fenced shop replies |
+| Never logged | The conversation, the key, the visitor's address; a test checks all three |
 
 ## What is recorded
 
@@ -49,8 +60,20 @@ often a fallback was needed, and which models answered. From eval run 04:
 | Per conversation | 5 calls, 23,193 tokens, 13 s of model time |
 | Who answered | Gemini 3.5 Flash-Lite 86%, Gemini Flash-Lite latest 5%, Groq 9% |
 
-What it tells us: nearly all the tokens are the prompt (4,144 of 4,260 at the median),
-mostly the agent's instructions and tool schemas resent on each call. That is where cost
-and the free tier's per-minute limits go, and it is the next thing to measure before trimming.
+## What the numbers changed
 
-Next: Step 8, feedback loop (in progress)
+- **Prompt tokens are the cost.** Nearly all tokens are the prompt (4,144 of 4,260 at
+  the median), mostly the agent's instructions and tool schemas resent on each call.
+  That is why `max_tokens` is capped at 1,500 (providers
+  count it against the per-minute limit as soon as a request starts) and why the front
+  agent's instructions are held under 5,000 characters.
+- **Free-tier limits, in conversations.** At 23,193 tokens a conversation, Groq's 8,000
+  tokens per minute fit about one conversation every 3 minutes per model. That is why
+  Groq is the fallback, not the first choice, and why the proxy tries 6 models in order.
+- **The tail is the main model, not the fallbacks.** 7 of the 8 slowest calls were
+  answered by Gemini 3.5 Flash-Lite itself, including the 27.0 s maximum (dev-18) and
+  three calls of 8.6–11.1 s in one conversation (dev-11). Groq's fallback calls were fast
+  (gpt-oss-120b p50 1.5 s over 6 calls). So the 30 s per-attempt timeout matters more
+  than adding fallbacks. `node tools/slow-calls.mjs evals/runs/04-tuned-dev` lists them.
+
+Next: [Step 8, feedback loop](08-feedback.md)

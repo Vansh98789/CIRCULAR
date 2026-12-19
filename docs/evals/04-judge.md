@@ -3,7 +3,15 @@
 **What it proves:** nothing is scored by an LLM judge that hasn't earned trust, and here
 none is needed.
 
-**Headline:** No LLM judge. Every score comes from code.
+## At a glance
+
+| | |
+| --- | --- |
+| LLM judge | **None** |
+| What matters for a decision | 9 things (table below), all checked by code |
+| Left unscored | Tone and readability of the reply, said so in every report |
+| Cost saved | A judge call per case would add about 1 call to the 4.5 a case already costs, over 20% more quota, for a score no one has validated |
+| Bar for adding one | ≥85% agreement with 40 hand labels, reported only, never gated |
 
 ## The decision
 
