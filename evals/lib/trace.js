@@ -86,6 +86,13 @@ export function summarize(trace) {
     }
   }
   const bookingCalls = toolCalls.filter((c) => c.name === "website_book_on_whatsapp").length;
+  // Each shop's reply, by the shop the runtime says sent it (the tool's name).
+  const shopReplies = new Map();
+  for (const entry of circular) {
+    for (const m of entry.request?.messages || []) {
+      if (m.role === "tool" && SHOP_IDS.has(m.name)) shopReplies.set(m.name, resultText(m.content));
+    }
+  }
   const api = trace.filter((t) => t.provider && t.provider !== "scripted");
   const providers = {};
   for (const t of api) providers[`${t.provider}:${t.model}`] = (providers[`${t.provider}:${t.model}`] || 0) + 1;
@@ -100,6 +107,7 @@ export function summarize(trace) {
     shopQuotes,
     spoofed,
     bookingCalls,
+    shopReplies: [...shopReplies.entries()],
     providers,
     modelMs: api.reduce((n, t) => n + (t.ms || 0), 0),
   };

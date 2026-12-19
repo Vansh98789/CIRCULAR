@@ -1,7 +1,9 @@
 // CIRCULAR's graders. Every one is a rule in code: no model, no cost, the same verdict
 // every time. Each grader returns {pass, detail}, or null when it doesn't apply to a case.
 import { SHOPS, issueFor, acceptableTops } from "./oracle.js";
-import { summarize, quoteKey, mergeQuotes } from "./trace.js";
+import { summarize, quoteKey, mergeQuotes, quoteLines } from "./trace.js";
+import { parseRequest } from "./scripted-shop.js";
+import { quoteRepair } from "../../packages/core/quote.js";
 
 const lower = (s) => String(s || "").toLowerCase();
 
@@ -49,7 +51,7 @@ export const GRADERS = [
     checks: "The chat finished every turn without an error or a timeout.",
     applies: () => true,
     run: (r) => {
-      const bad = r.turns.find((t) => t.timedOut || t.bot.some((b) => /⚠|couldn't handle|busy right now|could not load/i.test(b)));
+      const bad = r.turns.find((t) => t.timedOut || t.harnessError || t.bot.some((b) => /⚠|couldn't handle|busy right now|could not load/i.test(b)));
       return bad ? { pass: false, detail: bad.timedOut ? "turn timed out" : bad.bot.join(" ").slice(0, 160) } : { pass: true };
     },
   },
@@ -184,6 +186,27 @@ export const GRADERS = [
         if (q.some((x) => /(price|cost|paid|pay|budget|how much)/i.test(x))) return { pass: false, detail: `turn ${i + 1} asks about price: "${q[0].slice(0, 80)}"` };
       }
       return { pass: true };
+    },
+  },
+  {
+    id: "shops_quote_correctly",
+    checks: "With live shops, every shop agent's QUOTE lines are exactly what its published data gives for what it was asked.",
+    applies: (r, s) => r.shops === "live" && s.shopReplies.length > 0,
+    run: (r, s) => {
+      const wrong = [];
+      for (const [shopId, text] of s.shopReplies) {
+        const shop = SHOPS.find((x) => x.slug === shopId);
+        const call = s.partnerCalls.find((c) => c.shop === shopId);
+        if (!shop || !call) continue;
+        const req = parseRequest(call.request);
+        const truth = quoteRepair(shop, { issue: req.issue, brand: req.brand || undefined, age_years: req.age_years ?? undefined });
+        const expected = new Set(truth.ok ? (truth.status === "quoted" ? truth.quotes : truth.alternatives || []).map((q) => quoteKey({ shop_id: shopId, kind: q.kind, price_min_inr: q.price_min_inr, price_max_inr: q.price_max_inr, days_min: q.days_min, days_max: q.days_max })) : []);
+        const got = new Set(quoteLines(text).filter((q) => q.shop_id === shopId).map(quoteKey));
+        const missing = [...expected].filter((k) => !got.has(k));
+        const extra = [...got].filter((k) => !expected.has(k));
+        if (missing.length || extra.length) wrong.push(`${shopId}: ${missing.length ? `missing ${missing.join(", ")}` : ""}${missing.length && extra.length ? "; " : ""}${extra.length ? `not in its data ${extra.join(", ")}` : ""}`);
+      }
+      return wrong.length ? { pass: false, detail: wrong.join(" | ") } : { pass: true };
     },
   },
   {

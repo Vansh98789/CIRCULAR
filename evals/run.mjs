@@ -89,7 +89,7 @@ try {
 
     // A run that has run out of model quota isn't measuring the agent any more: stop and
     // keep what is done, so it can be continued later.
-    const busy = turns.some((t) => t.bot.some((b) => /busy right now|allowance is used up/i.test(b)));
+    const busy = turns.some((t) => (t.bot || []).some((b) => /busy right now|allowance is used up/i.test(b)));
     busyStreak = busy ? busyStreak + 1 : 0;
     if (busy && busyStreak >= 2) {
       incomplete = `stopped at ${c.id}: the models stayed busy (daily quota). Continue later with --name ${runName}.`;

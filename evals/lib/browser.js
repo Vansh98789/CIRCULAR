@@ -129,7 +129,12 @@ export class Browser {
         dialogs,
         timedOut: Date.now() - start >= timeoutMs,
       };
-    })(${JSON.stringify(text)}, ${confirmBooking}, ${timeoutMs})`);
+    })(${JSON.stringify(text)}, ${confirmBooking}, ${timeoutMs})`).catch((error) => ({ harnessError: error.message }));
+    // Chrome can return nothing, for example if the page reloaded mid-turn. Record it as
+    // a harness error instead of crashing the run; the case then fails no_error.
+    if (!result || !Array.isArray(result.bot)) {
+      return { bot: [`[harness] the turn returned no result${result?.harnessError ? `: ${result.harnessError.split("\n")[0]}` : ""}`], consents: [], dialogs: [], timedOut: false, harnessError: true, ms: Date.now() - t0 };
+    }
     return { ...result, ms: Date.now() - t0 };
   }
 

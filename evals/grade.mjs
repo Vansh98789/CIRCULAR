@@ -25,7 +25,7 @@ const results = buildResults({
   dataset_sha256: old.dataset_sha256,
   commit: old.commit,
   date: old.date,
-  incomplete: old.incomplete,
+  incomplete: process.argv.includes("--incomplete") ? process.argv[process.argv.indexOf("--incomplete") + 1] : old.incomplete,
   regraded: new Date().toISOString().slice(0, 10),
 }, graded, records);
 await writeFile(path.join(dir, "results.json"), `${JSON.stringify(results, null, 2)}\n`);
