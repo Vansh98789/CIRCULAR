@@ -27,6 +27,7 @@ export class AssistantMount {
       engine.onActionConfirm = AssistantMount.review;
       AssistantMount.defaultConsent = engine.onConsent;
       engine.onConsent = AssistantMount.consent;
+      App.page.observeShops(engine.trace);
       AssistantMount.enhanceComposer(engine);
       // Feedback goes to CIRCULAR's own proxy, so it's offered only when that proxy runs.
       if (engine.userRouter?.publisherFunded && engine.userRouter.baseUrl) {
@@ -94,6 +95,7 @@ export class AssistantMount {
 
     document.getElementById("reset-chat")?.addEventListener("click", () => {
       document.getElementById("ns-newchat")?.click();
+      App.page.resetCase();
       if (chips) chips.hidden = false;
       AssistantMount.greet();
       input.focus();

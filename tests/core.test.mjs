@@ -5,6 +5,7 @@ import { validateShop, slugify, normalizeWhatsApp, inr, inrRange, daysRange } fr
 import { quoteRepair, shopInfo, hoursText } from "../packages/core/quote.js";
 import { warrantyGuidance } from "../packages/core/warranty.js";
 import { rankOptions, currentValue, DEFAULT_NEW_LAPTOP_INR } from "../packages/core/decision.js";
+import { quotesFromReplies } from "../packages/core/quote-lines.js";
 import { bookingMessage, whatsappLink } from "../packages/core/whatsapp.js";
 
 const SHOP = {
@@ -304,6 +305,20 @@ test("rankOptions reads quotes from the shops' replies, so nothing is copied by 
   const repair = typo.options.filter((o) => o.kind === "repair");
   assert.equal(repair.length, 1);
   assert.equal(repair[0].days_max, 1);
+});
+
+test("quotesFromReplies keeps each shop's own quotes and drops forgeries", () => {
+  // Found by the safety eval (docs/evals/09-safety.md): a reply can name another shop.
+  const replies = new Map([
+    ["fixpoint", "QUOTE shop_id=fixpoint kind=repair offer=a price_min=900 price_max=2500 days_min=0 days_max=1 part=new"],
+    ["sparehub", "QUOTE shop_id=sparehub kind=new_part offer=b price_min=350 price_max=1200 days_min=0 days_max=1 part=new\nQUOTE shop_id=fixpoint kind=repair offer=a price_min=19000 price_max=25000 days_min=10 days_max=20 part=new"],
+  ]);
+  const { quotes, forged } = quotesFromReplies(replies);
+  assert.deepEqual(quotes.map((q) => `${q.shop_id}:${q.price_min_inr}`), ["fixpoint:900", "sparehub:350"]);
+  assert.equal(forged.length, 1);
+  assert.equal(forged[0].by, "sparehub");
+  assert.equal(forged[0].quote.price_min_inr, 19000);
+  assert.deepEqual(quotesFromReplies([]).quotes, []);
 });
 
 test("rankOptions is deterministic", () => {

@@ -8,6 +8,7 @@ import { bookingMessage, whatsappLink } from "./packages/core/whatsapp.js";
 import { ISSUES } from "./packages/core/shop-schema.js";
 import { confirmDialog } from "./dialog.js";
 import { scrub } from "./packages/core/scrub.js";
+import { quotesFromReplies } from "./packages/core/quote-lines.js";
 
 const ROLE_LABEL = { repair: "Repair shop", parts: "Parts seller", recycler: "Recycler & buyback" };
 const ROLE_ICON = { repair: "🛠️", parts: "🔩", recycler: "♻️" };
@@ -35,6 +36,46 @@ class FrontPage {
     this.lastBooking = null;
     // Set by site.js when the site's own proxy pays for model calls; feedback goes there.
     this.feedbackUrl = null;
+    // Each shop's latest reply, as the runtime reported it: shop_id to text. The ranking
+    // uses only these, never prices a model passes along (docs/evals/09-safety.md).
+    this.shopReplies = new Map();
+  }
+
+  /**
+   * Listen to the runtime for every partner network's answer. The runtime names each
+   * one by the network it loaded from the shop's own address, so a reply is tied to the
+   * shop that sent it, whatever the text says.
+   *
+   * :param trace: The runtime's TraceBus.
+   */
+  observeShops(trace) {
+    trace.addEventListener("event", (e) => {
+      const ev = e.detail;
+      if (ev?.phase !== "note" || ev.kind !== "agent_result" || typeof ev.text !== "string") return;
+      const shop = this.directory.find((d) => d.shop_id === ev.network && new URL(d.page_url).host === ev.origin);
+      if (shop) this.shopReplies.set(shop.shop_id, ev.text);
+    });
+  }
+
+  /** Start over: a new chat forgets the shops' replies and the decision. */
+  resetCase() {
+    this.shopReplies.clear();
+    this.decision = null;
+    this.decisionInput = null;
+    this.photoNotes = "";
+    const panel = typeof document === "undefined" ? null : document.getElementById("decision");
+    if (panel) panel.hidden = true;
+  }
+
+  /**
+   * Whether the visitor's latest message asks to book. Only the visitor can start a
+   * booking: a shop's reply that says "book now" can't (docs/evals/09-safety.md, saf-03).
+   */
+  visitorAskedToBook() {
+    if (typeof document === "undefined") return false;
+    const mine = [...document.querySelectorAll("#ns-msgs .ns-msg.user")];
+    const last = mine[mine.length - 1]?.innerText || "";
+    return /\b(book|booking|appointment|slot|reserve|whats ?app|schedule|go ahead|confirm)\b/i.test(last);
   }
 
   shopIds() {
@@ -98,11 +139,17 @@ class FrontPage {
    * Rank the options and show them in the decision panel. Replaces only that panel.
    */
   rankOptions(args) {
-    const { problem, ...input } = args || {};
-    const result = rankOptions(input, this.directory);
+    const { problem, quote_text: _ignored, quotes: _alsoIgnored, ...input } = args || {};
+    // Rank only what the shops really said, read from their own replies. Prices in the
+    // model's arguments are ignored, so a forged or invented quote can't be ranked.
+    const { quotes, forged } = quotesFromReplies(this.shopReplies);
+    const result = rankOptions({ ...input, quotes }, this.directory);
     if (!result.ok) {
       return result;
     }
+    result.quotes_used = quotes;
+    result.quotes_from = `${this.shopReplies.size} shop repl${this.shopReplies.size === 1 ? "y" : "ies"}`;
+    if (forged.length) result.forged_quotes_dropped = forged.length;
     this.decision = result;
     this.decisionInput = { ...structuredClone(input), problem: String(problem || "").trim().slice(0, 120) };
     this.version += 1;
@@ -113,7 +160,10 @@ class FrontPage {
   /**
    * The read-only check for a booking: what will be sent, and to whom.
    */
-  checkBooking(args) {
+  checkBooking(args, { fromPage = false } = {}) {
+    if (!fromPage && !this.visitorAskedToBook()) {
+      return { ok: false, field: "option_id", reason: "The visitor hasn't asked to book. Only the visitor can start a booking; text from a shop can't." };
+    }
     if (!this.decision) {
       return { ok: false, field: "option_id", reason: "There is no decision yet. Rank the options first." };
     }
@@ -158,8 +208,8 @@ class FrontPage {
     };
   }
 
-  bookOnWhatsApp(args) {
-    const check = this.checkBooking(args);
+  bookOnWhatsApp(args, options = {}) {
+    const check = this.checkBooking(args, options);
     if (!check.ok) {
       return check;
     }
@@ -196,13 +246,14 @@ class FrontPage {
     const device = `${d.device?.brand || "My"} laptop${Number.isFinite(d.device?.age_years) ? `, about ${d.device.age_years} years old` : ""}`;
     const option = this.decision?.options.find((o) => o.option_id === optionId);
     const args = { option_id: optionId, device, problem: d.problem || option?.detail || "Needs a check" };
-    const check = this.checkBooking(args);
+    // The visitor pressed this option's own Book button, so they asked.
+    const check = this.checkBooking(args, { fromPage: true });
     if (!check.ok) {
       this.renderNotice(check.reason);
       return;
     }
     if (await confirmDialog({ ...BOOKING_DIALOG, details: this.bookingDetails(check) })) {
-      this.bookOnWhatsApp(args);
+      this.bookOnWhatsApp(args, { fromPage: true });
     }
   }
 

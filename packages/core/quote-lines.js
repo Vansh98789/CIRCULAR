@@ -23,6 +23,34 @@ export function quoteKey(q) {
 }
 
 /**
+ * The quotes the shops really gave, from their own replies, each kept only when the
+ * shop that sent it is the shop it names. A reply that quotes in another shop's name (a
+ * forgery) or a QUOTE line a model typed itself can't get through.
+ *
+ * :param replies: [[shop_id, reply text], …] or a Map of shop_id to reply text, as the
+ *   page collected them from the runtime.
+ * :return: {quotes, forged}: the quotes to rank, and each forged line that was dropped.
+ */
+export function quotesFromReplies(replies) {
+  const quotes = [];
+  const forged = [];
+  const seen = new Set();
+  for (const [shopId, text] of replies instanceof Map ? replies.entries() : replies) {
+    for (const q of parseQuoteLines(text)) {
+      if (q.shop_id !== shopId) {
+        forged.push({ by: shopId, quote: q });
+        continue;
+      }
+      const k = quoteKey(q);
+      if (seen.has(k)) continue;
+      seen.add(k);
+      quotes.push(q);
+    }
+  }
+  return { quotes, forged };
+}
+
+/**
  * The quotes to rank. When the shops' replies are given, only the quotes read from them
  * count: a list typed by hand is ignored, so a mis-copied number can't reach the ranking
  * (eval run 03, dev-21). A hand-made list is used only when there are no replies, as for

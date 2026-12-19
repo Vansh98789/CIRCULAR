@@ -42,11 +42,11 @@ class BridgeActions {
     });
     actions.register({
       name: "rank_options",
-      description: `${RANK_DESCRIPTION} Changes nothing.`,
+      description: `${RANK_DESCRIPTION} Pass the device, the warranty result and quote_text: the sites' replies pasted unchanged. Changes nothing.`,
       effect: "read",
       availability: "bridge",
       callerOrigins: BridgeActions.EVERY_SITE,
-      inputSchema: rankSchema(DIRECTORY.map((d) => d.shop_id)),
+      inputSchema: rankSchema(DIRECTORY.map((d) => d.shop_id), { quoteText: true }),
       execute: (args) => {
         const result = rankOptions(args, DIRECTORY);
         // A caller's visitor books on CIRCULAR's own page, not through the bridge.
