@@ -186,6 +186,22 @@ pre.message { white-space: pre-wrap; background: #fff; border: 1px solid var(--l
 .ranked-cols h3 { font-size: .9rem; margin-bottom: 6px; }
 .ranked-cols ul { margin: 0; padding-left: 18px; }
 
+/* Feedback */
+.feedback { margin-top: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; display: grid; gap: 10px; }
+.feedback-q { font-weight: 650; }
+.feedback-buttons { display: flex; gap: 8px; }
+.fb-btn { border: 1px solid var(--line); background: #fff; border-radius: 999px; width: 48px; height: 40px; font-size: 1.15rem; }
+.fb-btn:hover, .fb-btn.on { border-color: var(--brand); background: var(--brand-tint); }
+.feedback-form { display: grid; gap: 10px; }
+.feedback-form fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 6px; }
+.feedback-form legend { font-weight: 600; font-size: .92rem; margin-bottom: 4px; }
+.feedback-form label { font-size: .92rem; display: flex; gap: 8px; align-items: center; }
+.feedback-form .fb-comment { display: grid; gap: 4px; font-weight: 600; }
+.feedback-form textarea { font: inherit; border: 1px solid var(--line); border-radius: 12px; padding: 10px; resize: vertical; }
+.feedback-form .btn { justify-self: start; }
+.fine { color: var(--muted); font-size: .84rem; }
+.opt { font-size: .72rem; font-weight: 600; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; }
+
 /* Sections */
 .section { padding: 40px 0; }
 .section h2 { font-size: clamp(1.5rem, 3vw, 2rem); }

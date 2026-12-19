@@ -28,6 +28,10 @@ export class AssistantMount {
       AssistantMount.defaultConsent = engine.onConsent;
       engine.onConsent = AssistantMount.consent;
       AssistantMount.enhanceComposer(engine);
+      // Feedback goes to CIRCULAR's own proxy, so it's offered only when that proxy runs.
+      if (engine.userRouter?.publisherFunded && engine.userRouter.baseUrl) {
+        App.page.feedbackUrl = new URL("feedback", `${engine.userRouter.baseUrl.replace(/\/$/, "")}/`).href;
+      }
       const needsKey = AssistantMount.needsKey(engine);
       if (needsKey) {
         status.className = "assistant-alert";

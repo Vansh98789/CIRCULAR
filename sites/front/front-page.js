@@ -7,6 +7,7 @@ import { warrantyGuidance } from "./packages/core/warranty.js";
 import { bookingMessage, whatsappLink } from "./packages/core/whatsapp.js";
 import { ISSUES } from "./packages/core/shop-schema.js";
 import { confirmDialog } from "./dialog.js";
+import { scrub } from "./packages/core/scrub.js";
 
 const ROLE_LABEL = { repair: "Repair shop", parts: "Parts seller", recycler: "Recycler & buyback" };
 const ROLE_ICON = { repair: "🛠️", parts: "🔩", recycler: "♻️" };
@@ -32,6 +33,8 @@ class FrontPage {
     this.decisionInput = null;
     this.version = 0;
     this.lastBooking = null;
+    // Set by site.js when the site's own proxy pays for model calls; feedback goes there.
+    this.feedbackUrl = null;
   }
 
   shopIds() {
@@ -255,6 +258,7 @@ class FrontPage {
       ? el("li", {}, el("a", { href: s.url, textContent: s.title, target: "_blank", rel: "noopener" }), `: ${s.finding}`)
       : el("li", { textContent: `${s.title}: ${s.finding}` }))));
     document.getElementById("booking-result").replaceChildren();
+    this.resetFeedback();
     // Bring the result into view without taking focus from the chat.
     requestAnimationFrame(() => panel.scrollIntoView({ behavior: "smooth", block: "start" }));
   }
@@ -268,6 +272,87 @@ class FrontPage {
       el("a", { className: "btn btn-wa", href: check.link, target: "_blank", rel: "noopener", textContent: "Open WhatsApp" }),
       check.demo ? el("p", { className: "foot-note", textContent: "This is a demo shop, so WhatsApp will ask you to pick a contact." }) : null,
     );
+  }
+
+  // Feedback ----------------------------------------------------------------------------
+
+  /**
+   * What a feedback report says about the current decision: the visitor's messages and
+   * the result. The proxy removes personal details again before storing it.
+   */
+  feedbackPayload(verdict, reason, comment) {
+    const d = this.decisionInput || {};
+    const turns = typeof document === "undefined" ? [] : [...document.querySelectorAll("#ns-msgs .ns-msg.user")].map((m) => scrub(m.innerText));
+    return {
+      verdict,
+      reason: verdict === "down" ? reason : undefined,
+      comment: scrub(comment, 300),
+      turns,
+      decision: {
+        device: d.device || {},
+        problem: d.problem || "",
+        warranty_likely: d.warranty_likely || null,
+        top: this.decision?.options?.[0]?.option_id || null,
+        options: (this.decision?.options || []).map((o) => ({ option_id: o.option_id, rank: o.rank, cost: o.cost })),
+      },
+      site_version: document.querySelector('meta[name="circular-version"]')?.content || null,
+    };
+  }
+
+  async sendFeedback(verdict, reason, comment) {
+    const status = document.getElementById("feedback-status");
+    if (!this.feedbackUrl) {
+      status.textContent = "Feedback isn't available on this setup.";
+      return false;
+    }
+    try {
+      const r = await fetch(this.feedbackUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "omit",
+        body: JSON.stringify(this.feedbackPayload(verdict, reason, comment)),
+      });
+      status.textContent = r.ok ? "Thanks! This helps us improve CIRCULAR." : (await r.text()).slice(0, 160) || "Couldn't send that right now.";
+      return r.ok;
+    } catch {
+      status.textContent = "Couldn't send that right now.";
+      return false;
+    }
+  }
+
+  bindFeedback() {
+    const box = document.getElementById("feedback");
+    if (!box || box.dataset.bound) return;
+    box.dataset.bound = "1";
+    const form = document.getElementById("feedback-form");
+    for (const b of box.querySelectorAll(".fb-btn")) {
+      b.addEventListener("click", async () => {
+        for (const x of box.querySelectorAll(".fb-btn")) x.classList.toggle("on", x === b);
+        if (b.dataset.verdict === "down") {
+          form.hidden = false;
+          form.querySelector("textarea")?.focus();
+        } else {
+          form.hidden = true;
+          await this.sendFeedback("up");
+        }
+      });
+    }
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const ok = await this.sendFeedback("down", form.reason.value, form.comment.value);
+      if (ok) form.hidden = true;
+    });
+  }
+
+  resetFeedback() {
+    const box = document.getElementById("feedback");
+    if (!box) return;
+    box.hidden = !this.feedbackUrl;
+    for (const x of box.querySelectorAll(".fb-btn")) x.classList.remove("on");
+    document.getElementById("feedback-form").hidden = true;
+    document.getElementById("feedback-form").reset();
+    document.getElementById("feedback-status").textContent = "";
+    this.bindFeedback();
   }
 
   renderNotice(text) {

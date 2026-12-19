@@ -35,7 +35,7 @@ export const FRONT_STATIC_FILES = [
   "join/kit.css",
 ];
 
-export const CORE_FILES = ["shop-schema.js", "quote.js", "quote-lines.js", "whatsapp.js", "decision.js", "impact.js", "warranty.js"];
+export const CORE_FILES = ["shop-schema.js", "quote.js", "quote-lines.js", "whatsapp.js", "decision.js", "impact.js", "warranty.js", "scrub.js"];
 export const SITEGEN_FILES = ["network.js", "shop-site.js", "template-rules.js"];
 export const SHOP_TEMPLATE_FILES = [
   "index.html", "shop-page.js", "site-actions.js", "site.js", "styles.css", "assistant.css", "favicon.svg",

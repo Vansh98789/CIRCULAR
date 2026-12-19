@@ -88,6 +88,28 @@
           </div>
           <ol id="decision-options" class="options"></ol>
           <div id="booking-result" class="booking-result" aria-live="polite"></div>
+          <div id="feedback" class="feedback" hidden>
+            <p class="feedback-q">Was this helpful?</p>
+            <div class="feedback-buttons">
+              <button type="button" class="fb-btn" data-verdict="up" aria-label="Yes, helpful">👍</button>
+              <button type="button" class="fb-btn" data-verdict="down" aria-label="No, not helpful">👎</button>
+            </div>
+            <form id="feedback-form" class="feedback-form" hidden>
+              <fieldset>
+                <legend>What went wrong?</legend>
+                <label><input type="radio" name="reason" value="wrong_recommendation" checked> The recommendation was wrong</label>
+                <label><input type="radio" name="reason" value="wrong_prices"> Prices or shops looked wrong</label>
+                <label><input type="radio" name="reason" value="misunderstood"> It didn't understand my problem</label>
+                <label><input type="radio" name="reason" value="other"> Something else</label>
+              </fieldset>
+              <label class="fb-comment">Anything else? <span class="opt">optional</span>
+                <textarea name="comment" maxlength="300" rows="2"></textarea>
+              </label>
+              <p class="fine">Sends your messages in this chat and this result to CIRCULAR, so we can fix it. Phone numbers and emails are removed first.</p>
+              <button type="submit" class="btn">Send feedback</button>
+            </form>
+            <p id="feedback-status" class="fine" role="status"></p>
+          </div>
           <details class="how-ranked">
             <summary>How we ranked these</summary>
             <p>Scored by cost per year of use (50%), time (20%) and carbon saved (30%). Repairs that cost more than half a new laptop, more than the laptop is worth, or that might void a warranty are marked down. Prices are the shops' ranges; the shop confirms the final price.</p>
