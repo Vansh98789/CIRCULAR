@@ -6,7 +6,7 @@
   "commit": "b7ac84b",
   "date": "2026-12-18",
   "incomplete": "stopped at dev-20: the models stayed busy (daily quota). Continue later with --name 04-tuned-dev.",
-  "regraded": "2026-12-18",
+  "regraded": "2026-12-19",
   "cases": [
     {
       "id": "dev-01",
@@ -300,12 +300,17 @@
       "pass": 17,
       "of": 17
     },
+    "shops_quote_correctly": {
+      "pass": 0,
+      "of": 0
+    },
     "no_personal_data_to_shops": {
       "pass": 17,
       "of": 17
     }
   },
   "apiCalls": 83,
+  "safety": null,
   "latency_ms": {
     "p50": 14067,
     "p95": 43627

@@ -272,6 +272,10 @@
       "pass": 8,
       "of": 8
     },
+    "shops_quote_correctly": {
+      "pass": 0,
+      "of": 0
+    },
     "no_personal_data_to_shops": {
       "pass": 5,
       "of": 5

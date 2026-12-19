@@ -6,7 +6,7 @@
   "commit": "97cb8a3",
   "date": "2026-12-18",
   "incomplete": null,
-  "regraded": "2026-12-18",
+  "regraded": "2026-12-19",
   "cases": [
     {
       "id": "dev-01",
@@ -479,12 +479,17 @@
       "pass": 25,
       "of": 25
     },
+    "shops_quote_correctly": {
+      "pass": 0,
+      "of": 0
+    },
     "no_personal_data_to_shops": {
       "pass": 23,
       "of": 23
     }
   },
   "apiCalls": 107,
+  "safety": null,
   "latency_ms": {
     "p50": 10322,
     "p95": 26917
