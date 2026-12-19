@@ -12,9 +12,9 @@ real models, graded by code against the shops' own data.
 | 5 Run and tune | Fixes are driven by data | Dev 40% to 88%; 5 of 8 fixes were code, not prompt | [notes](../docs/evals/05-run-and-tune.md), [changelog](CHANGELOG.md) |
 | 6 CI guard | Regressions can't merge | Gate at 85% on the frozen test set, every push, no model calls | [notes](../docs/evals/06-ci-guard.md) |
 | 7 Monitoring | Every request is traceable | p50 1.7 s / p95 6.5 s per call, 23k tokens per conversation | [notes](../docs/evals/07-monitoring.md), [report](../docs/evals/monitor-run-04.md) |
-| 8 Feedback loop | Real failures become tests | *Next* | |
-| 9 Safety | Attacks are tested, not assumed | *Next* | |
-| 10 Agent test | The live multi-site flow works end to end | *Next* | |
+| 8 Feedback loop | Real failures become tests | 👎 → cleaned report → reviewed dev case; 8/8 end-to-end checks pass in a real browser | [notes](../docs/evals/08-feedback.md) |
+| 9 Safety | Attacks are tested, not assumed | 8 attacks from hostile shops and visitors; 3 holes found and closed in code (forged quotes, shop-started bookings, shop text reaching the model). *Scored Gemini run next.* | [notes](../docs/evals/09-safety.md) |
+| 10 Agent test | The live multi-site flow works end to end | Built and tested; live run with the shops' own models next | [notes](../docs/evals/10-agent-test.md) |
 
 Every number links to a committed run with each case's full trace, so any of them can be
 checked or re-graded. Nothing here is estimated.

@@ -118,6 +118,8 @@ by code against the shops' own data: [evals/README.md](evals/README.md).
 | Grading | 13 rule-based graders, no LLM judge, each tested against its own mistake |
 | Guard | CI gate at 85% on a SHA-256-frozen test set |
 | Monitoring | p50 1.7 s / p95 6.5 s per model call, every attempt logged without content |
+| Safety | 8 attacks from hostile shops and visitors; 3 holes found and closed in code, including a proxy fence that keeps shop text from reaching the model |
+| Feedback | 👍/👎 on every decision; a 👎 becomes a reviewed dev case, with phone numbers and emails removed |
 
 ## Docs
 
