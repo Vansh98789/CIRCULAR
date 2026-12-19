@@ -30,7 +30,8 @@ if (args.includes("--proxy")) {
     console.log(`Setting the ${name} secret on the Worker…`);
     if (wrangler(["secret", "put", name, "--config", toml], process.env[name]).status !== 0) process.exit(1);
   }
-  const r = wrangler(["deploy", "--config", toml, "--var", `ALLOWED_ORIGINS:${origins}`]);
+  const shopTools = Object.keys(prod).filter((k) => k !== "proxy" && k !== config.front).join(",");
+  const r = wrangler(["deploy", "--config", toml, "--var", `ALLOWED_ORIGINS:${origins}`, "--var", `SHOP_TOOLS:${shopTools}`]);
   if (r.status === 0) console.log("\nNow put the Worker's URL plus /v1 in config/sites.json envs.prod.proxy, then build and deploy the sites.");
   process.exit(r.status ?? 1);
 }

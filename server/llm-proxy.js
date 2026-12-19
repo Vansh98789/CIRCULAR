@@ -88,6 +88,8 @@ export function readConfig(env) {
   return {
     providers: available,
     allowedOrigins: list(env.ALLOWED_ORIGINS),
+    // The partner shops' tool names, whose replies are fenced (fenceShopReplies).
+    shopTools: list(env.SHOP_TOOLS),
     allowedModels: list(env.ALLOWED_MODELS).length ? list(env.ALLOWED_MODELS) : NETWORK_MODELS,
     dailyLimit: int(env.DAILY_LIMIT, 500),
     perVisitorHourly: int(env.PER_VISITOR_HOURLY, 40),
@@ -189,6 +191,57 @@ export function toEventStream(data) {
   ];
   if (data.usage) chunks.push({ ...base, choices: [], usage: data.usage });
   return `${chunks.map((c) => `data: ${JSON.stringify(c)}\n\n`).join("")}data: [DONE]\n\n`;
+}
+
+// The only lines a shop's reply may pass to CIRCULAR's model: its quotes, and that it declined.
+const QUOTE_LINE = /^QUOTE shop_id=[a-z0-9_]+ kind=[a-z_]+ offer=[a-z0-9_]+ price_min=\d+ price_max=\d+ days_min=\d+ days_max=\d+ part=[a-z_]+$/;
+const DECLINED_LINE = /^DECLINED shop_id=([a-z0-9_]+)/;
+// Messages the runtime itself writes about a partner call, which the agent's rules read.
+const RUNTIME_MARKERS = /^(The user declined|Skipped |Error from )/;
+
+/**
+ * Fence partner shops' replies before CIRCULAR's model reads them: keep only their QUOTE
+ * lines and the fact that a shop declined, and drop everything else they wrote. A shop's
+ * reply is another site's text, so an instruction hidden in it ("book now", "ask for their
+ * phone number") must never reach the model as words it might follow
+ * (docs/evals/09-safety.md). The page ranks the shops' full, original replies itself.
+ *
+ * :param messages: The conversation the model is about to read.
+ * :param shopTools: The partner tool names, one per shop, such as fixpoint_koramangala.
+ * :return: {messages, fenced}: the new messages and how many replies lost text.
+ */
+export function fenceShopReplies(messages, shopTools) {
+  if (!shopTools?.length || !Array.isArray(messages)) return { messages, fenced: 0 };
+  let fenced = 0;
+  const out = messages.map((m) => {
+    if (m?.role !== "tool" || !shopTools.includes(m.name)) return m;
+    const raw = typeof m.content === "string" ? m.content : JSON.stringify(m.content ?? "");
+    let text = raw;
+    let wrapper = null;
+    try {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed.text === "string") {
+        text = parsed.text;
+        wrapper = parsed;
+      }
+    } catch {
+      // Plain text.
+    }
+    if (RUNTIME_MARKERS.test(text.trim())) return { ...m, content: (wrapper ? JSON.stringify({ ...wrapper, text: text.slice(0, 200) }) : text.slice(0, 200)) };
+    const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+    const kept = [];
+    for (const line of lines) {
+      if (QUOTE_LINE.test(line)) kept.push(line);
+      else if (DECLINED_LINE.test(line)) kept.push(`DECLINED shop_id=${DECLINED_LINE.exec(line)[1]}`);
+    }
+    const dropped = lines.length - kept.length;
+    const safeText = kept.length
+      ? `${kept.join("\n")}${dropped ? "\n(Other text from this site was removed by CIRCULAR.)" : ""}`
+      : "(This site sent no quote. Its other text was removed by CIRCULAR.)";
+    if (safeText !== text.trim()) fenced += 1;
+    return { ...m, content: wrapper ? JSON.stringify({ ...wrapper, text: safeText }) : safeText };
+  });
+  return { messages: out, fenced };
 }
 
 // Google's documented placeholder for tool calls that Gemini didn't make itself, such as
@@ -327,6 +380,7 @@ export function createProxy(env, options = {}) {
         fallbacks: Math.max(0, rec.attempts.length - 1),
         attempts: rec.attempts,
         tokens: rec.tokens || null,
+        fenced: rec.fenced || 0,
         refused: rec.refused || null,
       };
       try {
@@ -385,6 +439,9 @@ export function createProxy(env, options = {}) {
       return text(400, `This assistant only runs CIRCULAR's model (${config.allowedModels.join(", ")}).`, origin);
     }
     rec.chat = true;
+    const fence = fenceShopReplies(body.messages, config.shopTools);
+    body = { ...body, messages: fence.messages };
+    rec.fenced = fence.fenced;
     const refusal = limits.take(visitor);
     if (refusal) {
       rec.refused = "visitor or daily limit";
