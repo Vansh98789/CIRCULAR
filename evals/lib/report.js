@@ -27,6 +27,7 @@ export function renderReport(results) {
   lines.push("");
   lines.push(`- Set: \`${results.set}\` (${results.cases.length} cases)${results.dataset_sha256 ? `, dataset sha256 \`${results.dataset_sha256.slice(0, 12)}…\`` : ""}`);
   lines.push(`- Shops: ${results.shops === "scripted" ? "scripted (the shops' real quote code, no model)" : "live (the shops' own model)"}`);
+  if (results.first_provider) lines.push(`- Model: ${results.first_provider} first (see "Models used" for who answered)`);
   lines.push(`- Commit: \`${results.commit || "unknown"}\`, date ${results.date}`);
   lines.push(`- Model calls: ${results.apiCalls} (${results.api_calls_per_case} per case)`);
   lines.push(`- Time per case: p50 ${(results.latency_ms.p50 / 1000).toFixed(1)}s, p95 ${(results.latency_ms.p95 / 1000).toFixed(1)}s`);

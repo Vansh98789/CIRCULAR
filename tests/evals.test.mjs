@@ -173,8 +173,7 @@ test("amounts are read as rupees, with Indian digit grouping", () => {
 
 test("datasets are valid and the test set is frozen", () => {
   assert.deepEqual(caseProblems({ id: "x-1", turns: ["hi"], expect: { type: "decision", issue: "teleport", brand: "HP", age_years: 3, damage_types: ["defect"] } }), ["unknown issue teleport"]);
-  for (const name of ["dev", "test"]) {
-    const { cases } = loadDataset(name);
-    assert.equal(cases.length, 25);
-  }
+  // dev grows as feedback cases are promoted into it; test is frozen at 25.
+  assert.ok(loadDataset("dev").cases.length >= 25);
+  assert.equal(loadDataset("test").cases.length, 25);
 });

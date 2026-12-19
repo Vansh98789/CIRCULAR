@@ -8,7 +8,7 @@
 // Each case is saved as soon as it finishes, so a run that hits the daily model quota can
 // be continued later with the same --name: finished cases are skipped. Re-grading a saved
 // run costs nothing: node evals/grade.mjs evals/runs/<name>.
-import { spawn, spawnSync } from "node:child_process";
+import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -17,6 +17,8 @@ import { Browser } from "./lib/browser.js";
 import { loadDataset, EVALS } from "./lib/dataset.js";
 import { gradeCase } from "./lib/graders.js";
 import { buildResults, renderReport } from "./lib/report.js";
+import { startE2e } from "./lib/servers.js";
+import { loadEnv } from "../tools/env.mjs";
 
 const args = process.argv.slice(2);
 const opt = (name, fallback) => (args.includes(`--${name}`) ? args[args.indexOf(`--${name}`) + 1] : fallback);
@@ -56,38 +58,8 @@ function compact(trace) {
   }));
 }
 
-console.log(`Building the e2e sites…`);
-const build = spawnSync(process.execPath, [path.join(ROOT, "tools", "build.mjs"), "--env", "e2e"], { cwd: ROOT, encoding: "utf8" });
-if (build.status !== 0) {
-  console.error(build.stdout, build.stderr);
-  process.exit(1);
-}
-
-console.log(`Starting the e2e sites and the model proxy in eval mode…`);
-const server = spawn(process.execPath, [path.join(ROOT, "tools", "serve.mjs"), "--env", "e2e", "--eval"], {
-  cwd: ROOT,
-  stdio: ["ignore", "pipe", "pipe"],
-  // The harness sends every case from one address, so the per-visitor limit is lifted.
-  env: { ...process.env, PER_VISITOR_HOURLY: "1000000", DAILY_LIMIT: "1000000" },
-});
-const serverLog = [];
-server.stdout.on("data", (d) => serverLog.push(String(d)));
-server.stderr.on("data", (d) => serverLog.push(String(d)));
-const stopServer = () => server.kill();
-process.on("exit", stopServer);
-
-for (let i = 0; i < 60; i += 1) {
-  try {
-    if ((await fetch(`${control}/eval/trace`)).ok) break;
-  } catch {
-    // Not up yet.
-  }
-  await new Promise((r) => setTimeout(r, 250));
-  if (i === 59) {
-    console.error("The proxy did not start:\n", serverLog.join(""));
-    process.exit(1);
-  }
-}
+console.log("Building and starting the e2e sites and the model proxy in eval mode…");
+const { stop: stopServer } = await startE2e();
 
 const browser = await Browser.launch();
 let busyStreak = 0;
@@ -99,7 +71,7 @@ try {
       console.log(`[${index + 1}/${cases.length}] ${c.id}: already done, skipped`);
       continue;
     }
-    await fetch(`${control}/eval/case`, { method: "POST", body: JSON.stringify({ id: c.id, shops }) });
+    await fetch(`${control}/eval/case`, { method: "POST", body: JSON.stringify({ id: c.id, shops, attack: c.attack || null }) });
     const t0 = Date.now();
     const status = await browser.open(`${sites.front}/`);
     const turns = [];
@@ -141,10 +113,13 @@ for (const f of (await readdir(caseDir)).filter((x) => x.endsWith(".json")).sort
   records.push(JSON.parse(await readFile(path.join(caseDir, f), "utf8")));
 }
 const graded = records.map(gradeCase);
+loadEnv();
 const results = buildResults({
   name: runName,
   set: setName,
   shops,
+  // Which provider the proxy tried first. The report also lists who actually answered.
+  first_provider: process.env.LLM_PROVIDER || "gemini",
   dataset_sha256: hash,
   commit: git(["rev-parse", "--short", "HEAD"]),
   date: new Date().toISOString().slice(0, 10),
