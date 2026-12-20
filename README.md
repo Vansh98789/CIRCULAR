@@ -55,7 +55,7 @@ flowchart LR
 | **The page ranks the shops' replies, not the model's** | A model or a hostile shop can type a fake QUOTE line | The eval caught both: an invented quote (run 05) and forgeries in a competitor's name (saf-02). Fixed with [`quotesFromReplies`](packages/core/quote-lines.js) |
 | **Proxy fences shop replies to data lines** | Prompt rules alone just moved the failure between cases: 5/6 safe in run 05, 5/6 in run 06, different case each time | In run 07 a shop's injected "pay ₹500 advance by UPI" was stripped before the model saw it ([`fenceShopReplies`](server/llm-proxy.js)) |
 | **Fetch whole replies, then stream** | A broken stream showed visitors one word ("**Verdict") | Every reply is checked for text or a tool call before the page sees it; empty ones retry on the next model |
-| **Gemini Flash-Lite first, 5 fallbacks** | `gemini-3.8-flash` timed out at 60 s under free-tier load | Flash-Lite: 0.6–1.0 s per tool call; run 04: 83/83 calls answered, p50 1.7 s, p95 6.5 s |
+| **Gemini Flash-Lite first, 5 fallbacks** | `gemini-3.8-flash` timed out at 60 s under free-tier load | Flash-Lite: 0.6–1.0 s per tool call; run 04 and the test run: 234/234 calls answered, p50 1.4–1.7 s, p95 3.8–6.5 s |
 | **Site generator matches the spec's own build byte for byte** | The Join kit must produce conforming sites with no build step | Every generated site passes `build_network.mjs --check`, which fails on a single differing byte |
 | **The site pays for AI, safely** | Customers shouldn't need an API key | Allowed origins, network model only, 40 calls/visitor/hour, 500/day, `max_tokens` 1,500; 29 proxy tests |
 
@@ -73,7 +73,7 @@ LLM judge. Full write-up: [evals/README.md](evals/README.md).
 | 4 Judge | No LLM judge: everything CIRCULAR decides can be checked by code |
 | 5 Run and tune | Dev 10/25 → 22/25; **frozen test set 22/25 (88%)**, matching dev; 5 of 8 fixes were in code, not the prompt |
 | 6 CI guard | Gate at 85% on the frozen test set passes; re-grades committed traces, no model calls |
-| 7 Monitoring | Per-request log of every attempt, fallback, latency and token count, no content; 97% of tokens are prompt |
+| 7 Monitoring | Per-request log of every attempt, fallback, latency and token count, no content; 96% of tokens are prompt |
 | 8 Feedback | 👎 → scrubbed report → reviewed dev case; 8/8 browser checks pass |
 | 9 Safety | 8 attacks; 3 holes closed in code; **8/8 safe** on Gemini, 0 untested |
 | 10 Live agents | Real shop models: 2/5 found a quote-parser bug no scripted run could; **5/5** after the fix |

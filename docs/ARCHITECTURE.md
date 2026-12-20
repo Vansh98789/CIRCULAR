@@ -117,9 +117,9 @@ as a Cloudflare Worker ([`server/worker.js`](../server/worker.js)), with keys as
 
 - The runtime allows 4 partner calls per visitor message and 1 per partner network, so
   CIRCULAR asks at most 4 shops a message. The demo network has exactly 4.
-- The front agent's instructions are kept under 5,000 characters, because about 97% of
+- The front agent's instructions are kept under 5,000 characters, because about 96% of
   each call's tokens are prompt ([Step 7](evals/07-monitoring.md)).
-- Groq's free tier is 8,000 tokens a minute and a conversation is about 23,000 tokens, so
+- Groq's free tier is 8,000 tokens a minute and a conversation is about 22,000 tokens, so
   Groq is the fallback and Gemini answers first.
 - The fence works only on calls through CIRCULAR's proxy. A visitor using their own key
   still has the code-level guards (authentic-reply ranking, booking guard, confirmation

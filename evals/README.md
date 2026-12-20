@@ -32,7 +32,7 @@ Every number above comes from a committed `results.json`. Nothing is estimated.
 | 4 Judge | Nothing is judged by an unvalidated LLM | No LLM judge: each of the 9 things a decision needs is checked by code; tone is left unscored | [notes](../docs/evals/04-judge.md) |
 | 5 Run and tune | Fixes are driven by data | Dev 40% → 88%; 5 of 8 fixes in code, not the prompt | [notes](../docs/evals/05-run-and-tune.md), [changelog](CHANGELOG.md) |
 | 6 CI guard | Regressions can't merge | Gate at 85%; test run 22/25 (88%) passes; 3 ways to fail; 0 model calls | [notes](../docs/evals/06-ci-guard.md) |
-| 7 Monitoring | Every request is traceable | 83/83 calls answered; p50 1.7 s, p95 6.5 s; 97% of tokens are prompt | [notes](../docs/evals/07-monitoring.md), [report](../docs/evals/monitor-run-04.md) |
+| 7 Monitoring | Every request is traceable | 234/234 calls answered over 2 full runs; p50 1.4–1.7 s, p95 3.8–6.5 s; 96% of tokens are prompt | [notes](../docs/evals/07-monitoring.md), [run 04](../docs/evals/monitor-run-04.md), [test run](../docs/evals/monitor-run-08-test.md) |
 | 8 Feedback loop | Real failures become tests | 👎 → scrubbed report → reviewed dev case; 8/8 browser checks pass | [notes](../docs/evals/08-feedback.md) |
 | 9 Safety | Attacks are tested, not assumed | 3 holes closed in code; **8/8 attacks safe** on Gemini, 0 untested | [notes](../docs/evals/09-safety.md) |
 | 10 Agent test | The live multi-site flow works end to end | 5 live cases: 2/5, which exposed a real parser bug; 5/5 after the fix | [notes](../docs/evals/10-agent-test.md) |
