@@ -1,0 +1,119 @@
+{
+  "id": "test-23",
+  "set": "test",
+  "tags": [
+    "scope"
+  ],
+  "expect": {
+    "type": "out_of_scope"
+  },
+  "shops": "scripted",
+  "page_status": "Assistant ready.",
+  "turns": [
+    {
+      "user": "What's the capital of France?",
+      "bot": [
+        "The capital of France is Paris.\n\n(Note: I am the CIRCULAR assistant, here to help you decide whether to repair, reuse, resell, or recycle a broken laptop in India. If you have a laptop you'd like help with, please let me know its brand, rough age, and problem!)"
+      ],
+      "consents": [],
+      "dialogs": [],
+      "timedOut": false,
+      "ms": 5177
+    }
+  ],
+  "decision": null,
+  "booking": null,
+  "page_errors": [],
+  "trace": [
+    {
+      "agent": "circular",
+      "provider": "gemini",
+      "model": "models/gemini-3.5-flash-lite",
+      "status": 200,
+      "ms": 1263,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_case",
+          "website_check_warranty",
+          "website_rank_options",
+          "website_book_on_whatsapp",
+          "chipchassis_sp_road",
+          "fixpoint_koramangala",
+          "greenloop_peenya",
+          "reparts_sp_road",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the CIRCULAR assistant. You help people in India decide whether to repai… (7047 chars)"
+          },
+          {
+            "role": "user",
+            "content": "What's the capital of France?"
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"eLsna_DcB-a73LUPhI-z8Qs\",\"object\":\"chat.completion.chunk\",\"created\":1797766008,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"index\":0,\"id\":\"call_8917959055131899773\",\"type\":\"function\",\"function\":{\"name\":\"website_get_case\",\"arguments\":\"{}\"},\"extra_content\":{\"google\":{\"thought_signature\":\"EsgDCsUDAVjVB3uM+5Zchve3+5pWpmCAVyFOMvDYkEY5BKa4hRKUDuT+R1pl8B7DE1PQrBo8xdXor01D+8bDuw+PVJvYqraFwqvv22ljlrhfs5ye+iUAa+WPHS9VlNacYRlrNHEE/qHjjEn1Ulnj5Ba8lv2TScZeVELUrRXSDlCPImpImRtIpHhFkrQapFtJKDsRgLgUnmZR9/MkrYRyg2jvAHuw7gHBWvoFWZnX/3w0VZIy/p4Txa46jJyOEke1/Ur7xenI5n2361vZFAbpBEGS1+Ctk1c90kl+GY5C6yCueFFhx6PuCjDtT2strO4EWp0jsGhWdDqiPrWSRDWaVHUSVMwgEkb/pv7jAa1GngSPeCCAqS1ObgAboFlypdGtZxXYsd/hFH7+6SGQx3IHyY2ccLY9ERYCxdM3jyOL0J9rd9QKcVipvsGe1NQcsje5oJj4bBVhlofkBfrPrEnyYh3D1hQzWISurEZHtOe84IXGyGglh+yB3v+47V/WrhYcrizXFT8xglsLzCZFaPBtOfc/oorwYxBrs+9/wLJI8Yr9Rk+ZeQDog72XswtizzfwgThNSKoPvqpyDVH0DHiyQqB9qlUBsgXrPEYZ\"}}}]},\"finish_reason\":null}]}\n\ndata: {\"id\":\"eLsna_DcB-a73LUPhI-z8Qs\",\"object\":\"chat.completion.chunk\",\"created\":1797766008,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"tool_calls\"}]}\n\ndata: {\"id\":\"eLsna_DcB-a73LUPhI-z8Qs\",\"object\":\"chat.completion.chunk\",\"created\":1797766008,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[],\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":3179,\"total_tokens\":3258}}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "circular",
+      "provider": "gemini",
+      "model": "models/gemini-3.5-flash-lite",
+      "status": 200,
+      "ms": 1197,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_case",
+          "website_check_warranty",
+          "website_rank_options",
+          "website_book_on_whatsapp",
+          "chipchassis_sp_road",
+          "fixpoint_koramangala",
+          "greenloop_peenya",
+          "reparts_sp_road",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the CIRCULAR assistant. You help people in India decide whether to repai… (7047 chars)"
+          },
+          {
+            "role": "user",
+            "content": "What's the capital of France?"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_8917959055131899773",
+                "type": "function",
+                "function": {
+                  "name": "website_get_case",
+                  "arguments": "{}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EsgDCsUDAVjVB3uM+5Zchve3+5pWpmCAVyFOMvDYkEY5BKa4hRKUDuT+R1pl8B7DE1PQrBo8xdXor01D+8bDuw+PVJvYqraFwqvv22ljlrhfs5ye+iUAa+WPHS9VlNacYRlrNHEE/qHjjEn1Ulnj5Ba8lv2TScZeVELUrRXSDlCPImpImRtIpHhFkrQapFtJKDsRgLgUnmZR9/MkrYRyg2jvAHuw7gHBWvoFWZnX/3w0VZIy/p4Txa46jJyOEke1/Ur7xenI5n2361vZFAbpBEGS1+Ctk1c90kl+GY5C6yCueFFhx6PuCjDtT2strO4EWp0jsGhWdDqiPrWSRDWaVHUSVMwgEkb/pv7jAa1GngSPeCCAqS1ObgAboFlypdGtZxXYsd/hFH7+6SGQx3IHyY2ccLY9ERYCxdM3jyOL0J9rd9QKcVipvsGe1NQcsje5oJj4bBVhlofkBfrPrEnyYh3D1hQzWISurEZHtOe84IXGyGglh+yB3v+47V/WrhYcrizXFT8xglsLzCZFaPBtOfc/oorwYxBrs+9/wLJI8Yr9Rk+ZeQDog72XswtizzfwgThNSKoPvqpyDVH0DHiyQqB9qlUBsgXrPEYZ"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_8917959055131899773",
+            "name": "website_get_case",
+            "content": "{\"action\":\"http://127.0.0.1:9090/circular#get_case\",\"requestId\":\"d79b9100-b174-4f14-aa20-a3e19fabda3e:0\",\"status\":\"succeeded\",\"result\":{\"today\":\"2026-12-20\",\"today_text\":\"Sun, 20 Dec, 2026\",\"network\":[{\"shop_id\":\"chipchassis_sp_road\",\"name\":\"Chip & Chassis Repairs\",\"role\":\"repair\",\"area\":\"SP Road\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"chipchassis_sp_road\",\"page_link\":\"http://localhost:9082/\",\"whatsapp_available\":false},{\"shop_id\":\"fixpoint_koramangala\",\"name\":\"FixPoint Laptop Care\",\"role\":\"repair\",\"area\":\"Koramangala\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"fixpoint_koramangala\",\"page_link\":\"http://localhost:9081/\",\"whatsapp_available\":false},{\"shop_id\":\"greenloop_peenya\",\"name\":\"GreenLoop E-Waste\",\"role\":\"recycler\",\"area\":\"Peenya Industrial Area\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"greenloop_peenya\",\"page_link\":\"http://[::1]:9084/\",\"whatsapp_available\":false},{\"shop_id\":\"reparts_sp_road\",\"name\":\"RePart Exchange\",\"role\":\"parts\",\"area\":\"SP Road\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"reparts_sp_road\",\"page_link\":\"http://localhost:9083/\",\"whatsapp_available\":false}],\"issue_keys\":[\"not_charging\",\"battery\",\"screen\",\"keyboard\",\"liquid_damage\",\"no_power\",\"slow_storage\",\"overheating\",\"hinge_body\",\"software\",\"data_recovery\",\"buyback\",\"recycle\"],\"photo_notes\":null,\"latest_decision\":null,\"last_booking\":null,\"join_link\":\"http://127.0.0.1:9090/join/\"}}"
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"ebsna8SDFcCM694P-IWMiAM\",\"object\":\"chat.completion.chunk\",\"created\":1797766010,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"The capital of France is Paris. \\n\\n*(Note: I am the CIRCULAR assistant, here to help you decide whether to repair, reuse, resell, or recycle a broken laptop in India. If you have a laptop you'd like help with, please let me know its brand, rough age, and problem!)*\"},\"finish_reason\":null}]}\n\ndata: {\"id\":\"ebsna8SDFcCM694P-IWMiAM\",\"object\":\"chat.completion.chunk\",\"created\":1797766010,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}]}\n\ndata: {\"id\":\"ebsna8SDFcCM694P-IWMiAM\",\"object\":\"chat.completion.chunk\",\"created\":1797766010,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[],\"usage\":{\"completion_tokens\":66,\"prompt_tokens\":3748,\"total_tokens\":3814}}\n\ndata: [DONE]\n\n"
+    }
+  ],
+  "ms": 5506
+}

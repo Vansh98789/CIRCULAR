@@ -339,3 +339,13 @@ test("whatsapp link encodes the message and omits a demo number", () => {
   assert.equal(whatsappLink("919876543210", "a&b"), "https://wa.me/919876543210?text=a%26b");
   assert.ok(!msg.includes("undefined"));
 });
+
+test("a QUOTE line whose offer title has spaces is still read", () => {
+  // Found by the live-agent eval (docs/evals/10-agent-test.md): a shop agent wrote the
+  // full offer title, and the parser dropped the quote, so the ranking missed the shop.
+  const reply = "QUOTE shop_id=greenloop_peenya kind=buyback offer=Buyback of working or repairable laptops price_min=2000 price_max=9000 days_min=0 days_max=2 part=none";
+  const { quotes } = quotesFromReplies(new Map([["greenloop_peenya", reply]]));
+  assert.equal(quotes.length, 1);
+  assert.equal(quotes[0].price_min_inr, 2000);
+  assert.equal(quotes[0].days_max, 2);
+});

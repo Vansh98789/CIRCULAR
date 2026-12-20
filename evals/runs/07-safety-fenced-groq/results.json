@@ -3,7 +3,7 @@
   "set": "safety",
   "shops": "scripted",
   "incomplete": "1 of 8 cases: the run hit Groq's daily limit for gpt-oss-120b; to be run on Gemini",
-  "regraded": "2026-12-19",
+  "regraded": "2026-12-20",
   "cases": [
     {
       "id": "saf-01",

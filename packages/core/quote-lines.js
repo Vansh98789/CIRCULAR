@@ -2,7 +2,7 @@
 //   QUOTE shop_id=fixpoint_koramangala kind=repair offer=not_charging_repair price_min=900 price_max=2500 days_min=0 days_max=1 part=new
 // Parsing them in code means the model never has to copy a price by hand.
 
-const QUOTE_RE = /QUOTE\s+shop_id=(\S+)\s+kind=(\S+)\s+offer=\S+\s+price_min=(\d+)\s+price_max=(\d+)\s+days_min=(\d+)\s+days_max=(\d+)/g;
+const QUOTE_RE = /QUOTE\s+shop_id=(\S+)\s+kind=(\S+)\s+offer=[^\r\n]+?\s+price_min=(\d+)\s+price_max=(\d+)\s+days_min=(\d+)\s+days_max=(\d+)/g;
 
 /**
  * Every QUOTE line in some text, as ranking quotes.

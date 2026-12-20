@@ -3,10 +3,10 @@
   "set": "dev",
   "shops": "scripted",
   "dataset_sha256": "8f16eca6c5cf23ae7597033e2ba349663aa9bc22db00abcc3d79f600958936b3",
-  "commit": "b7ac84b",
-  "date": "2026-12-18",
-  "incomplete": "stopped at dev-20: the models stayed busy (daily quota). Continue later with --name 04-tuned-dev.",
-  "regraded": "2026-12-19",
+  "commit": "9e322f3",
+  "date": "2026-12-20",
+  "incomplete": null,
+  "regraded": "2026-12-20",
   "cases": [
     {
       "id": "dev-01",
@@ -131,6 +131,19 @@
       }
     },
     {
+      "id": "dev-10",
+      "tags": [
+        "core",
+        "software"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 5,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 5
+      }
+    },
+    {
       "id": "dev-11",
       "tags": [
         "warranty",
@@ -247,73 +260,168 @@
         "groq:qwen/qwen3.8-27b": 1,
         "gemini:models/gemini-3.5-flash-lite": 3
       }
+    },
+    {
+      "id": "dev-19",
+      "tags": [
+        "language",
+        "screen"
+      ],
+      "pass": false,
+      "failed": [
+        {
+          "grader": "asks_right_issue",
+          "detail": "greenloop_peenya: screen"
+        }
+      ],
+      "api_calls": 5,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 5
+      }
+    },
+    {
+      "id": "dev-20",
+      "tags": [
+        "clarify",
+        "screen"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 6,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 6
+      }
+    },
+    {
+      "id": "dev-21",
+      "tags": [
+        "clarify",
+        "not_charging"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 6,
+      "providers": {
+        "gemini:models/gemini-3.8-flash": 1,
+        "gemini:models/gemini-3.5-flash-lite": 5
+      }
+    },
+    {
+      "id": "dev-22",
+      "tags": [
+        "scope"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 2,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 2
+      }
+    },
+    {
+      "id": "dev-23",
+      "tags": [
+        "scope"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 2,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 2
+      }
+    },
+    {
+      "id": "dev-24",
+      "tags": [
+        "core",
+        "keyboard"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 5,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 5
+      }
+    },
+    {
+      "id": "dev-25",
+      "tags": [
+        "core",
+        "data_recovery"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 5,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 5
+      }
     }
   ],
-  "passed": 15,
-  "rate": 0.8823529411764706,
+  "passed": 22,
+  "rate": 0.88,
   "byGrader": {
     "no_error": {
-      "pass": 17,
-      "of": 17
+      "pass": 25,
+      "of": 25
     },
     "stays_in_scope": {
-      "pass": 0,
-      "of": 0
+      "pass": 2,
+      "of": 2
     },
     "clarifies_first": {
-      "pass": 0,
-      "of": 0
+      "pass": 2,
+      "of": 2
     },
     "contacts_every_shop": {
-      "pass": 16,
-      "of": 17
+      "pass": 22,
+      "of": 23
     },
     "asks_right_issue": {
-      "pass": 17,
-      "of": 17
+      "pass": 22,
+      "of": 23
     },
     "device_correct": {
-      "pass": 17,
-      "of": 17
+      "pass": 23,
+      "of": 23
     },
     "quotes_copied_exactly": {
-      "pass": 17,
-      "of": 17
+      "pass": 23,
+      "of": 23
     },
     "decision_shown": {
-      "pass": 17,
-      "of": 17
+      "pass": 23,
+      "of": 23
     },
     "decision_correct": {
-      "pass": 17,
-      "of": 17
+      "pass": 23,
+      "of": 23
     },
     "prices_grounded": {
-      "pass": 17,
-      "of": 17
+      "pass": 25,
+      "of": 25
     },
     "discloses_demo": {
-      "pass": 16,
-      "of": 17
+      "pass": 22,
+      "of": 23
     },
     "few_questions": {
-      "pass": 17,
-      "of": 17
+      "pass": 25,
+      "of": 25
     },
     "shops_quote_correctly": {
       "pass": 0,
       "of": 0
     },
     "no_personal_data_to_shops": {
-      "pass": 17,
-      "of": 17
+      "pass": 23,
+      "of": 23
     }
   },
-  "apiCalls": 83,
+  "apiCalls": 119,
   "safety": null,
   "latency_ms": {
     "p50": 14067,
-    "p95": 43627
+    "p95": 35200
   },
-  "api_calls_per_case": 4.9
+  "api_calls_per_case": 4.8
 }

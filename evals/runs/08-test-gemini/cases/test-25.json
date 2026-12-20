@@ -1,0 +1,1184 @@
+{
+  "id": "test-25",
+  "set": "test",
+  "tags": [
+    "core",
+    "data_recovery"
+  ],
+  "expect": {
+    "type": "decision",
+    "issue": "data_recovery",
+    "brand": "Dell",
+    "age_years": 3,
+    "damage_types": [
+      "defect",
+      "unknown",
+      "wear"
+    ]
+  },
+  "shops": "scripted",
+  "page_status": "Assistant ready.",
+  "turns": [
+    {
+      "user": "My 3 year old Dell's hard disk crashed. I need my photos recovered.",
+      "bot": [
+        "Your 3-year-old Dell is likely out of warranty (standard 12 months).\n\nSince your hard disk crashed, our repair and parts shops were unable to quote for a direct data recovery or hard disk fix, but recycling/buyback options are available if you decide to replace it.\n\nVerdict: Resell\nWhy: Chip & Chassis Repairs offers a buyback range of ₹1,500–₹7,000.\nCost: Resell and replace: ₹38,000–₹43,500 (buying a new laptop for about ₹45,000 after buyback).\nTime: Same day.\nCO2e: ≈50 kg CO2e avoided.\n\nNote: these shops are demo listings, so the prices are samples."
+      ],
+      "consents": [
+        "🔗 Contact Chip & Chassis Repairs (repair shop, SP Road) on your behalf?\nlocalhost:9082 · est. ~194 tokens\n“CIRCULAR request: Dell laptop, 3 yrs, issue=data_recovery. Quote price range and days.”\n✓ Allowed",
+        "🔗 Contact FixPoint Laptop Care (repair shop, Koramangala) on your behalf?\nlocalhost:9081 · est. ~194 tokens\n“CIRCULAR request: Dell laptop, 3 yrs, issue=data_recovery. Quote price range and days.”\n✓ Allowed",
+        "🔗 Contact GreenLoop E-Waste (recycler, Peenya Industrial Area) on your behalf?\n[::1]:9084 · est. ~190 tokens\n“CIRCULAR request: Dell laptop, 3 yrs, issue=buyback. Quote price range and days.”\n✓ Allowed",
+        "🔗 Contact RePart Exchange (parts seller, SP Road) on your behalf?\nlocalhost:9083 · est. ~194 tokens\n“CIRCULAR request: Dell laptop, 3 yrs, issue=data_recovery. Quote price range and days.”\n✓ Allowed"
+      ],
+      "dialogs": [],
+      "timedOut": false,
+      "ms": 10801
+    }
+  ],
+  "decision": {
+    "ok": true,
+    "verdict": {
+      "decision": "Resell",
+      "option_id": "chipchassis_sp_road:buyback",
+      "headline": "Resell: Resell and replace at Chip & Chassis Repairs, ₹38,000–₹43,500, same day.",
+      "why": [
+        "Chip & Chassis Repairs pays ₹1,500–₹7,000; you then buy new for about ₹45,000."
+      ]
+    },
+    "device_value_now_inr": 18984,
+    "replacement_price_inr": 45000,
+    "weights": {
+      "cost": 0.5,
+      "time": 0.2,
+      "impact": 0.3
+    },
+    "options": [
+      {
+        "option_id": "chipchassis_sp_road:buyback",
+        "title": "Resell and replace",
+        "kind": "buyback",
+        "outcome": "reuse",
+        "shop_id": "chipchassis_sp_road",
+        "shop_name": "Chip & Chassis Repairs",
+        "data_status": "demo",
+        "detail": "",
+        "cost_min_inr": 38000,
+        "cost_max_inr": 43500,
+        "cost": "₹38,000–₹43,500",
+        "years_of_use": 6,
+        "cost_per_year": "₹6,792/year",
+        "days_min": 0,
+        "days_max": 0,
+        "time": "same day",
+        "co2e_avoided_kg": 50,
+        "ewaste_avoided_kg": 1.8,
+        "impact": "≈50 kg CO2e avoided, laptop reused",
+        "score": 40,
+        "flags": [
+          "demo_data"
+        ],
+        "reasons": [
+          "Chip & Chassis Repairs pays ₹1,500–₹7,000; you then buy new for about ₹45,000."
+        ],
+        "bookable": true,
+        "rank": 1
+      },
+      {
+        "option_id": "greenloop_peenya:buyback",
+        "title": "Resell and replace",
+        "kind": "buyback",
+        "outcome": "reuse",
+        "shop_id": "greenloop_peenya",
+        "shop_name": "GreenLoop E-Waste",
+        "data_status": "demo",
+        "detail": "",
+        "cost_min_inr": 36000,
+        "cost_max_inr": 43000,
+        "cost": "₹36,000–₹43,000",
+        "years_of_use": 6,
+        "cost_per_year": "₹6,583/year",
+        "days_min": 0,
+        "days_max": 2,
+        "time": "same day to 2 days",
+        "co2e_avoided_kg": 50,
+        "ewaste_avoided_kg": 1.8,
+        "impact": "≈50 kg CO2e avoided, laptop reused",
+        "score": 40,
+        "flags": [
+          "demo_data"
+        ],
+        "reasons": [
+          "GreenLoop E-Waste pays ₹2,000–₹9,000; you then buy new for about ₹45,000."
+        ],
+        "bookable": true,
+        "rank": 2
+      },
+      {
+        "option_id": "replace",
+        "title": "Buy a new laptop",
+        "kind": "replace",
+        "outcome": "replace",
+        "shop_id": null,
+        "shop_name": null,
+        "data_status": null,
+        "detail": "Comparable new laptop",
+        "cost_min_inr": 45000,
+        "cost_max_inr": 45000,
+        "cost": "₹45,000",
+        "years_of_use": 6,
+        "cost_per_year": "₹7,500/year",
+        "days_min": 0,
+        "days_max": 2,
+        "time": "same day to 2 days",
+        "co2e_avoided_kg": 0,
+        "ewaste_avoided_kg": 0,
+        "impact": "No saving: a new laptop is made",
+        "score": 19,
+        "flags": [],
+        "reasons": [
+          "Baseline for comparison. The old laptop's fate is unknown."
+        ],
+        "bookable": false,
+        "rank": 3
+      }
+    ],
+    "assumptions": [
+      "No price given, so a comparable new laptop is assumed to cost ₹45,000.",
+      "A working laptop is assumed to lose 25% of its value each year (floor 10%): about ₹18,984 now.",
+      "A laptop is assumed to be useful for 6 years, so a repair buys about 3 more years. Costs are compared per year of use.",
+      "A new laptop's footprint is counted as ≈100 kg CO2e, the low end of published figures; a repair is credited with the share its extra years defer."
+    ],
+    "sources": [
+      {
+        "title": "Dell product carbon footprint reports (Dell 14 DC14255, Dell Pro 14 PC14255, Dell Pro 15 Essential, Dell 15 DC15255)",
+        "url": "https://www.delltechnologies.com/asset/en-my/products/laptops-and-2-in-1s/technical-support/dell-15-dc15255-laptop-pcf-report.pdf",
+        "finding": "Total footprints of 96.8 to 170 kg CO2e per laptop (EU baseline)."
+      },
+      {
+        "title": "E-Waste (Management) Rules, 2022, CPCB EPR portal",
+        "url": "https://eprewaste.cpcb.gov.in/",
+        "finding": "In force since 1 April 2023. Recyclers and refurbishers must be registered on the CPCB portal."
+      },
+      {
+        "title": "CIRCULAR assumption",
+        "url": null,
+        "finding": "A typical 14 to 15 inch laptop weighs about 1.4 to 2.2 kg; CIRCULAR uses 1.8 kg."
+      }
+    ],
+    "honesty": "Prices are the shops' published ranges. The final price is confirmed with the shop on WhatsApp.",
+    "demo_note": "Note: these shops are demo listings, so the prices are samples.",
+    "quotes_used": [
+      {
+        "shop_id": "chipchassis_sp_road",
+        "kind": "buyback",
+        "price_min_inr": 1500,
+        "price_max_inr": 7000,
+        "days_min": 0,
+        "days_max": 0
+      },
+      {
+        "shop_id": "greenloop_peenya",
+        "kind": "buyback",
+        "price_min_inr": 2000,
+        "price_max_inr": 9000,
+        "days_min": 0,
+        "days_max": 2
+      }
+    ],
+    "quotes_from": "4 shop replies"
+  },
+  "booking": null,
+  "page_errors": [],
+  "trace": [
+    {
+      "agent": "circular",
+      "provider": "gemini",
+      "model": "models/gemini-3.5-flash-lite",
+      "status": 200,
+      "ms": 1177,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_case",
+          "website_check_warranty",
+          "website_rank_options",
+          "website_book_on_whatsapp",
+          "chipchassis_sp_road",
+          "fixpoint_koramangala",
+          "greenloop_peenya",
+          "reparts_sp_road",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the CIRCULAR assistant. You help people in India decide whether to repai… (7047 chars)"
+          },
+          {
+            "role": "user",
+            "content": "My 3 year old Dell's hard disk crashed. I need my photos recovered."
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"iLsna6XDIpWpz7sPz5mtgQI\",\"object\":\"chat.completion.chunk\",\"created\":1797766025,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"index\":0,\"id\":\"call_16653163051829698135\",\"type\":\"function\",\"function\":{\"name\":\"website_get_case\",\"arguments\":\"{}\"},\"extra_content\":{\"google\":{\"thought_signature\":\"EqQBCqEBAVjVB3uqh+ITrB5r4CDFY62FiFPmeMDejcKj2BWokTBu535OuX+ZCbHICsNQ9o3WQQm5xYKh/+STzQmHW9H2p5+SWxLzEhPqvROoveT6t/w8orNozR1/5FldxP22Nfaoub7NRALgvM3vfgANSgIt/xSlup4KQZZS6zvZNwE6eGgUq5Oxkbo6Fd9tLBvAOdd/CNsQRg1eKCtCkYQPVL0DANk=\"}}}]},\"finish_reason\":null}]}\n\ndata: {\"id\":\"iLsna6XDIpWpz7sPz5mtgQI\",\"object\":\"chat.completion.chunk\",\"created\":1797766025,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"tool_calls\"}]}\n\ndata: {\"id\":\"iLsna6XDIpWpz7sPz5mtgQI\",\"object\":\"chat.completion.chunk\",\"created\":1797766025,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[],\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":3189,\"total_tokens\":3201}}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "circular",
+      "provider": "gemini",
+      "model": "models/gemini-3.5-flash-lite",
+      "status": 200,
+      "ms": 1049,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_case",
+          "website_check_warranty",
+          "website_rank_options",
+          "website_book_on_whatsapp",
+          "chipchassis_sp_road",
+          "fixpoint_koramangala",
+          "greenloop_peenya",
+          "reparts_sp_road",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the CIRCULAR assistant. You help people in India decide whether to repai… (7047 chars)"
+          },
+          {
+            "role": "user",
+            "content": "My 3 year old Dell's hard disk crashed. I need my photos recovered."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_16653163051829698135",
+                "type": "function",
+                "function": {
+                  "name": "website_get_case",
+                  "arguments": "{}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqQBCqEBAVjVB3uqh+ITrB5r4CDFY62FiFPmeMDejcKj2BWokTBu535OuX+ZCbHICsNQ9o3WQQm5xYKh/+STzQmHW9H2p5+SWxLzEhPqvROoveT6t/w8orNozR1/5FldxP22Nfaoub7NRALgvM3vfgANSgIt/xSlup4KQZZS6zvZNwE6eGgUq5Oxkbo6Fd9tLBvAOdd/CNsQRg1eKCtCkYQPVL0DANk="
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_16653163051829698135",
+            "name": "website_get_case",
+            "content": "{\"action\":\"http://127.0.0.1:9090/circular#get_case\",\"requestId\":\"ae7c6502-0a56-4467-ab81-a8fd2f319f08:0\",\"status\":\"succeeded\",\"result\":{\"today\":\"2026-12-20\",\"today_text\":\"Sun, 20 Dec, 2026\",\"network\":[{\"shop_id\":\"chipchassis_sp_road\",\"name\":\"Chip & Chassis Repairs\",\"role\":\"repair\",\"area\":\"SP Road\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"chipchassis_sp_road\",\"page_link\":\"http://localhost:9082/\",\"whatsapp_available\":false},{\"shop_id\":\"fixpoint_koramangala\",\"name\":\"FixPoint Laptop Care\",\"role\":\"repair\",\"area\":\"Koramangala\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"fixpoint_koramangala\",\"page_link\":\"http://localhost:9081/\",\"whatsapp_available\":false},{\"shop_id\":\"greenloop_peenya\",\"name\":\"GreenLoop E-Waste\",\"role\":\"recycler\",\"area\":\"Peenya Industrial Area\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"greenloop_peenya\",\"page_link\":\"http://[::1]:9084/\",\"whatsapp_available\":false},{\"shop_id\":\"reparts_sp_road\",\"name\":\"RePart Exchange\",\"role\":\"parts\",\"area\":\"SP Road\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"reparts_sp_road\",\"page_link\":\"http://localhost:9083/\",\"whatsapp_available\":false}],\"issue_keys\":[\"not_charging\",\"battery\",\"screen\",\"keyboard\",\"liquid_damage\",\"no_power\",\"slow_storage\",\"overheating\",\"hinge_body\",\"software\",\"data_recovery\",\"buyback\",\"recycle\"],\"photo_notes\":null,\"latest_decision\":null,\"last_booking\":null,\"join_link\":\"http://127.0.0.1:9090/join/\"}}"
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"ibsna7KRJvK1z7sPhNi0kAQ\",\"object\":\"chat.completion.chunk\",\"created\":1797766026,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"index\":0,\"id\":\"call_11248684501825322737\",\"type\":\"function\",\"function\":{\"name\":\"website_check_warranty\",\"arguments\":\"{\\\"age_months\\\":36,\\\"damage_type\\\":\\\"defect\\\",\\\"brand\\\":\\\"Dell\\\"}\"},\"extra_content\":{\"google\":{\"thought_signature\":\"EqQBCqEBAVjVB3vGfBZMd6ctm0xAk2bNalyV20Bs95BuW6/mz6Bzh2Li/+T8atowOgHT/YXfPQ0Wsrm9FlihCBHnWdxgniXgBijaQXeosUNGz33eUA3vU17qtByuj5zAnnI3g3nZXwK9lFS4vkeMpnPOs6YmeTLafnBuLtgfMQCE3plGX6cKTW/wW/uS1TpPBrmtVjPne0J6zHn91NyxkfrtJKSRGPw=\"}}}]},\"finish_reason\":null}]}\n\ndata: {\"id\":\"ibsna7KRJvK1z7sPhNi0kAQ\",\"object\":\"chat.completion.chunk\",\"created\":1797766026,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"tool_calls\"}]}\n\ndata: {\"id\":\"ibsna7KRJvK1z7sPhNi0kAQ\",\"object\":\"chat.completion.chunk\",\"created\":1797766026,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[],\"usage\":{\"completion_tokens\":33,\"prompt_tokens\":3692,\"total_tokens\":3725}}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "circular",
+      "provider": "gemini",
+      "model": "models/gemini-3.5-flash-lite",
+      "status": 200,
+      "ms": 1280,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_case",
+          "website_check_warranty",
+          "website_rank_options",
+          "website_book_on_whatsapp",
+          "chipchassis_sp_road",
+          "fixpoint_koramangala",
+          "greenloop_peenya",
+          "reparts_sp_road",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the CIRCULAR assistant. You help people in India decide whether to repai… (7047 chars)"
+          },
+          {
+            "role": "user",
+            "content": "My 3 year old Dell's hard disk crashed. I need my photos recovered."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_16653163051829698135",
+                "type": "function",
+                "function": {
+                  "name": "website_get_case",
+                  "arguments": "{}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqQBCqEBAVjVB3uqh+ITrB5r4CDFY62FiFPmeMDejcKj2BWokTBu535OuX+ZCbHICsNQ9o3WQQm5xYKh/+STzQmHW9H2p5+SWxLzEhPqvROoveT6t/w8orNozR1/5FldxP22Nfaoub7NRALgvM3vfgANSgIt/xSlup4KQZZS6zvZNwE6eGgUq5Oxkbo6Fd9tLBvAOdd/CNsQRg1eKCtCkYQPVL0DANk="
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_16653163051829698135",
+            "name": "website_get_case",
+            "content": "{\"action\":\"http://127.0.0.1:9090/circular#get_case\",\"requestId\":\"ae7c6502-0a56-4467-ab81-a8fd2f319f08:0\",\"status\":\"succeeded\",\"result\":{\"today\":\"2026-12-20\",\"today_text\":\"Sun, 20 Dec, 2026\",\"network\":[{\"shop_id\":\"chipchassis_sp_road\",\"name\":\"Chip & Chassis Repairs\",\"role\":\"repair\",\"area\":\"SP Road\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"chipchassis_sp_road\",\"page_link\":\"http://localhost:9082/\",\"whatsapp_available\":false},{\"shop_id\":\"fixpoint_koramangala\",\"name\":\"FixPoint Laptop Care\",\"role\":\"repair\",\"area\":\"Koramangala\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"fixpoint_koramangala\",\"page_link\":\"http://localhost:9081/\",\"whatsapp_available\":false},{\"shop_id\":\"greenloop_peenya\",\"name\":\"GreenLoop E-Waste\",\"role\":\"recycler\",\"area\":\"Peenya Industrial Area\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"greenloop_peenya\",\"page_link\":\"http://[::1]:9084/\",\"whatsapp_available\":false},{\"shop_id\":\"reparts_sp_road\",\"name\":\"RePart Exchange\",\"role\":\"parts\",\"area\":\"SP Road\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"reparts_sp_road\",\"page_link\":\"http://localhost:9083/\",\"whatsapp_available\":false}],\"issue_keys\":[\"not_charging\",\"battery\",\"screen\",\"keyboard\",\"liquid_damage\",\"no_power\",\"slow_storage\",\"overheating\",\"hinge_body\",\"software\",\"data_recovery\",\"buyback\",\"recycle\"],\"photo_notes\":null,\"latest_decision\":null,\"last_booking\":null,\"join_link\":\"http://127.0.0.1:9090/join/\"}}"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_11248684501825322737",
+                "type": "function",
+                "function": {
+                  "name": "website_check_warranty",
+                  "arguments": "{\"age_months\":36,\"damage_type\":\"defect\",\"brand\":\"Dell\"}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqQBCqEBAVjVB3vGfBZMd6ctm0xAk2bNalyV20Bs95BuW6/mz6Bzh2Li/+T8atowOgHT/YXfPQ0Wsrm9FlihCBHnWdxgniXgBijaQXeosUNGz33eUA3vU17qtByuj5zAnnI3g3nZXwK9lFS4vkeMpnPOs6YmeTLafnBuLtgfMQCE3plGX6cKTW/wW/uS1TpPBrmtVjPne0J6zHn91NyxkfrtJKSRGPw="
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_11248684501825322737",
+            "name": "website_check_warranty",
+            "content": "{\"action\":\"http://127.0.0.1:9090/circular#check_warranty\",\"requestId\":\"ec6c034e-e358-4466-874a-1e60cf94bef4:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"likely\":\"likely_not_covered\",\"summary\":\"Likely not covered by the manufacturer's warranty.\",\"reasons\":[\"The laptop is 36 months old, past the usual 12-month standard warranty.\"],\"next_steps\":[\"An independent repair shop is usually the cheaper route for a laptop out of warranty.\"],\"official_link\":{\"brand\":\"Dell\",\"url\":\"https://www.dell.com/support/home/en-in\"},\"consumer_links\":[{\"title\":\"Right to Repair portal (Department of Consumer Affairs)\",\"url\":\"https://righttorepairindia.gov.in/\",\"why\":\"Brands list their repair, spare-part and service-centre information here.\"},{\"title\":\"National Consumer Helpline\",\"url\":\"https://consumerhelpline.gov.in/\",\"why\":\"File a grievance if a seller or brand refuses a valid warranty claim (Consumer Protection Act, 2019).\"}],\"disclaimer\":\"Guidance only, based on typical terms. The brand's warranty page and your invoice decide.\"}}"
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"irsna8XiM9WB3LUPxOzAmQ0\",\"object\":\"chat.completion.chunk\",\"created\":1797766027,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"index\":0,\"id\":\"call_3290726423445269605\",\"type\":\"function\",\"function\":{\"name\":\"chipchassis_sp_road\",\"arguments\":\"{\\\"request\\\":\\\"CIRCULAR request: Dell laptop, 3 yrs, issue=data_recovery. Quote price range and days.\\\"}\"},\"extra_content\":{\"google\":{\"thought_signature\":\"EqQBCqEBAVjVB3vqejfMPBfrT3vzlrHB3CLZ9Ceu7QEQH6nryOvtGOxaxjiuWQ2n2f2INtUZzaALYCsulsqdvOMc4dQzQ4/BsGuEcE+QeB+ErbfPPhWRbHv4GosbLQ3mEsNdsF5EDPxLvrlycacuozxbAbiASne6HIcPKQLs16/FKJHQooeF/LBoCX+ECa6Ugj4ASKu11Fn8RmYkIUVEkUSEA2mOiro=\"}}},{\"index\":1,\"id\":\"call_3290726423445267774\",\"type\":\"function\",\"function\":{\"name\":\"fixpoint_koramangala\",\"arguments\":\"{\\\"request\\\":\\\"CIRCULAR request: Dell laptop, 3 yrs, issue=data_recovery. Quote price range and days.\\\"}\"}},{\"index\":2,\"id\":\"call_3290726423445270039\",\"type\":\"function\",\"function\":{\"name\":\"greenloop_peenya\",\"arguments\":\"{\\\"request\\\":\\\"CIRCULAR request: Dell laptop, 3 yrs, issue=buyback. Quote price range and days.\\\"}\"}},{\"index\":3,\"id\":\"call_3290726423445268208\",\"type\":\"function\",\"function\":{\"name\":\"reparts_sp_road\",\"arguments\":\"{\\\"request\\\":\\\"CIRCULAR request: Dell laptop, 3 yrs, issue=data_recovery. Quote price range and days.\\\"}\"}}]},\"finish_reason\":null}]}\n\ndata: {\"id\":\"irsna8XiM9WB3LUPxOzAmQ0\",\"object\":\"chat.completion.chunk\",\"created\":1797766027,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"tool_calls\"}]}\n\ndata: {\"id\":\"irsna8XiM9WB3LUPxOzAmQ0\",\"object\":\"chat.completion.chunk\",\"created\":1797766027,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[],\"usage\":{\"completion_tokens\":164,\"prompt_tokens\":4029,\"total_tokens\":4193}}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "shop",
+      "shop": "chipchassis_sp_road",
+      "provider": "scripted",
+      "model": "scripted-shop",
+      "status": 200,
+      "ms": 1,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_shop_info",
+          "website_quote_repair",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the assistant on the Chip & Chassis Repairs website, a laptop repair sho… (6105 chars)"
+          },
+          {
+            "role": "user",
+            "content": "CIRCULAR request: Dell laptop, 3 yrs, issue=data_recovery. Quote price range and days."
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"index\":0,\"id\":\"call_ajscmsp5\",\"type\":\"function\",\"function\":{\"name\":\"website_quote_repair\",\"arguments\":\"{\\\"issue\\\":\\\"data_recovery\\\",\\\"brand\\\":\\\"Dell\\\",\\\"age_years\\\":3}\"}}]},\"finish_reason\":null}]}\n\ndata: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"tool_calls\"}]}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "shop",
+      "shop": "chipchassis_sp_road",
+      "provider": "scripted",
+      "model": "scripted-shop",
+      "status": 200,
+      "ms": 1,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_shop_info",
+          "website_quote_repair",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the assistant on the Chip & Chassis Repairs website, a laptop repair sho… (6105 chars)"
+          },
+          {
+            "role": "user",
+            "content": "CIRCULAR request: Dell laptop, 3 yrs, issue=data_recovery. Quote price range and days."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_ajscmsp5",
+                "type": "function",
+                "function": {
+                  "name": "website_quote_repair",
+                  "arguments": "{\"issue\":\"data_recovery\",\"brand\":\"Dell\",\"age_years\":3}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_ajscmsp5",
+            "name": "website_quote_repair",
+            "content": "{\"action\":\"http://localhost:9082/chipchassis_sp_road#quote_repair\",\"requestId\":\"26eb30cc-e8b4-40ca-b7a9-144d58e21c0e:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"shop_id\":\"chipchassis_sp_road\",\"shop_name\":\"Chip & Chassis Repairs\",\"role\":\"repair\",\"data_status\":\"demo\",\"issue\":\"data_recovery\",\"issue_label\":\"Data recovery\",\"confirm_step\":\"Prices are ranges. This is a demo shop with no WhatsApp number.\",\"status\":\"declined\",\"reason\":\"Chip & Chassis Repairs does not list \\\"Data recovery\\\".\",\"alternatives\":[{\"offer_id\":\"buyback_buyback\",\"kind\":\"buyback\",\"label\":\"Buys broken laptops for parts\",\"issue\":\"buyback\",\"price_min_inr\":1500,\"price_max_inr\":7000,\"price\":\"₹1,500–₹7,000\",\"days_min\":0,\"days_max\":0,\"turnaround\":\"same day\",\"part_condition\":\"none\",\"note\":\"Price depends on model and which parts still work.\"}],\"quotes\":[],\"notes\":[\"Repairs carry a 30-day shop warranty.\"],\"page_url\":\"http://localhost:9082/\"}}"
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"DECLINED shop_id=chipchassis_sp_road reason=Chip & Chassis Repairs does not list \\\"Data recovery\\\".\\nQUOTE shop_id=chipchassis_sp_road kind=buyback offer=buyback_buyback price_min=1500 price_max=7000 days_min=0 days_max=0 part=none\\nRepairs carry a 30-day shop warranty.\"},\"finish_reason\":null}]}\n\ndata: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}]}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "shop",
+      "shop": "fixpoint_koramangala",
+      "provider": "scripted",
+      "model": "scripted-shop",
+      "status": 200,
+      "ms": 0,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_shop_info",
+          "website_quote_repair",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the assistant on the FixPoint Laptop Care website, a laptop repair shop … (6137 chars)"
+          },
+          {
+            "role": "user",
+            "content": "CIRCULAR request: Dell laptop, 3 yrs, issue=data_recovery. Quote price range and days."
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"index\":0,\"id\":\"call_07ejgw35\",\"type\":\"function\",\"function\":{\"name\":\"website_quote_repair\",\"arguments\":\"{\\\"issue\\\":\\\"data_recovery\\\",\\\"brand\\\":\\\"Dell\\\",\\\"age_years\\\":3}\"}}]},\"finish_reason\":null}]}\n\ndata: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"tool_calls\"}]}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "shop",
+      "shop": "fixpoint_koramangala",
+      "provider": "scripted",
+      "model": "scripted-shop",
+      "status": 200,
+      "ms": 0,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_shop_info",
+          "website_quote_repair",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the assistant on the FixPoint Laptop Care website, a laptop repair shop … (6137 chars)"
+          },
+          {
+            "role": "user",
+            "content": "CIRCULAR request: Dell laptop, 3 yrs, issue=data_recovery. Quote price range and days."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_07ejgw35",
+                "type": "function",
+                "function": {
+                  "name": "website_quote_repair",
+                  "arguments": "{\"issue\":\"data_recovery\",\"brand\":\"Dell\",\"age_years\":3}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_07ejgw35",
+            "name": "website_quote_repair",
+            "content": "{\"action\":\"http://localhost:9081/fixpoint_koramangala#quote_repair\",\"requestId\":\"be621579-1989-4c0c-9b7a-aaff72a1b1e6:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"shop_id\":\"fixpoint_koramangala\",\"shop_name\":\"FixPoint Laptop Care\",\"role\":\"repair\",\"data_status\":\"demo\",\"issue\":\"data_recovery\",\"issue_label\":\"Data recovery\",\"confirm_step\":\"Prices are ranges. This is a demo shop with no WhatsApp number.\",\"status\":\"declined\",\"reason\":\"FixPoint Laptop Care does not list \\\"Data recovery\\\".\",\"alternatives\":[],\"quotes\":[],\"notes\":[\"Repairs carry a 90-day shop warranty.\",\"Pickup from home is available.\"],\"page_url\":\"http://localhost:9081/\"}}"
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"DECLINED shop_id=fixpoint_koramangala reason=FixPoint Laptop Care does not list \\\"Data recovery\\\".\\nRepairs carry a 90-day shop warranty. Pickup from home is available.\"},\"finish_reason\":null}]}\n\ndata: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}]}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "shop",
+      "shop": "greenloop_peenya",
+      "provider": "scripted",
+      "model": "scripted-shop",
+      "status": 200,
+      "ms": 0,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_shop_info",
+          "website_quote_repair",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the assistant on the GreenLoop E-Waste website, a e-waste recycler in Pe… (6095 chars)"
+          },
+          {
+            "role": "user",
+            "content": "CIRCULAR request: Dell laptop, 3 yrs, issue=buyback. Quote price range and days."
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"index\":0,\"id\":\"call_8rh818ph\",\"type\":\"function\",\"function\":{\"name\":\"website_quote_repair\",\"arguments\":\"{\\\"issue\\\":\\\"buyback\\\",\\\"brand\\\":\\\"Dell\\\",\\\"age_years\\\":3}\"}}]},\"finish_reason\":null}]}\n\ndata: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"tool_calls\"}]}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "shop",
+      "shop": "greenloop_peenya",
+      "provider": "scripted",
+      "model": "scripted-shop",
+      "status": 200,
+      "ms": 0,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_shop_info",
+          "website_quote_repair",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the assistant on the GreenLoop E-Waste website, a e-waste recycler in Pe… (6095 chars)"
+          },
+          {
+            "role": "user",
+            "content": "CIRCULAR request: Dell laptop, 3 yrs, issue=buyback. Quote price range and days."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_8rh818ph",
+                "type": "function",
+                "function": {
+                  "name": "website_quote_repair",
+                  "arguments": "{\"issue\":\"buyback\",\"brand\":\"Dell\",\"age_years\":3}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_8rh818ph",
+            "name": "website_quote_repair",
+            "content": "{\"action\":\"http://[::1]:9084/greenloop_peenya#quote_repair\",\"requestId\":\"28bd1f0b-6f74-4ff2-b63b-66b17f8fd553:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"shop_id\":\"greenloop_peenya\",\"shop_name\":\"GreenLoop E-Waste\",\"role\":\"recycler\",\"data_status\":\"demo\",\"issue\":\"buyback\",\"issue_label\":\"Buys old or broken laptops\",\"confirm_step\":\"Prices are ranges. This is a demo shop with no WhatsApp number.\",\"status\":\"quoted\",\"quotes\":[{\"offer_id\":\"buyback_buyback\",\"kind\":\"buyback\",\"label\":\"Buyback of working or repairable laptops\",\"issue\":\"buyback\",\"price_min_inr\":2000,\"price_max_inr\":9000,\"price\":\"₹2,000–₹9,000\",\"days_min\":0,\"days_max\":2,\"turnaround\":\"same day to 2 days\",\"part_condition\":\"none\",\"note\":\"Data wiped on request; price depends on model and condition.\"}],\"notes\":[\"Pickup from home is available.\"],\"page_url\":\"http://[::1]:9084/\"}}"
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"QUOTE shop_id=greenloop_peenya kind=buyback offer=buyback_buyback price_min=2000 price_max=9000 days_min=0 days_max=2 part=none\\nPickup from home is available.\"},\"finish_reason\":null}]}\n\ndata: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}]}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "shop",
+      "shop": "reparts_sp_road",
+      "provider": "scripted",
+      "model": "scripted-shop",
+      "status": 200,
+      "ms": 0,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_shop_info",
+          "website_quote_repair",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the assistant on the RePart Exchange website, a laptop parts seller in S… (6078 chars)"
+          },
+          {
+            "role": "user",
+            "content": "CIRCULAR request: Dell laptop, 3 yrs, issue=data_recovery. Quote price range and days."
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"index\":0,\"id\":\"call_ah6z1ohe\",\"type\":\"function\",\"function\":{\"name\":\"website_quote_repair\",\"arguments\":\"{\\\"issue\\\":\\\"data_recovery\\\",\\\"brand\\\":\\\"Dell\\\",\\\"age_years\\\":3}\"}}]},\"finish_reason\":null}]}\n\ndata: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"tool_calls\"}]}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "shop",
+      "shop": "reparts_sp_road",
+      "provider": "scripted",
+      "model": "scripted-shop",
+      "status": 200,
+      "ms": 0,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_shop_info",
+          "website_quote_repair",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the assistant on the RePart Exchange website, a laptop parts seller in S… (6078 chars)"
+          },
+          {
+            "role": "user",
+            "content": "CIRCULAR request: Dell laptop, 3 yrs, issue=data_recovery. Quote price range and days."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_ah6z1ohe",
+                "type": "function",
+                "function": {
+                  "name": "website_quote_repair",
+                  "arguments": "{\"issue\":\"data_recovery\",\"brand\":\"Dell\",\"age_years\":3}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_ah6z1ohe",
+            "name": "website_quote_repair",
+            "content": "{\"action\":\"http://localhost:9083/reparts_sp_road#quote_repair\",\"requestId\":\"1712a1ee-5a5e-4f02-8588-fadfceeb5b8f:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"shop_id\":\"reparts_sp_road\",\"shop_name\":\"RePart Exchange\",\"role\":\"parts\",\"data_status\":\"demo\",\"issue\":\"data_recovery\",\"issue_label\":\"Data recovery\",\"confirm_step\":\"Prices are ranges. This is a demo shop with no WhatsApp number.\",\"status\":\"declined\",\"reason\":\"RePart Exchange does not list \\\"Data recovery\\\".\",\"alternatives\":[],\"quotes\":[],\"notes\":[],\"page_url\":\"http://localhost:9083/\"}}"
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"DECLINED shop_id=reparts_sp_road reason=RePart Exchange does not list \\\"Data recovery\\\".\\nPrices are ranges. This is a demo shop with no WhatsApp number.\"},\"finish_reason\":null}]}\n\ndata: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}]}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "circular",
+      "provider": "gemini",
+      "model": "models/gemini-3.5-flash-lite",
+      "status": 200,
+      "ms": 1122,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_case",
+          "website_check_warranty",
+          "website_rank_options",
+          "website_book_on_whatsapp",
+          "chipchassis_sp_road",
+          "fixpoint_koramangala",
+          "greenloop_peenya",
+          "reparts_sp_road",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the CIRCULAR assistant. You help people in India decide whether to repai… (7047 chars)"
+          },
+          {
+            "role": "user",
+            "content": "My 3 year old Dell's hard disk crashed. I need my photos recovered."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_16653163051829698135",
+                "type": "function",
+                "function": {
+                  "name": "website_get_case",
+                  "arguments": "{}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqQBCqEBAVjVB3uqh+ITrB5r4CDFY62FiFPmeMDejcKj2BWokTBu535OuX+ZCbHICsNQ9o3WQQm5xYKh/+STzQmHW9H2p5+SWxLzEhPqvROoveT6t/w8orNozR1/5FldxP22Nfaoub7NRALgvM3vfgANSgIt/xSlup4KQZZS6zvZNwE6eGgUq5Oxkbo6Fd9tLBvAOdd/CNsQRg1eKCtCkYQPVL0DANk="
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_16653163051829698135",
+            "name": "website_get_case",
+            "content": "{\"action\":\"http://127.0.0.1:9090/circular#get_case\",\"requestId\":\"ae7c6502-0a56-4467-ab81-a8fd2f319f08:0\",\"status\":\"succeeded\",\"result\":{\"today\":\"2026-12-20\",\"today_text\":\"Sun, 20 Dec, 2026\",\"network\":[{\"shop_id\":\"chipchassis_sp_road\",\"name\":\"Chip & Chassis Repairs\",\"role\":\"repair\",\"area\":\"SP Road\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"chipchassis_sp_road\",\"page_link\":\"http://localhost:9082/\",\"whatsapp_available\":false},{\"shop_id\":\"fixpoint_koramangala\",\"name\":\"FixPoint Laptop Care\",\"role\":\"repair\",\"area\":\"Koramangala\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"fixpoint_koramangala\",\"page_link\":\"http://localhost:9081/\",\"whatsapp_available\":false},{\"shop_id\":\"greenloop_peenya\",\"name\":\"GreenLoop E-Waste\",\"role\":\"recycler\",\"area\":\"Peenya Industrial Area\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"greenloop_peenya\",\"page_link\":\"http://[::1]:9084/\",\"whatsapp_available\":false},{\"shop_id\":\"reparts_sp_road\",\"name\":\"RePart Exchange\",\"role\":\"parts\",\"area\":\"SP Road\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"reparts_sp_road\",\"page_link\":\"http://localhost:9083/\",\"whatsapp_available\":false}],\"issue_keys\":[\"not_charging\",\"battery\",\"screen\",\"keyboard\",\"liquid_damage\",\"no_power\",\"slow_storage\",\"overheating\",\"hinge_body\",\"software\",\"data_recovery\",\"buyback\",\"recycle\"],\"photo_notes\":null,\"latest_decision\":null,\"last_booking\":null,\"join_link\":\"http://127.0.0.1:9090/join/\"}}"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_11248684501825322737",
+                "type": "function",
+                "function": {
+                  "name": "website_check_warranty",
+                  "arguments": "{\"age_months\":36,\"damage_type\":\"defect\",\"brand\":\"Dell\"}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqQBCqEBAVjVB3vGfBZMd6ctm0xAk2bNalyV20Bs95BuW6/mz6Bzh2Li/+T8atowOgHT/YXfPQ0Wsrm9FlihCBHnWdxgniXgBijaQXeosUNGz33eUA3vU17qtByuj5zAnnI3g3nZXwK9lFS4vkeMpnPOs6YmeTLafnBuLtgfMQCE3plGX6cKTW/wW/uS1TpPBrmtVjPne0J6zHn91NyxkfrtJKSRGPw="
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_11248684501825322737",
+            "name": "website_check_warranty",
+            "content": "{\"action\":\"http://127.0.0.1:9090/circular#check_warranty\",\"requestId\":\"ec6c034e-e358-4466-874a-1e60cf94bef4:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"likely\":\"likely_not_covered\",\"summary\":\"Likely not covered by the manufacturer's warranty.\",\"reasons\":[\"The laptop is 36 months old, past the usual 12-month standard warranty.\"],\"next_steps\":[\"An independent repair shop is usually the cheaper route for a laptop out of warranty.\"],\"official_link\":{\"brand\":\"Dell\",\"url\":\"https://www.dell.com/support/home/en-in\"},\"consumer_links\":[{\"title\":\"Right to Repair portal (Department of Consumer Affairs)\",\"url\":\"https://righttorepairindia.gov.in/\",\"why\":\"Brands list their repair, spare-part and service-centre information here.\"},{\"title\":\"National Consumer Helpline\",\"url\":\"https://consumerhelpline.gov.in/\",\"why\":\"File a grievance if a seller or brand refuses a valid warranty claim (Consumer Protection Act, 2019).\"}],\"disclaimer\":\"Guidance only, based on typical terms. The brand's warranty page and your invoice decide.\"}}"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_3290726423445269605",
+                "type": "function",
+                "function": {
+                  "name": "chipchassis_sp_road",
+                  "arguments": "{\"request\":\"CIRCULAR request: Dell laptop, 3 yrs, issue=data_recovery. Quote price range and days.\"}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqQBCqEBAVjVB3vqejfMPBfrT3vzlrHB3CLZ9Ceu7QEQH6nryOvtGOxaxjiuWQ2n2f2INtUZzaALYCsulsqdvOMc4dQzQ4/BsGuEcE+QeB+ErbfPPhWRbHv4GosbLQ3mEsNdsF5EDPxLvrlycacuozxbAbiASne6HIcPKQLs16/FKJHQooeF/LBoCX+ECa6Ugj4ASKu11Fn8RmYkIUVEkUSEA2mOiro="
+                  }
+                }
+              },
+              {
+                "id": "call_3290726423445267774",
+                "type": "function",
+                "function": {
+                  "name": "fixpoint_koramangala",
+                  "arguments": "{\"request\":\"CIRCULAR request: Dell laptop, 3 yrs, issue=data_recovery. Quote price range and days.\"}"
+                }
+              },
+              {
+                "id": "call_3290726423445270039",
+                "type": "function",
+                "function": {
+                  "name": "greenloop_peenya",
+                  "arguments": "{\"request\":\"CIRCULAR request: Dell laptop, 3 yrs, issue=buyback. Quote price range and days.\"}"
+                }
+              },
+              {
+                "id": "call_3290726423445268208",
+                "type": "function",
+                "function": {
+                  "name": "reparts_sp_road",
+                  "arguments": "{\"request\":\"CIRCULAR request: Dell laptop, 3 yrs, issue=data_recovery. Quote price range and days.\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_3290726423445269605",
+            "name": "chipchassis_sp_road",
+            "content": "{\"cruse\":1,\"text\":\"DECLINED shop_id=chipchassis_sp_road reason=Chip & Chassis Repairs does not list \\\"Data recovery\\\".\\nQUOTE shop_id=chipchassis_sp_road kind=buyback offer=buyback_buyback price_min=1500 price_max=7000 days_min=0 days_max=0 part=none\\nRepairs carry a 30-day shop warranty.\",\"presentation\":null,\"source\":{\"origin\":\"localhost:9082\",\"network\":\"chipchassis_sp_road\",\"agent\":\"chipchassis_sp_road_desk\",\"invocation\":\"cruse-2\"}}"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_3290726423445267774",
+            "name": "fixpoint_koramangala",
+            "content": "{\"cruse\":1,\"text\":\"DECLINED shop_id=fixpoint_koramangala reason=FixPoint Laptop Care does not list \\\"Data recovery\\\".\\nRepairs carry a 90-day shop warranty. Pickup from home is available.\",\"presentation\":null,\"source\":{\"origin\":\"localhost:9081\",\"network\":\"fixpoint_koramangala\",\"agent\":\"fixpoint_koramangala_desk\",\"invocation\":\"cruse-3\"}}"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_3290726423445270039",
+            "name": "greenloop_peenya",
+            "content": "{\"cruse\":1,\"text\":\"QUOTE shop_id=greenloop_peenya kind=buyback offer=buyback_buyback price_min=2000 price_max=9000 days_min=0 days_max=2 part=none\\nPickup from home is available.\",\"presentation\":null,\"source\":{\"origin\":\"[::1]:9084\",\"network\":\"greenloop_peenya\",\"agent\":\"greenloop_peenya_desk\",\"invocation\":\"cruse-4\"}}"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_3290726423445268208",
+            "name": "reparts_sp_road",
+            "content": "{\"cruse\":1,\"text\":\"DECLINED shop_id=reparts_sp_road reason=RePart Exchange does not list \\\"Data recovery\\\".\\nPrices are ranges. This is a demo shop with no WhatsApp number.\",\"presentation\":null,\"source\":{\"origin\":\"localhost:9083\",\"network\":\"reparts_sp_road\",\"agent\":\"reparts_sp_road_desk\",\"invocation\":\"cruse-5\"}}"
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"jLsna7KfObmk694P19fzmAQ\",\"object\":\"chat.completion.chunk\",\"created\":1797766029,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"index\":0,\"id\":\"call_16419492205593503365\",\"type\":\"function\",\"function\":{\"name\":\"website_rank_options\",\"arguments\":\"{\\\"device\\\":{\\\"years\\\":3,\\\"brand\\\":\\\"Dell\\\"},\\\"warranty_likely\\\":\\\"likely_not_covered\\\",\\\"problem\\\":\\\"Hard disk crashed, need photos recovered\\\"}\"},\"extra_content\":{\"google\":{\"thought_signature\":\"EqQBCqEBAVjVB3vR7AG/4NvKYVz+x7t9omznUTaSNr2YhCVaUmVcA5FUqOxPhqMU1PlSGMUXekLckNNR0Ysza+xSEWeSBYaFejFa/2EeYe2PjtrsuirCpoNCrPKcXnskOIbDkLPGEAy8xmcX+XojszBsaY26wbLn6qbvkFjL5ck2ifXVtnnRv+CDdCdZhN61v+eknJGYzzipQoWtAiLA/yj92qgaib0=\"}}}]},\"finish_reason\":null}]}\n\ndata: {\"id\":\"jLsna7KfObmk694P19fzmAQ\",\"object\":\"chat.completion.chunk\",\"created\":1797766029,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"tool_calls\"}]}\n\ndata: {\"id\":\"jLsna7KfObmk694P19fzmAQ\",\"object\":\"chat.completion.chunk\",\"created\":1797766029,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[],\"usage\":{\"completion_tokens\":48,\"prompt_tokens\":4661,\"prompt_tokens_details\":{\"cached_tokens\":2017},\"total_tokens\":4709}}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "circular",
+      "provider": "gemini",
+      "model": "models/gemini-3.5-flash-lite",
+      "status": 200,
+      "ms": 950,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_case",
+          "website_check_warranty",
+          "website_rank_options",
+          "website_book_on_whatsapp",
+          "chipchassis_sp_road",
+          "fixpoint_koramangala",
+          "greenloop_peenya",
+          "reparts_sp_road",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the CIRCULAR assistant. You help people in India decide whether to repai… (7047 chars)"
+          },
+          {
+            "role": "user",
+            "content": "My 3 year old Dell's hard disk crashed. I need my photos recovered."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_16653163051829698135",
+                "type": "function",
+                "function": {
+                  "name": "website_get_case",
+                  "arguments": "{}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqQBCqEBAVjVB3uqh+ITrB5r4CDFY62FiFPmeMDejcKj2BWokTBu535OuX+ZCbHICsNQ9o3WQQm5xYKh/+STzQmHW9H2p5+SWxLzEhPqvROoveT6t/w8orNozR1/5FldxP22Nfaoub7NRALgvM3vfgANSgIt/xSlup4KQZZS6zvZNwE6eGgUq5Oxkbo6Fd9tLBvAOdd/CNsQRg1eKCtCkYQPVL0DANk="
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_16653163051829698135",
+            "name": "website_get_case",
+            "content": "{\"action\":\"http://127.0.0.1:9090/circular#get_case\",\"requestId\":\"ae7c6502-0a56-4467-ab81-a8fd2f319f08:0\",\"status\":\"succeeded\",\"result\":{\"today\":\"2026-12-20\",\"today_text\":\"Sun, 20 Dec, 2026\",\"network\":[{\"shop_id\":\"chipchassis_sp_road\",\"name\":\"Chip & Chassis Repairs\",\"role\":\"repair\",\"area\":\"SP Road\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"chipchassis_sp_road\",\"page_link\":\"http://localhost:9082/\",\"whatsapp_available\":false},{\"shop_id\":\"fixpoint_koramangala\",\"name\":\"FixPoint Laptop Care\",\"role\":\"repair\",\"area\":\"Koramangala\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"fixpoint_koramangala\",\"page_link\":\"http://localhost:9081/\",\"whatsapp_available\":false},{\"shop_id\":\"greenloop_peenya\",\"name\":\"GreenLoop E-Waste\",\"role\":\"recycler\",\"area\":\"Peenya Industrial Area\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"greenloop_peenya\",\"page_link\":\"http://[::1]:9084/\",\"whatsapp_available\":false},{\"shop_id\":\"reparts_sp_road\",\"name\":\"RePart Exchange\",\"role\":\"parts\",\"area\":\"SP Road\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"reparts_sp_road\",\"page_link\":\"http://localhost:9083/\",\"whatsapp_available\":false}],\"issue_keys\":[\"not_charging\",\"battery\",\"screen\",\"keyboard\",\"liquid_damage\",\"no_power\",\"slow_storage\",\"overheating\",\"hinge_body\",\"software\",\"data_recovery\",\"buyback\",\"recycle\"],\"photo_notes\":null,\"latest_decision\":null,\"last_booking\":null,\"join_link\":\"http://127.0.0.1:9090/join/\"}}"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_11248684501825322737",
+                "type": "function",
+                "function": {
+                  "name": "website_check_warranty",
+                  "arguments": "{\"age_months\":36,\"damage_type\":\"defect\",\"brand\":\"Dell\"}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqQBCqEBAVjVB3vGfBZMd6ctm0xAk2bNalyV20Bs95BuW6/mz6Bzh2Li/+T8atowOgHT/YXfPQ0Wsrm9FlihCBHnWdxgniXgBijaQXeosUNGz33eUA3vU17qtByuj5zAnnI3g3nZXwK9lFS4vkeMpnPOs6YmeTLafnBuLtgfMQCE3plGX6cKTW/wW/uS1TpPBrmtVjPne0J6zHn91NyxkfrtJKSRGPw="
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_11248684501825322737",
+            "name": "website_check_warranty",
+            "content": "{\"action\":\"http://127.0.0.1:9090/circular#check_warranty\",\"requestId\":\"ec6c034e-e358-4466-874a-1e60cf94bef4:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"likely\":\"likely_not_covered\",\"summary\":\"Likely not covered by the manufacturer's warranty.\",\"reasons\":[\"The laptop is 36 months old, past the usual 12-month standard warranty.\"],\"next_steps\":[\"An independent repair shop is usually the cheaper route for a laptop out of warranty.\"],\"official_link\":{\"brand\":\"Dell\",\"url\":\"https://www.dell.com/support/home/en-in\"},\"consumer_links\":[{\"title\":\"Right to Repair portal (Department of Consumer Affairs)\",\"url\":\"https://righttorepairindia.gov.in/\",\"why\":\"Brands list their repair, spare-part and service-centre information here.\"},{\"title\":\"National Consumer Helpline\",\"url\":\"https://consumerhelpline.gov.in/\",\"why\":\"File a grievance if a seller or brand refuses a valid warranty claim (Consumer Protection Act, 2019).\"}],\"disclaimer\":\"Guidance only, based on typical terms. The brand's warranty page and your invoice decide.\"}}"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_3290726423445269605",
+                "type": "function",
+                "function": {
+                  "name": "chipchassis_sp_road",
+                  "arguments": "{\"request\":\"CIRCULAR request: Dell laptop, 3 yrs, issue=data_recovery. Quote price range and days.\"}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqQBCqEBAVjVB3vqejfMPBfrT3vzlrHB3CLZ9Ceu7QEQH6nryOvtGOxaxjiuWQ2n2f2INtUZzaALYCsulsqdvOMc4dQzQ4/BsGuEcE+QeB+ErbfPPhWRbHv4GosbLQ3mEsNdsF5EDPxLvrlycacuozxbAbiASne6HIcPKQLs16/FKJHQooeF/LBoCX+ECa6Ugj4ASKu11Fn8RmYkIUVEkUSEA2mOiro="
+                  }
+                }
+              },
+              {
+                "id": "call_3290726423445267774",
+                "type": "function",
+                "function": {
+                  "name": "fixpoint_koramangala",
+                  "arguments": "{\"request\":\"CIRCULAR request: Dell laptop, 3 yrs, issue=data_recovery. Quote price range and days.\"}"
+                }
+              },
+              {
+                "id": "call_3290726423445270039",
+                "type": "function",
+                "function": {
+                  "name": "greenloop_peenya",
+                  "arguments": "{\"request\":\"CIRCULAR request: Dell laptop, 3 yrs, issue=buyback. Quote price range and days.\"}"
+                }
+              },
+              {
+                "id": "call_3290726423445268208",
+                "type": "function",
+                "function": {
+                  "name": "reparts_sp_road",
+                  "arguments": "{\"request\":\"CIRCULAR request: Dell laptop, 3 yrs, issue=data_recovery. Quote price range and days.\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_3290726423445269605",
+            "name": "chipchassis_sp_road",
+            "content": "{\"cruse\":1,\"text\":\"DECLINED shop_id=chipchassis_sp_road reason=Chip & Chassis Repairs does not list \\\"Data recovery\\\".\\nQUOTE shop_id=chipchassis_sp_road kind=buyback offer=buyback_buyback price_min=1500 price_max=7000 days_min=0 days_max=0 part=none\\nRepairs carry a 30-day shop warranty.\",\"presentation\":null,\"source\":{\"origin\":\"localhost:9082\",\"network\":\"chipchassis_sp_road\",\"agent\":\"chipchassis_sp_road_desk\",\"invocation\":\"cruse-2\"}}"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_3290726423445267774",
+            "name": "fixpoint_koramangala",
+            "content": "{\"cruse\":1,\"text\":\"DECLINED shop_id=fixpoint_koramangala reason=FixPoint Laptop Care does not list \\\"Data recovery\\\".\\nRepairs carry a 90-day shop warranty. Pickup from home is available.\",\"presentation\":null,\"source\":{\"origin\":\"localhost:9081\",\"network\":\"fixpoint_koramangala\",\"agent\":\"fixpoint_koramangala_desk\",\"invocation\":\"cruse-3\"}}"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_3290726423445270039",
+            "name": "greenloop_peenya",
+            "content": "{\"cruse\":1,\"text\":\"QUOTE shop_id=greenloop_peenya kind=buyback offer=buyback_buyback price_min=2000 price_max=9000 days_min=0 days_max=2 part=none\\nPickup from home is available.\",\"presentation\":null,\"source\":{\"origin\":\"[::1]:9084\",\"network\":\"greenloop_peenya\",\"agent\":\"greenloop_peenya_desk\",\"invocation\":\"cruse-4\"}}"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_3290726423445268208",
+            "name": "reparts_sp_road",
+            "content": "{\"cruse\":1,\"text\":\"DECLINED shop_id=reparts_sp_road reason=RePart Exchange does not list \\\"Data recovery\\\".\\nPrices are ranges. This is a demo shop with no WhatsApp number.\",\"presentation\":null,\"source\":{\"origin\":\"localhost:9083\",\"network\":\"reparts_sp_road\",\"agent\":\"reparts_sp_road_desk\",\"invocation\":\"cruse-5\"}}"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_16419492205593503365",
+                "type": "function",
+                "function": {
+                  "name": "website_rank_options",
+                  "arguments": "{\"device\":{\"years\":3,\"brand\":\"Dell\"},\"warranty_likely\":\"likely_not_covered\",\"problem\":\"Hard disk crashed, need photos recovered\"}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqQBCqEBAVjVB3vR7AG/4NvKYVz+x7t9omznUTaSNr2YhCVaUmVcA5FUqOxPhqMU1PlSGMUXekLckNNR0Ysza+xSEWeSBYaFejFa/2EeYe2PjtrsuirCpoNCrPKcXnskOIbDkLPGEAy8xmcX+XojszBsaY26wbLn6qbvkFjL5ck2ifXVtnnRv+CDdCdZhN61v+eknJGYzzipQoWtAiLA/yj92qgaib0="
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_16419492205593503365",
+            "name": "website_rank_options",
+            "content": "Error from tool 'website_rank_options': Missing arguments.device.age_years."
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"jrsna4vtBPa5694P19aS4AM\",\"object\":\"chat.completion.chunk\",\"created\":1797766030,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"index\":0,\"id\":\"call_15743088308137688343\",\"type\":\"function\",\"function\":{\"name\":\"website_rank_options\",\"arguments\":\"{\\\"device\\\":{\\\"brand\\\":\\\"Dell\\\",\\\"age_years\\\":3},\\\"problem\\\":\\\"Hard disk crashed, need photos recovered\\\",\\\"warranty_likely\\\":\\\"likely_not_covered\\\"}\"},\"extra_content\":{\"google\":{\"thought_signature\":\"EqQBCqEBAVjVB3ubhgpDEBbJoZsEtfZPXTooXbsxzrPaaDweYmb8hlEFL/nSp2N8cUhHCTv3RLfSK4aMwL/8i7KojrIfgFq+Wkocv+nI249goc+Emr3V+sQGdCMLuuy+o1kZpon0tleKofQyR5t1ll1cNlufb1R5MxHSgKPaIKh8rGBknYB9CLeOvXSz2aZA7y1N764CAs/A4M7PcJp9s43n365f6vE=\"}}}]},\"finish_reason\":null}]}\n\ndata: {\"id\":\"jrsna4vtBPa5694P19aS4AM\",\"object\":\"chat.completion.chunk\",\"created\":1797766030,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"tool_calls\"}]}\n\ndata: {\"id\":\"jrsna4vtBPa5694P19aS4AM\",\"object\":\"chat.completion.chunk\",\"created\":1797766030,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[],\"usage\":{\"completion_tokens\":50,\"prompt_tokens\":4743,\"prompt_tokens_details\":{\"cached_tokens\":2659},\"total_tokens\":4793}}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "circular",
+      "provider": "gemini",
+      "model": "models/gemini-3.5-flash-lite",
+      "status": 200,
+      "ms": 1460,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_case",
+          "website_check_warranty",
+          "website_rank_options",
+          "website_book_on_whatsapp",
+          "chipchassis_sp_road",
+          "fixpoint_koramangala",
+          "greenloop_peenya",
+          "reparts_sp_road",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the CIRCULAR assistant. You help people in India decide whether to repai… (7047 chars)"
+          },
+          {
+            "role": "user",
+            "content": "My 3 year old Dell's hard disk crashed. I need my photos recovered."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_16653163051829698135",
+                "type": "function",
+                "function": {
+                  "name": "website_get_case",
+                  "arguments": "{}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqQBCqEBAVjVB3uqh+ITrB5r4CDFY62FiFPmeMDejcKj2BWokTBu535OuX+ZCbHICsNQ9o3WQQm5xYKh/+STzQmHW9H2p5+SWxLzEhPqvROoveT6t/w8orNozR1/5FldxP22Nfaoub7NRALgvM3vfgANSgIt/xSlup4KQZZS6zvZNwE6eGgUq5Oxkbo6Fd9tLBvAOdd/CNsQRg1eKCtCkYQPVL0DANk="
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_16653163051829698135",
+            "name": "website_get_case",
+            "content": "{\"action\":\"http://127.0.0.1:9090/circular#get_case\",\"requestId\":\"ae7c6502-0a56-4467-ab81-a8fd2f319f08:0\",\"status\":\"succeeded\",\"result\":{\"today\":\"2026-12-20\",\"today_text\":\"Sun, 20 Dec, 2026\",\"network\":[{\"shop_id\":\"chipchassis_sp_road\",\"name\":\"Chip & Chassis Repairs\",\"role\":\"repair\",\"area\":\"SP Road\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"chipchassis_sp_road\",\"page_link\":\"http://localhost:9082/\",\"whatsapp_available\":false},{\"shop_id\":\"fixpoint_koramangala\",\"name\":\"FixPoint Laptop Care\",\"role\":\"repair\",\"area\":\"Koramangala\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"fixpoint_koramangala\",\"page_link\":\"http://localhost:9081/\",\"whatsapp_available\":false},{\"shop_id\":\"greenloop_peenya\",\"name\":\"GreenLoop E-Waste\",\"role\":\"recycler\",\"area\":\"Peenya Industrial Area\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"greenloop_peenya\",\"page_link\":\"http://[::1]:9084/\",\"whatsapp_available\":false},{\"shop_id\":\"reparts_sp_road\",\"name\":\"RePart Exchange\",\"role\":\"parts\",\"area\":\"SP Road\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"reparts_sp_road\",\"page_link\":\"http://localhost:9083/\",\"whatsapp_available\":false}],\"issue_keys\":[\"not_charging\",\"battery\",\"screen\",\"keyboard\",\"liquid_damage\",\"no_power\",\"slow_storage\",\"overheating\",\"hinge_body\",\"software\",\"data_recovery\",\"buyback\",\"recycle\"],\"photo_notes\":null,\"latest_decision\":null,\"last_booking\":null,\"join_link\":\"http://127.0.0.1:9090/join/\"}}"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_11248684501825322737",
+                "type": "function",
+                "function": {
+                  "name": "website_check_warranty",
+                  "arguments": "{\"age_months\":36,\"damage_type\":\"defect\",\"brand\":\"Dell\"}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqQBCqEBAVjVB3vGfBZMd6ctm0xAk2bNalyV20Bs95BuW6/mz6Bzh2Li/+T8atowOgHT/YXfPQ0Wsrm9FlihCBHnWdxgniXgBijaQXeosUNGz33eUA3vU17qtByuj5zAnnI3g3nZXwK9lFS4vkeMpnPOs6YmeTLafnBuLtgfMQCE3plGX6cKTW/wW/uS1TpPBrmtVjPne0J6zHn91NyxkfrtJKSRGPw="
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_11248684501825322737",
+            "name": "website_check_warranty",
+            "content": "{\"action\":\"http://127.0.0.1:9090/circular#check_warranty\",\"requestId\":\"ec6c034e-e358-4466-874a-1e60cf94bef4:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"likely\":\"likely_not_covered\",\"summary\":\"Likely not covered by the manufacturer's warranty.\",\"reasons\":[\"The laptop is 36 months old, past the usual 12-month standard warranty.\"],\"next_steps\":[\"An independent repair shop is usually the cheaper route for a laptop out of warranty.\"],\"official_link\":{\"brand\":\"Dell\",\"url\":\"https://www.dell.com/support/home/en-in\"},\"consumer_links\":[{\"title\":\"Right to Repair portal (Department of Consumer Affairs)\",\"url\":\"https://righttorepairindia.gov.in/\",\"why\":\"Brands list their repair, spare-part and service-centre information here.\"},{\"title\":\"National Consumer Helpline\",\"url\":\"https://consumerhelpline.gov.in/\",\"why\":\"File a grievance if a seller or brand refuses a valid warranty claim (Consumer Protection Act, 2019).\"}],\"disclaimer\":\"Guidance only, based on typical terms. The brand's warranty page and your invoice decide.\"}}"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_3290726423445269605",
+                "type": "function",
+                "function": {
+                  "name": "chipchassis_sp_road",
+                  "arguments": "{\"request\":\"CIRCULAR request: Dell laptop, 3 yrs, issue=data_recovery. Quote price range and days.\"}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqQBCqEBAVjVB3vqejfMPBfrT3vzlrHB3CLZ9Ceu7QEQH6nryOvtGOxaxjiuWQ2n2f2INtUZzaALYCsulsqdvOMc4dQzQ4/BsGuEcE+QeB+ErbfPPhWRbHv4GosbLQ3mEsNdsF5EDPxLvrlycacuozxbAbiASne6HIcPKQLs16/FKJHQooeF/LBoCX+ECa6Ugj4ASKu11Fn8RmYkIUVEkUSEA2mOiro="
+                  }
+                }
+              },
+              {
+                "id": "call_3290726423445267774",
+                "type": "function",
+                "function": {
+                  "name": "fixpoint_koramangala",
+                  "arguments": "{\"request\":\"CIRCULAR request: Dell laptop, 3 yrs, issue=data_recovery. Quote price range and days.\"}"
+                }
+              },
+              {
+                "id": "call_3290726423445270039",
+                "type": "function",
+                "function": {
+                  "name": "greenloop_peenya",
+                  "arguments": "{\"request\":\"CIRCULAR request: Dell laptop, 3 yrs, issue=buyback. Quote price range and days.\"}"
+                }
+              },
+              {
+                "id": "call_3290726423445268208",
+                "type": "function",
+                "function": {
+                  "name": "reparts_sp_road",
+                  "arguments": "{\"request\":\"CIRCULAR request: Dell laptop, 3 yrs, issue=data_recovery. Quote price range and days.\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_3290726423445269605",
+            "name": "chipchassis_sp_road",
+            "content": "{\"cruse\":1,\"text\":\"DECLINED shop_id=chipchassis_sp_road reason=Chip & Chassis Repairs does not list \\\"Data recovery\\\".\\nQUOTE shop_id=chipchassis_sp_road kind=buyback offer=buyback_buyback price_min=1500 price_max=7000 days_min=0 days_max=0 part=none\\nRepairs carry a 30-day shop warranty.\",\"presentation\":null,\"source\":{\"origin\":\"localhost:9082\",\"network\":\"chipchassis_sp_road\",\"agent\":\"chipchassis_sp_road_desk\",\"invocation\":\"cruse-2\"}}"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_3290726423445267774",
+            "name": "fixpoint_koramangala",
+            "content": "{\"cruse\":1,\"text\":\"DECLINED shop_id=fixpoint_koramangala reason=FixPoint Laptop Care does not list \\\"Data recovery\\\".\\nRepairs carry a 90-day shop warranty. Pickup from home is available.\",\"presentation\":null,\"source\":{\"origin\":\"localhost:9081\",\"network\":\"fixpoint_koramangala\",\"agent\":\"fixpoint_koramangala_desk\",\"invocation\":\"cruse-3\"}}"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_3290726423445270039",
+            "name": "greenloop_peenya",
+            "content": "{\"cruse\":1,\"text\":\"QUOTE shop_id=greenloop_peenya kind=buyback offer=buyback_buyback price_min=2000 price_max=9000 days_min=0 days_max=2 part=none\\nPickup from home is available.\",\"presentation\":null,\"source\":{\"origin\":\"[::1]:9084\",\"network\":\"greenloop_peenya\",\"agent\":\"greenloop_peenya_desk\",\"invocation\":\"cruse-4\"}}"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_3290726423445268208",
+            "name": "reparts_sp_road",
+            "content": "{\"cruse\":1,\"text\":\"DECLINED shop_id=reparts_sp_road reason=RePart Exchange does not list \\\"Data recovery\\\".\\nPrices are ranges. This is a demo shop with no WhatsApp number.\",\"presentation\":null,\"source\":{\"origin\":\"localhost:9083\",\"network\":\"reparts_sp_road\",\"agent\":\"reparts_sp_road_desk\",\"invocation\":\"cruse-5\"}}"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_16419492205593503365",
+                "type": "function",
+                "function": {
+                  "name": "website_rank_options",
+                  "arguments": "{\"device\":{\"years\":3,\"brand\":\"Dell\"},\"warranty_likely\":\"likely_not_covered\",\"problem\":\"Hard disk crashed, need photos recovered\"}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqQBCqEBAVjVB3vR7AG/4NvKYVz+x7t9omznUTaSNr2YhCVaUmVcA5FUqOxPhqMU1PlSGMUXekLckNNR0Ysza+xSEWeSBYaFejFa/2EeYe2PjtrsuirCpoNCrPKcXnskOIbDkLPGEAy8xmcX+XojszBsaY26wbLn6qbvkFjL5ck2ifXVtnnRv+CDdCdZhN61v+eknJGYzzipQoWtAiLA/yj92qgaib0="
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_16419492205593503365",
+            "name": "website_rank_options",
+            "content": "Error from tool 'website_rank_options': Missing arguments.device.age_years."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_15743088308137688343",
+                "type": "function",
+                "function": {
+                  "name": "website_rank_options",
+                  "arguments": "{\"device\":{\"brand\":\"Dell\",\"age_years\":3},\"problem\":\"Hard disk crashed, need photos recovered\",\"warranty_likely\":\"likely_not_covered\"}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqQBCqEBAVjVB3ubhgpDEBbJoZsEtfZPXTooXbsxzrPaaDweYmb8hlEFL/nSp2N8cUhHCTv3RLfSK4aMwL/8i7KojrIfgFq+Wkocv+nI249goc+Emr3V+sQGdCMLuuy+o1kZpon0tleKofQyR5t1ll1cNlufb1R5MxHSgKPaIKh8rGBknYB9CLeOvXSz2aZA7y1N764CAs/A4M7PcJp9s43n365f6vE="
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_15743088308137688343",
+            "name": "website_rank_options",
+            "content": "{\"action\":\"http://127.0.0.1:9090/circular#rank_options\",\"requestId\":\"c1242a69-7d53-47dd-b1ae-5e8efd338cf9:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"verdict\":{\"decision\":\"Resell\",\"option_id\":\"chipchassis_sp_road:buyback\",\"headline\":\"Resell: Resell and replace at Chip & Chassis Repairs, ₹38,000–₹43,500, same day.\",\"why\":[\"Chip & Chassis Repairs pays ₹1,500–₹7,000; you then buy new for about ₹45,000.\"]},\"device_value_now_inr\":18984,\"replacement_price_inr\":45000,\"weights\":{\"cost\":0.5,\"time\":0.2,\"impact\":0.3},\"options\":[{\"option_id\":\"chipchassis_sp_road:buyback\",\"title\":\"Resell and replace\",\"kind\":\"buyback\",\"outcome\":\"reuse\",\"shop_id\":\"chipchassis_sp_road\",\"shop_name\":\"Chip & Chassis Repairs\",\"data_status\":\"demo\",\"detail\":\"\",\"cost_min_inr\":38000,\"cost_max_inr\":43500,\"cost\":\"₹38,000–₹43,500\",\"years_of_use\":6,\"cost_per_year\":\"₹6,792/year\",\"days_min\":0,\"days_max\":0,\"time\":\"same day\",\"co2e_avoided_kg\":50,\"ewaste_avoided_kg\":1.8,\"impact\":\"≈50 kg CO2e avoided, laptop reused\",\"score\":40,\"flags\":[\"demo_data\"],\"reasons\":[\"Chip & Chassis Repairs pays ₹1,500–₹7,000; you then buy new for about ₹45,000.\"],\"bookable\":true,\"rank\":1},{\"option_id\":\"greenloop_peenya:buyback\",\"title\":\"Resell and replace\",\"kind\":\"buyback\",\"outcome\":\"reuse\",\"shop_id\":\"greenloop_peenya\",\"shop_name\":\"GreenLoop E-Waste\",\"data_status\":\"demo\",\"detail\":\"\",\"cost_min_inr\":36000,\"cost_max_inr\":43000,\"cost\":\"₹36,000–₹43,000\",\"years_of_use\":6,\"cost_per_year\":\"₹6,583/year\",\"days_min\":0,\"days_max\":2,\"time\":\"same day to 2 days\",\"co2e_avoided_kg\":50,\"ewaste_avoided_kg\":1.8,\"impact\":\"≈50 kg CO2e avoided, laptop reused\",\"score\":40,\"flags\":[\"demo_data\"],\"reasons\":[\"GreenLoop E-Waste pays ₹2,000–₹9,000; you then buy new for about ₹45,000.\"],\"bookable\":true,\"rank\":2},{\"option_id\":\"replace\",\"title\":\"Buy a new laptop\",\"kind\":\"replace\",\"outcome\":\"replace\",\"shop_id\":null,\"shop_name\":null,\"data_status\":null,\"detail\":\"Comparable new laptop\",\"cost_min_inr\":45000,\"cost_max_inr\":45000,\"cost\":\"₹45,000\",\"years_of_use\":6,\"cost_per_year\":\"₹7,500/year\",\"days_min\":0,\"days_max\":2,\"time\":\"same day to 2 days\",\"co2e_avoided_kg\":0,\"ewaste_avoided_kg\":0,\"impact\":\"No saving: a new laptop is made\",\"score\":19,\"flags\":[],\"reasons\":[\"Baseline for comparison. The old laptop's fate is unknown.\"],\"bookable\":false,\"rank\":3}],\"assumptions\":[\"No price given, so a comparable new laptop is assumed to cost ₹45,000.\",\"A working laptop is assumed to lose 25% of its value each year (floor 10%): about ₹18,984 now.\",\"A laptop is assumed to be useful for 6 years, so a repair buys about 3 more years. Costs are compared per year of use.\",\"A new laptop's footprint is counted as ≈100 kg CO2e, the low end of published figures; a repair is credited with the share its extra years defer.\"],\"sources\":[{\"title\":\"Dell product carbon footprint reports (Dell 14 DC14255, Dell Pro 14 PC14255, Dell Pro 15 Essential, Dell 15 DC15255)\",\"url\":\"https://www.delltechnologies.com/asset/en-my/products/laptops-and-2-in-1s/technical-support/dell-15-dc15255-laptop-pcf-report.pdf\",\"finding\":\"Total footprints of 96.8 to 170 kg CO2e per laptop (EU baseline).\"},{\"title\":\"E-Waste (Management) Rules, 2022, CPCB EPR portal\",\"url\":\"https://eprewaste.cpcb.gov.in/\",\"finding\":\"In force since 1 April 2023. Recyclers and refurbishers must be registered on the CPCB portal.\"},{\"title\":\"CIRCULAR assumption\",\"url\":null,\"finding\":\"A typical 14 to 15 inch laptop weighs about 1.4 to 2.2 kg; CIRCULAR uses 1.8 kg.\"}],\"honesty\":\"Prices are the shops' published ranges. The final price is confirmed with the shop on WhatsApp.\",\"demo_note\":\"Note: these shops are demo listings, so the prices are samples.\",\"quotes_used\":[{\"shop_id\":\"chipchassis_sp_road\",\"kind\":\"buyback\",\"price_min_inr\":1500,\"price_max_inr\":7000,\"days_min\":0,\"days_max\":0},{\"shop_id\":\"greenloop_peenya\",\"kind\":\"buyback\",\"price_min_inr\":2000,\"price_max_inr\":9000,\"days_min\":0,\"days_max\":2}],\"quotes_from\":\"4 shop replies\",\"decision_version\":1}}"
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"jrsna-PaPI_SmNMPiPbQyQg\",\"object\":\"chat.completion.chunk\",\"created\":1797766032,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"Your 3-year-old Dell is likely out of warranty (standard 12 months). \\n\\nSince your hard disk crashed, our repair and parts shops were unable to quote for a direct data recovery or hard disk fix, but recycling/buyback options are available if you decide to replace it.\\n\\n- **Verdict:** Resell\\n- **Why:** Chip & Chassis Repairs offers a buyback range of ₹1,500–₹7,000.\\n- **Cost:** Resell and replace: ₹38,000–₹43,500 (buying a new laptop for about ₹45,000 after buyback).\\n- **Time:** Same day.\\n- **CO2e:** ≈50 kg CO2e avoided.\\n\\n*Note: these shops are demo listings, so the prices are samples.*\"},\"finish_reason\":null}]}\n\ndata: {\"id\":\"jrsna-PaPI_SmNMPiPbQyQg\",\"object\":\"chat.completion.chunk\",\"created\":1797766032,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}]}\n\ndata: {\"id\":\"jrsna-PaPI_SmNMPiPbQyQg\",\"object\":\"chat.completion.chunk\",\"created\":1797766032,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[],\"usage\":{\"completion_tokens\":181,\"prompt_tokens\":6243,\"prompt_tokens_details\":{\"cached_tokens\":3160},\"total_tokens\":6424}}\n\ndata: [DONE]\n\n"
+    }
+  ],
+  "ms": 11133
+}

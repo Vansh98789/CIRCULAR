@@ -9,9 +9,9 @@
 | Gate | **85%** pass rate on the frozen test set: at least 22 of 25 cases |
 | Runs on | Every push to `main` and every pull request |
 | Model calls, secrets | 0 and 0: CI re-grades committed traces, so it is deterministic |
-| What a push must pass | 82 unit tests, 4 dataset files valid, test-set hash unchanged, the eval gate, and all 5 sites through the spec's `build_network.mjs --check` in 2 environments (local and production) |
+| What a push must pass | 83 unit tests, 4 dataset files valid, test-set hash unchanged, the eval gate, and all 5 sites through the spec's `build_network.mjs --check` in 2 environments (local and production) |
 | Ways the gate fails | 3: score under 85%, run made on a changed dataset, or re-grading gives a different score than committed |
-| Current state | Red by design: no test run is committed yet ([Status](#status)) |
+| Current state | **Passing**: `test: 22/25 (88%) in 08-test-gemini, gate 85%` |
 
 ## Two workflows
 
@@ -36,9 +36,10 @@ red check always means a real problem.
 
 ## Status
 
-The test set has not been run yet (it is run once, after tuning stops), so the gate
-correctly reports `no complete test run is committed` until then. A gate that passed with
-no evidence would be worse than a red check.
+The test set was run once, after tuning stopped, as `08-test-gemini`: 22/25 (88%), which
+is exactly the lowest score the gate accepts (no spare case). Until that run was committed the gate correctly reported
+`no complete test run is committed`: a gate that passed with no evidence would be worse
+than a red check.
 
 ## Why 85%
 

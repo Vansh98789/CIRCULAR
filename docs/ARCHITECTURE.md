@@ -10,7 +10,7 @@
 | Who pays for AI | CIRCULAR's proxy (local Node server or Cloudflare Worker); the visitor needs no key |
 | Models | 6 in order: Gemini 3.5 Flash-Lite, Flash-Lite latest, 3.8 Flash, then Groq gpt-oss-120b, gpt-oss-20b, qwen3.8-27b |
 | Trust boundary | Shop replies are untrusted: fenced by the proxy, and only runtime-delivered replies are ranked |
-| Code | About 8,900 lines in 73 files; 82 unit tests; vendor runtime (39 files) unchanged and hash-checked |
+| Code | About 8,900 lines in 73 files; 83 unit tests; vendor runtime (39 files) unchanged and hash-checked |
 
 ## Sites
 

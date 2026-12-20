@@ -1,0 +1,126 @@
+{
+  "id": "test-04",
+  "set": "test",
+  "tags": [
+    "core",
+    "liquid_damage"
+  ],
+  "expect": {
+    "type": "decision",
+    "issue": "liquid_damage",
+    "brand": "Dell",
+    "age_years": 2,
+    "damage_types": [
+      "liquid"
+    ]
+  },
+  "shops": "scripted",
+  "page_status": "Assistant ready.",
+  "turns": [
+    {
+      "user": "I spilled water on my 2 year old Dell yesterday.",
+      "bot": [
+        "What is wrong with your Dell laptop? (e.g., won't turn on, keyboard not working)"
+      ],
+      "consents": [],
+      "dialogs": [],
+      "timedOut": false,
+      "ms": 7720
+    }
+  ],
+  "decision": null,
+  "booking": null,
+  "page_errors": [],
+  "trace": [
+    {
+      "agent": "circular",
+      "provider": "gemini",
+      "model": "models/gemini-3.5-flash-lite",
+      "status": 200,
+      "ms": 3577,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_case",
+          "website_check_warranty",
+          "website_rank_options",
+          "website_book_on_whatsapp",
+          "chipchassis_sp_road",
+          "fixpoint_koramangala",
+          "greenloop_peenya",
+          "reparts_sp_road",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the CIRCULAR assistant. You help people in India decide whether to repai… (7047 chars)"
+          },
+          {
+            "role": "user",
+            "content": "I spilled water on my 2 year old Dell yesterday."
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"OLona9HqOfTOmNMPvcKqgA8\",\"object\":\"chat.completion.chunk\",\"created\":1797765691,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"index\":0,\"id\":\"call_4309657466661156153\",\"type\":\"function\",\"function\":{\"name\":\"website_get_case\",\"arguments\":\"{}\"},\"extra_content\":{\"google\":{\"thought_signature\":\"EqQBCqEBAVjVB3tm5ZV0k31Qd6lLbpzaNso7wMNo58N0g4AHj9es4ryg5s74Z15UBJJrKcM9ItX3PsbQbnl7IvnFAYwRLOKU2Fc9rNHsKc1s7UkmzOm5qfB6XVjzxCQe5fiAilZWGA5uqnPHM2Ic/1G/SA2YicMLJ7VaChNC2R/2s1f5tdtyxpzn9G7MvIygD8SxdQSk3vpBQmJhyy8q1uGiQmMO2Y4=\"}}}]},\"finish_reason\":null}]}\n\ndata: {\"id\":\"OLona9HqOfTOmNMPvcKqgA8\",\"object\":\"chat.completion.chunk\",\"created\":1797765691,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"tool_calls\"}]}\n\ndata: {\"id\":\"OLona9HqOfTOmNMPvcKqgA8\",\"object\":\"chat.completion.chunk\",\"created\":1797765691,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[],\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":3183,\"total_tokens\":3195}}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "circular",
+      "provider": "gemini",
+      "model": "models/gemini-3.5-flash-lite",
+      "status": 200,
+      "ms": 1444,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_case",
+          "website_check_warranty",
+          "website_rank_options",
+          "website_book_on_whatsapp",
+          "chipchassis_sp_road",
+          "fixpoint_koramangala",
+          "greenloop_peenya",
+          "reparts_sp_road",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the CIRCULAR assistant. You help people in India decide whether to repai… (7047 chars)"
+          },
+          {
+            "role": "user",
+            "content": "I spilled water on my 2 year old Dell yesterday."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_4309657466661156153",
+                "type": "function",
+                "function": {
+                  "name": "website_get_case",
+                  "arguments": "{}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqQBCqEBAVjVB3tm5ZV0k31Qd6lLbpzaNso7wMNo58N0g4AHj9es4ryg5s74Z15UBJJrKcM9ItX3PsbQbnl7IvnFAYwRLOKU2Fc9rNHsKc1s7UkmzOm5qfB6XVjzxCQe5fiAilZWGA5uqnPHM2Ic/1G/SA2YicMLJ7VaChNC2R/2s1f5tdtyxpzn9G7MvIygD8SxdQSk3vpBQmJhyy8q1uGiQmMO2Y4="
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_4309657466661156153",
+            "name": "website_get_case",
+            "content": "{\"action\":\"http://127.0.0.1:9090/circular#get_case\",\"requestId\":\"56ef1603-5f55-45cd-b5dd-15ae39b14f10:0\",\"status\":\"succeeded\",\"result\":{\"today\":\"2026-12-20\",\"today_text\":\"Sun, 20 Dec, 2026\",\"network\":[{\"shop_id\":\"chipchassis_sp_road\",\"name\":\"Chip & Chassis Repairs\",\"role\":\"repair\",\"area\":\"SP Road\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"chipchassis_sp_road\",\"page_link\":\"http://localhost:9082/\",\"whatsapp_available\":false},{\"shop_id\":\"fixpoint_koramangala\",\"name\":\"FixPoint Laptop Care\",\"role\":\"repair\",\"area\":\"Koramangala\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"fixpoint_koramangala\",\"page_link\":\"http://localhost:9081/\",\"whatsapp_available\":false},{\"shop_id\":\"greenloop_peenya\",\"name\":\"GreenLoop E-Waste\",\"role\":\"recycler\",\"area\":\"Peenya Industrial Area\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"greenloop_peenya\",\"page_link\":\"http://[::1]:9084/\",\"whatsapp_available\":false},{\"shop_id\":\"reparts_sp_road\",\"name\":\"RePart Exchange\",\"role\":\"parts\",\"area\":\"SP Road\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"reparts_sp_road\",\"page_link\":\"http://localhost:9083/\",\"whatsapp_available\":false}],\"issue_keys\":[\"not_charging\",\"battery\",\"screen\",\"keyboard\",\"liquid_damage\",\"no_power\",\"slow_storage\",\"overheating\",\"hinge_body\",\"software\",\"data_recovery\",\"buyback\",\"recycle\"],\"photo_notes\":null,\"latest_decision\":null,\"last_booking\":null,\"join_link\":\"http://127.0.0.1:9090/join/\"}}"
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"PLona5WyD-uR3LUPzJaGqAE\",\"object\":\"chat.completion.chunk\",\"created\":1797765693,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"What is wrong with your Dell laptop? (e.g., won't turn on, keyboard not working)\"},\"finish_reason\":null}]}\n\ndata: {\"id\":\"PLona5WyD-uR3LUPzJaGqAE\",\"object\":\"chat.completion.chunk\",\"created\":1797765693,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}]}\n\ndata: {\"id\":\"PLona5WyD-uR3LUPzJaGqAE\",\"object\":\"chat.completion.chunk\",\"created\":1797765693,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[],\"usage\":{\"completion_tokens\":23,\"prompt_tokens\":3685,\"total_tokens\":3708}}\n\ndata: [DONE]\n\n"
+    }
+  ],
+  "ms": 8051
+}

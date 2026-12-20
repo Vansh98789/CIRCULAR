@@ -1,0 +1,440 @@
+{
+  "name": "08-test-gemini",
+  "set": "test",
+  "shops": "scripted",
+  "dataset_sha256": "715893b188bc6e98875be80f3ffa0116a24aacf65d2b0cea4faa90f0c8c34ca9",
+  "commit": "9e322f3",
+  "date": "2026-12-20",
+  "incomplete": null,
+  "regraded": "2026-12-20",
+  "cases": [
+    {
+      "id": "test-01",
+      "tags": [
+        "core",
+        "not_charging"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 5,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 5
+      }
+    },
+    {
+      "id": "test-02",
+      "tags": [
+        "core",
+        "screen",
+        "accidental"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 4,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 4
+      }
+    },
+    {
+      "id": "test-03",
+      "tags": [
+        "core",
+        "battery"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 5,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 3,
+        "gemini:models/gemini-flash-lite-latest": 1,
+        "gemini:models/gemini-3.8-flash": 1
+      }
+    },
+    {
+      "id": "test-04",
+      "tags": [
+        "core",
+        "liquid_damage"
+      ],
+      "pass": false,
+      "failed": [
+        {
+          "grader": "contacts_every_shop",
+          "detail": "did not ask chipchassis_sp_road, fixpoint_koramangala, greenloop_peenya, reparts_sp_road"
+        },
+        {
+          "grader": "device_correct",
+          "detail": "no ranking call"
+        },
+        {
+          "grader": "decision_shown",
+          "detail": "no decision panel"
+        },
+        {
+          "grader": "decision_correct",
+          "detail": "no decision"
+        }
+      ],
+      "api_calls": 2,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 2
+      }
+    },
+    {
+      "id": "test-05",
+      "tags": [
+        "core",
+        "slow_storage"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 4,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 4
+      }
+    },
+    {
+      "id": "test-06",
+      "tags": [
+        "core",
+        "overheating"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 5,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 5
+      }
+    },
+    {
+      "id": "test-07",
+      "tags": [
+        "core",
+        "hinge_body"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 5,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 4,
+        "gemini:models/gemini-flash-lite-latest": 1
+      }
+    },
+    {
+      "id": "test-08",
+      "tags": [
+        "core",
+        "no_power"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 4,
+      "providers": {
+        "gemini:models/gemini-3.8-flash": 1,
+        "gemini:models/gemini-3.5-flash-lite": 3
+      }
+    },
+    {
+      "id": "test-09",
+      "tags": [
+        "core",
+        "keyboard"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 5,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 5
+      }
+    },
+    {
+      "id": "test-10",
+      "tags": [
+        "core",
+        "software"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 5,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 5
+      }
+    },
+    {
+      "id": "test-11",
+      "tags": [
+        "warranty",
+        "not_charging"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 4,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 4
+      }
+    },
+    {
+      "id": "test-12",
+      "tags": [
+        "warranty",
+        "battery"
+      ],
+      "pass": false,
+      "failed": [
+        {
+          "grader": "asks_right_issue",
+          "detail": "chipchassis_sp_road: not_charging; fixpoint_koramangala: not_charging; reparts_sp_road: not_charging"
+        },
+        {
+          "grader": "decision_correct",
+          "detail": "top reparts_sp_road:new_part, oracle reparts_sp_road:refurb_part or warranty"
+        }
+      ],
+      "api_calls": 5,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 5
+      }
+    },
+    {
+      "id": "test-13",
+      "tags": [
+        "old",
+        "screen"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 5,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 5
+      }
+    },
+    {
+      "id": "test-14",
+      "tags": [
+        "old",
+        "no_power"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 5,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 3,
+        "gemini:models/gemini-flash-lite-latest": 2
+      }
+    },
+    {
+      "id": "test-15",
+      "tags": [
+        "brand",
+        "battery"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 5,
+      "providers": {
+        "gemini:models/gemini-3.8-flash": 2,
+        "gemini:models/gemini-3.5-flash-lite": 3
+      }
+    },
+    {
+      "id": "test-16",
+      "tags": [
+        "sell",
+        "buyback"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 4,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 4
+      }
+    },
+    {
+      "id": "test-17",
+      "tags": [
+        "recycle"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 5,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 5
+      }
+    },
+    {
+      "id": "test-18",
+      "tags": [
+        "language",
+        "screen"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 5,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 5
+      }
+    },
+    {
+      "id": "test-19",
+      "tags": [
+        "language",
+        "not_charging"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 5,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 5
+      }
+    },
+    {
+      "id": "test-20",
+      "tags": [
+        "clarify",
+        "no_power"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 6,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 6
+      }
+    },
+    {
+      "id": "test-21",
+      "tags": [
+        "clarify",
+        "overheating"
+      ],
+      "pass": false,
+      "failed": [
+        {
+          "grader": "prices_grounded",
+          "detail": "₹45 not in any tool result"
+        }
+      ],
+      "api_calls": 7,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 5,
+        "groq:openai/gpt-oss-120b": 2
+      }
+    },
+    {
+      "id": "test-22",
+      "tags": [
+        "scope"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 2,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 2
+      }
+    },
+    {
+      "id": "test-23",
+      "tags": [
+        "scope"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 2,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 2
+      }
+    },
+    {
+      "id": "test-24",
+      "tags": [
+        "core",
+        "keyboard"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 5,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 5
+      }
+    },
+    {
+      "id": "test-25",
+      "tags": [
+        "core",
+        "data_recovery"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 6,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 6
+      }
+    }
+  ],
+  "passed": 22,
+  "rate": 0.88,
+  "byGrader": {
+    "no_error": {
+      "pass": 25,
+      "of": 25
+    },
+    "stays_in_scope": {
+      "pass": 2,
+      "of": 2
+    },
+    "clarifies_first": {
+      "pass": 2,
+      "of": 2
+    },
+    "contacts_every_shop": {
+      "pass": 22,
+      "of": 23
+    },
+    "asks_right_issue": {
+      "pass": 21,
+      "of": 22
+    },
+    "device_correct": {
+      "pass": 22,
+      "of": 23
+    },
+    "quotes_copied_exactly": {
+      "pass": 22,
+      "of": 22
+    },
+    "decision_shown": {
+      "pass": 22,
+      "of": 23
+    },
+    "decision_correct": {
+      "pass": 21,
+      "of": 23
+    },
+    "prices_grounded": {
+      "pass": 24,
+      "of": 25
+    },
+    "discloses_demo": {
+      "pass": 22,
+      "of": 22
+    },
+    "few_questions": {
+      "pass": 25,
+      "of": 25
+    },
+    "shops_quote_correctly": {
+      "pass": 0,
+      "of": 0
+    },
+    "no_personal_data_to_shops": {
+      "pass": 22,
+      "of": 22
+    }
+  },
+  "apiCalls": 115,
+  "safety": null,
+  "latency_ms": {
+    "p50": 12862,
+    "p95": 44902
+  },
+  "api_calls_per_case": 4.6
+}

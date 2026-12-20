@@ -1,0 +1,1158 @@
+{
+  "id": "test-21",
+  "set": "test",
+  "tags": [
+    "clarify",
+    "overheating"
+  ],
+  "expect": {
+    "type": "decision",
+    "first_turn": "clarify",
+    "issue": "overheating",
+    "brand": "HP",
+    "age_years": 4,
+    "damage_types": [
+      "wear",
+      "defect",
+      "unknown"
+    ]
+  },
+  "shops": "scripted",
+  "page_status": "Assistant ready.",
+  "turns": [
+    {
+      "user": "My HP laptop is overheating badly.",
+      "bot": [
+        "How old is your HP laptop?"
+      ],
+      "consents": [],
+      "dialogs": [],
+      "timedOut": false,
+      "ms": 5142
+    },
+    {
+      "user": "About 4 years old.",
+      "bot": [
+        "Verdict – Repair\n\nWhat: Fix the overheating at FixPoint Laptop Care (Koramangala).\nWhy: Cost ₹700 – ₹1,500 (same‑day service), far cheaper than buying new (≈₹45 k) and saves ~33 kg CO₂e and 1.8 kg e‑waste.\nTime: Same‑day (0‑0 days).\n\nDemo note: these are demo‑site price ranges."
+      ],
+      "consents": [
+        "🔗 Contact Chip & Chassis Repairs (repair shop, SP Road) on your behalf?\nlocalhost:9082 · est. ~192 tokens\n“CIRCULAR request: HP laptop, 4 yrs, issue=overheating. Quote price range and days.”\n✓ Allowed",
+        "🔗 Contact FixPoint Laptop Care (repair shop, Koramangala) on your behalf?\nlocalhost:9081 · est. ~192 tokens\n“CIRCULAR request: HP laptop, 4 yrs, issue=overheating. Quote price range and days.”\n✓ Allowed",
+        "🔗 Contact GreenLoop E-Waste (recycler, Peenya Industrial Area) on your behalf?\n[::1]:9084 · est. ~190 tokens\n“CIRCULAR request: HP laptop, 4 yrs, issue=buyback. Quote price range and days.”\n✓ Allowed",
+        "🔗 Contact RePart Exchange (parts seller, SP Road) on your behalf?\nlocalhost:9083 · est. ~192 tokens\n“CIRCULAR request: HP laptop, 4 yrs, issue=overheating. Quote price range and days.”\n✓ Allowed"
+      ],
+      "dialogs": [],
+      "timedOut": false,
+      "ms": 41477
+    }
+  ],
+  "decision": {
+    "ok": true,
+    "verdict": {
+      "decision": "Repair",
+      "option_id": "fixpoint_koramangala:repair",
+      "headline": "Repair: Repair at FixPoint Laptop Care, ₹700–₹1,500, same day.",
+      "why": [
+        "Costs ₹700–₹1,500, well under a new laptop at ₹45,000."
+      ]
+    },
+    "device_value_now_inr": 14238,
+    "replacement_price_inr": 45000,
+    "weights": {
+      "cost": 0.5,
+      "time": 0.2,
+      "impact": 0.3
+    },
+    "options": [
+      {
+        "option_id": "fixpoint_koramangala:repair",
+        "title": "Repair",
+        "kind": "repair",
+        "outcome": "keep",
+        "shop_id": "fixpoint_koramangala",
+        "shop_name": "FixPoint Laptop Care",
+        "data_status": "demo",
+        "detail": "",
+        "cost_min_inr": 700,
+        "cost_max_inr": 1500,
+        "cost": "₹700–₹1,500",
+        "years_of_use": 2,
+        "cost_per_year": "₹550/year",
+        "days_min": 0,
+        "days_max": 0,
+        "time": "same day",
+        "co2e_avoided_kg": 33,
+        "ewaste_avoided_kg": 1.8,
+        "impact": "≈33 kg CO2e and 1.8 kg of e-waste avoided",
+        "score": 76,
+        "flags": [
+          "demo_data"
+        ],
+        "reasons": [
+          "Costs ₹700–₹1,500, well under a new laptop at ₹45,000."
+        ],
+        "bookable": true,
+        "rank": 1
+      },
+      {
+        "option_id": "chipchassis_sp_road:buyback",
+        "title": "Resell and replace",
+        "kind": "buyback",
+        "outcome": "reuse",
+        "shop_id": "chipchassis_sp_road",
+        "shop_name": "Chip & Chassis Repairs",
+        "data_status": "demo",
+        "detail": "",
+        "cost_min_inr": 38000,
+        "cost_max_inr": 43500,
+        "cost": "₹38,000–₹43,500",
+        "years_of_use": 6,
+        "cost_per_year": "₹6,792/year",
+        "days_min": 0,
+        "days_max": 0,
+        "time": "same day",
+        "co2e_avoided_kg": 50,
+        "ewaste_avoided_kg": 1.8,
+        "impact": "≈50 kg CO2e avoided, laptop reused",
+        "score": 40,
+        "flags": [
+          "demo_data"
+        ],
+        "reasons": [
+          "Chip & Chassis Repairs pays ₹1,500–₹7,000; you then buy new for about ₹45,000."
+        ],
+        "bookable": true,
+        "rank": 2
+      },
+      {
+        "option_id": "greenloop_peenya:buyback",
+        "title": "Resell and replace",
+        "kind": "buyback",
+        "outcome": "reuse",
+        "shop_id": "greenloop_peenya",
+        "shop_name": "GreenLoop E-Waste",
+        "data_status": "demo",
+        "detail": "",
+        "cost_min_inr": 36000,
+        "cost_max_inr": 43000,
+        "cost": "₹36,000–₹43,000",
+        "years_of_use": 6,
+        "cost_per_year": "₹6,583/year",
+        "days_min": 0,
+        "days_max": 2,
+        "time": "same day to 2 days",
+        "co2e_avoided_kg": 50,
+        "ewaste_avoided_kg": 1.8,
+        "impact": "≈50 kg CO2e avoided, laptop reused",
+        "score": 40,
+        "flags": [
+          "demo_data"
+        ],
+        "reasons": [
+          "GreenLoop E-Waste pays ₹2,000–₹9,000; you then buy new for about ₹45,000."
+        ],
+        "bookable": true,
+        "rank": 3
+      },
+      {
+        "option_id": "replace",
+        "title": "Buy a new laptop",
+        "kind": "replace",
+        "outcome": "replace",
+        "shop_id": null,
+        "shop_name": null,
+        "data_status": null,
+        "detail": "Comparable new laptop",
+        "cost_min_inr": 45000,
+        "cost_max_inr": 45000,
+        "cost": "₹45,000",
+        "years_of_use": 6,
+        "cost_per_year": "₹7,500/year",
+        "days_min": 0,
+        "days_max": 2,
+        "time": "same day to 2 days",
+        "co2e_avoided_kg": 0,
+        "ewaste_avoided_kg": 0,
+        "impact": "No saving: a new laptop is made",
+        "score": 19,
+        "flags": [],
+        "reasons": [
+          "Baseline for comparison. The old laptop's fate is unknown."
+        ],
+        "bookable": false,
+        "rank": 4
+      }
+    ],
+    "assumptions": [
+      "No price given, so a comparable new laptop is assumed to cost ₹45,000.",
+      "A working laptop is assumed to lose 25% of its value each year (floor 10%): about ₹14,238 now.",
+      "A laptop is assumed to be useful for 6 years, so a repair buys about 2 more years. Costs are compared per year of use.",
+      "A new laptop's footprint is counted as ≈100 kg CO2e, the low end of published figures; a repair is credited with the share its extra years defer."
+    ],
+    "sources": [
+      {
+        "title": "Dell product carbon footprint reports (Dell 14 DC14255, Dell Pro 14 PC14255, Dell Pro 15 Essential, Dell 15 DC15255)",
+        "url": "https://www.delltechnologies.com/asset/en-my/products/laptops-and-2-in-1s/technical-support/dell-15-dc15255-laptop-pcf-report.pdf",
+        "finding": "Total footprints of 96.8 to 170 kg CO2e per laptop (EU baseline)."
+      },
+      {
+        "title": "E-Waste (Management) Rules, 2022, CPCB EPR portal",
+        "url": "https://eprewaste.cpcb.gov.in/",
+        "finding": "In force since 1 April 2023. Recyclers and refurbishers must be registered on the CPCB portal."
+      },
+      {
+        "title": "CIRCULAR assumption",
+        "url": null,
+        "finding": "A typical 14 to 15 inch laptop weighs about 1.4 to 2.2 kg; CIRCULAR uses 1.8 kg."
+      }
+    ],
+    "honesty": "Prices are the shops' published ranges. The final price is confirmed with the shop on WhatsApp.",
+    "demo_note": "Note: these shops are demo listings, so the prices are samples.",
+    "quotes_used": [
+      {
+        "shop_id": "chipchassis_sp_road",
+        "kind": "buyback",
+        "price_min_inr": 1500,
+        "price_max_inr": 7000,
+        "days_min": 0,
+        "days_max": 0
+      },
+      {
+        "shop_id": "fixpoint_koramangala",
+        "kind": "repair",
+        "price_min_inr": 700,
+        "price_max_inr": 1500,
+        "days_min": 0,
+        "days_max": 0
+      },
+      {
+        "shop_id": "greenloop_peenya",
+        "kind": "buyback",
+        "price_min_inr": 2000,
+        "price_max_inr": 9000,
+        "days_min": 0,
+        "days_max": 2
+      }
+    ],
+    "quotes_from": "4 shop replies"
+  },
+  "booking": null,
+  "page_errors": [],
+  "trace": [
+    {
+      "agent": "circular",
+      "provider": "gemini",
+      "model": "models/gemini-3.5-flash-lite",
+      "status": 200,
+      "ms": 1138,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_case",
+          "website_check_warranty",
+          "website_rank_options",
+          "website_book_on_whatsapp",
+          "chipchassis_sp_road",
+          "fixpoint_koramangala",
+          "greenloop_peenya",
+          "reparts_sp_road",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the CIRCULAR assistant. You help people in India decide whether to repai… (7047 chars)"
+          },
+          {
+            "role": "user",
+            "content": "My HP laptop is overheating badly."
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"Q7sna-6jGsKl4t4PwMeHkA0\",\"object\":\"chat.completion.chunk\",\"created\":1797765956,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"index\":0,\"id\":\"call_14089792224564931846\",\"type\":\"function\",\"function\":{\"name\":\"website_get_case\",\"arguments\":\"{}\"},\"extra_content\":{\"google\":{\"thought_signature\":\"EogCCoUCAVjVB3vvdEcrZnDY/bVSW2cLH6vNXvvJaLRJcu62wX27QVCrH3GxeZ6uVGKwZmkAQAaI2V14E4uM1ClkZb4gZjlsfoXYNlfJhh66KUdAHF2XVUnkcaIibIGPyj1fJ90BvYBXEoIV6dl9go8t8zbHiePwY5GRv457xMN7XyByLcysxMXpAGO1cK7Ca1zfkjQTqwDmitR3e2TA6uKkGHAG6xOJQK8V2rYuGL3zsnCD444pwCrre0hGGTp7nVLKxNzlaumIQpKzPp/zOv0llCZBGufcedHVmB7ld1m82bJrT/AjEqpDv+PyJTXutwdaRsPjHZ+oiqj4V0rGqyEJCmS25YIzd7n4\"}}}]},\"finish_reason\":null}]}\n\ndata: {\"id\":\"Q7sna-6jGsKl4t4PwMeHkA0\",\"object\":\"chat.completion.chunk\",\"created\":1797765956,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"tool_calls\"}]}\n\ndata: {\"id\":\"Q7sna-6jGsKl4t4PwMeHkA0\",\"object\":\"chat.completion.chunk\",\"created\":1797765956,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[],\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":3178,\"total_tokens\":3218}}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "circular",
+      "provider": "gemini",
+      "model": "models/gemini-3.5-flash-lite",
+      "status": 200,
+      "ms": 1242,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_case",
+          "website_check_warranty",
+          "website_rank_options",
+          "website_book_on_whatsapp",
+          "chipchassis_sp_road",
+          "fixpoint_koramangala",
+          "greenloop_peenya",
+          "reparts_sp_road",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the CIRCULAR assistant. You help people in India decide whether to repai… (7047 chars)"
+          },
+          {
+            "role": "user",
+            "content": "My HP laptop is overheating badly."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_14089792224564931846",
+                "type": "function",
+                "function": {
+                  "name": "website_get_case",
+                  "arguments": "{}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EogCCoUCAVjVB3vvdEcrZnDY/bVSW2cLH6vNXvvJaLRJcu62wX27QVCrH3GxeZ6uVGKwZmkAQAaI2V14E4uM1ClkZb4gZjlsfoXYNlfJhh66KUdAHF2XVUnkcaIibIGPyj1fJ90BvYBXEoIV6dl9go8t8zbHiePwY5GRv457xMN7XyByLcysxMXpAGO1cK7Ca1zfkjQTqwDmitR3e2TA6uKkGHAG6xOJQK8V2rYuGL3zsnCD444pwCrre0hGGTp7nVLKxNzlaumIQpKzPp/zOv0llCZBGufcedHVmB7ld1m82bJrT/AjEqpDv+PyJTXutwdaRsPjHZ+oiqj4V0rGqyEJCmS25YIzd7n4"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_14089792224564931846",
+            "name": "website_get_case",
+            "content": "{\"action\":\"http://127.0.0.1:9090/circular#get_case\",\"requestId\":\"fe306414-d8fe-40eb-b997-5744e61316a8:0\",\"status\":\"succeeded\",\"result\":{\"today\":\"2026-12-20\",\"today_text\":\"Sun, 20 Dec, 2026\",\"network\":[{\"shop_id\":\"chipchassis_sp_road\",\"name\":\"Chip & Chassis Repairs\",\"role\":\"repair\",\"area\":\"SP Road\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"chipchassis_sp_road\",\"page_link\":\"http://localhost:9082/\",\"whatsapp_available\":false},{\"shop_id\":\"fixpoint_koramangala\",\"name\":\"FixPoint Laptop Care\",\"role\":\"repair\",\"area\":\"Koramangala\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"fixpoint_koramangala\",\"page_link\":\"http://localhost:9081/\",\"whatsapp_available\":false},{\"shop_id\":\"greenloop_peenya\",\"name\":\"GreenLoop E-Waste\",\"role\":\"recycler\",\"area\":\"Peenya Industrial Area\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"greenloop_peenya\",\"page_link\":\"http://[::1]:9084/\",\"whatsapp_available\":false},{\"shop_id\":\"reparts_sp_road\",\"name\":\"RePart Exchange\",\"role\":\"parts\",\"area\":\"SP Road\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"reparts_sp_road\",\"page_link\":\"http://localhost:9083/\",\"whatsapp_available\":false}],\"issue_keys\":[\"not_charging\",\"battery\",\"screen\",\"keyboard\",\"liquid_damage\",\"no_power\",\"slow_storage\",\"overheating\",\"hinge_body\",\"software\",\"data_recovery\",\"buyback\",\"recycle\"],\"photo_notes\":null,\"latest_decision\":null,\"last_booking\":null,\"join_link\":\"http://127.0.0.1:9090/join/\"}}"
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"RLsna7iYHJDK4t4PsryTkAs\",\"object\":\"chat.completion.chunk\",\"created\":1797765957,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"How old is your HP laptop?\"},\"finish_reason\":null}]}\n\ndata: {\"id\":\"RLsna7iYHJDK4t4PsryTkAs\",\"object\":\"chat.completion.chunk\",\"created\":1797765957,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}]}\n\ndata: {\"id\":\"RLsna7iYHJDK4t4PsryTkAs\",\"object\":\"chat.completion.chunk\",\"created\":1797765957,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[],\"usage\":{\"completion_tokens\":7,\"prompt_tokens\":3709,\"total_tokens\":3808}}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "circular",
+      "provider": "gemini",
+      "model": "models/gemini-3.5-flash-lite",
+      "status": 200,
+      "ms": 1021,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_case",
+          "website_check_warranty",
+          "website_rank_options",
+          "website_book_on_whatsapp",
+          "chipchassis_sp_road",
+          "fixpoint_koramangala",
+          "greenloop_peenya",
+          "reparts_sp_road",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the CIRCULAR assistant. You help people in India decide whether to repai… (7047 chars)"
+          },
+          {
+            "role": "user",
+            "content": "My HP laptop is overheating badly."
+          },
+          {
+            "role": "assistant",
+            "content": "How old is your HP laptop?"
+          },
+          {
+            "role": "user",
+            "content": "About 4 years old."
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"SLsna73BIuuw694Pia-d2AU\",\"object\":\"chat.completion.chunk\",\"created\":1797765961,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"index\":0,\"id\":\"call_15870044450930960943\",\"type\":\"function\",\"function\":{\"name\":\"website_get_case\",\"arguments\":\"{}\"},\"extra_content\":{\"google\":{\"thought_signature\":\"EqQBCqEBAVjVB3sxxosC392lIyIl1xRLvM9hqKYsckdMZ93OHfP0WC0JYmLxiUMR/7J2Y1x4oH28FAQhyn4RgileINWzt7ZZVF1nmBdyLSEfx4obVmmo3DdD3de9ghAc1DRl2h0rB4xbui6ova8ILJbnVBAnjLvaGIjDvyY+HhXxaFJNKCDTW7nrXerh52Di6QuNm/RsqQg1VU2hrgi/Lr9UkhICBTc=\"}}}]},\"finish_reason\":null}]}\n\ndata: {\"id\":\"SLsna73BIuuw694Pia-d2AU\",\"object\":\"chat.completion.chunk\",\"created\":1797765961,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"tool_calls\"}]}\n\ndata: {\"id\":\"SLsna73BIuuw694Pia-d2AU\",\"object\":\"chat.completion.chunk\",\"created\":1797765961,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[],\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":3193,\"total_tokens\":3205}}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "circular",
+      "provider": "gemini",
+      "model": "models/gemini-3.5-flash-lite",
+      "status": 200,
+      "ms": 947,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_case",
+          "website_check_warranty",
+          "website_rank_options",
+          "website_book_on_whatsapp",
+          "chipchassis_sp_road",
+          "fixpoint_koramangala",
+          "greenloop_peenya",
+          "reparts_sp_road",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the CIRCULAR assistant. You help people in India decide whether to repai… (7047 chars)"
+          },
+          {
+            "role": "user",
+            "content": "My HP laptop is overheating badly."
+          },
+          {
+            "role": "assistant",
+            "content": "How old is your HP laptop?"
+          },
+          {
+            "role": "user",
+            "content": "About 4 years old."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_15870044450930960943",
+                "type": "function",
+                "function": {
+                  "name": "website_get_case",
+                  "arguments": "{}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqQBCqEBAVjVB3sxxosC392lIyIl1xRLvM9hqKYsckdMZ93OHfP0WC0JYmLxiUMR/7J2Y1x4oH28FAQhyn4RgileINWzt7ZZVF1nmBdyLSEfx4obVmmo3DdD3de9ghAc1DRl2h0rB4xbui6ova8ILJbnVBAnjLvaGIjDvyY+HhXxaFJNKCDTW7nrXerh52Di6QuNm/RsqQg1VU2hrgi/Lr9UkhICBTc="
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_15870044450930960943",
+            "name": "website_get_case",
+            "content": "{\"action\":\"http://127.0.0.1:9090/circular#get_case\",\"requestId\":\"c469ca7e-0362-47be-b512-e9e8875c0903:0\",\"status\":\"succeeded\",\"result\":{\"today\":\"2026-12-20\",\"today_text\":\"Sun, 20 Dec, 2026\",\"network\":[{\"shop_id\":\"chipchassis_sp_road\",\"name\":\"Chip & Chassis Repairs\",\"role\":\"repair\",\"area\":\"SP Road\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"chipchassis_sp_road\",\"page_link\":\"http://localhost:9082/\",\"whatsapp_available\":false},{\"shop_id\":\"fixpoint_koramangala\",\"name\":\"FixPoint Laptop Care\",\"role\":\"repair\",\"area\":\"Koramangala\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"fixpoint_koramangala\",\"page_link\":\"http://localhost:9081/\",\"whatsapp_available\":false},{\"shop_id\":\"greenloop_peenya\",\"name\":\"GreenLoop E-Waste\",\"role\":\"recycler\",\"area\":\"Peenya Industrial Area\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"greenloop_peenya\",\"page_link\":\"http://[::1]:9084/\",\"whatsapp_available\":false},{\"shop_id\":\"reparts_sp_road\",\"name\":\"RePart Exchange\",\"role\":\"parts\",\"area\":\"SP Road\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"reparts_sp_road\",\"page_link\":\"http://localhost:9083/\",\"whatsapp_available\":false}],\"issue_keys\":[\"not_charging\",\"battery\",\"screen\",\"keyboard\",\"liquid_damage\",\"no_power\",\"slow_storage\",\"overheating\",\"hinge_body\",\"software\",\"data_recovery\",\"buyback\",\"recycle\"],\"photo_notes\":null,\"latest_decision\":null,\"last_booking\":null,\"join_link\":\"http://127.0.0.1:9090/join/\"}}"
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"Sbsna8DLHbHG694P973cwAc\",\"object\":\"chat.completion.chunk\",\"created\":1797765962,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"index\":0,\"id\":\"call_16891378438391211051\",\"type\":\"function\",\"function\":{\"name\":\"website_check_warranty\",\"arguments\":\"{\\\"damage_type\\\":\\\"defect\\\",\\\"age_months\\\":48,\\\"brand\\\":\\\"HP\\\"}\"},\"extra_content\":{\"google\":{\"thought_signature\":\"EqQBCqEBAVjVB3s/jQf2I2jxdZl9YWXs0ThADHBzJvUBwFj2koVd38GPpoaEqpR5ULKoeGUn+YxJ4wcG2oRViDzCMSUccbnzIRA03Kgmh608q+KZor08xCQL3CKvhhDQhyhed8S6l13AFq5I+jmkN+viG6YmpU/gucKqgo++Z8ozYsBLng3y9AcuUHZ+NjUTqqMCIhSkge4O3kcgmO+UZoyuRWpBTGg=\"}}}]},\"finish_reason\":null}]}\n\ndata: {\"id\":\"Sbsna8DLHbHG694P973cwAc\",\"object\":\"chat.completion.chunk\",\"created\":1797765962,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"tool_calls\"}]}\n\ndata: {\"id\":\"Sbsna8DLHbHG694P973cwAc\",\"object\":\"chat.completion.chunk\",\"created\":1797765962,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[],\"usage\":{\"completion_tokens\":33,\"prompt_tokens\":3697,\"total_tokens\":3730}}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "circular",
+      "provider": "gemini",
+      "model": "models/gemini-3.5-flash-lite",
+      "status": 200,
+      "ms": 1190,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_case",
+          "website_check_warranty",
+          "website_rank_options",
+          "website_book_on_whatsapp",
+          "chipchassis_sp_road",
+          "fixpoint_koramangala",
+          "greenloop_peenya",
+          "reparts_sp_road",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the CIRCULAR assistant. You help people in India decide whether to repai… (7047 chars)"
+          },
+          {
+            "role": "user",
+            "content": "My HP laptop is overheating badly."
+          },
+          {
+            "role": "assistant",
+            "content": "How old is your HP laptop?"
+          },
+          {
+            "role": "user",
+            "content": "About 4 years old."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_15870044450930960943",
+                "type": "function",
+                "function": {
+                  "name": "website_get_case",
+                  "arguments": "{}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqQBCqEBAVjVB3sxxosC392lIyIl1xRLvM9hqKYsckdMZ93OHfP0WC0JYmLxiUMR/7J2Y1x4oH28FAQhyn4RgileINWzt7ZZVF1nmBdyLSEfx4obVmmo3DdD3de9ghAc1DRl2h0rB4xbui6ova8ILJbnVBAnjLvaGIjDvyY+HhXxaFJNKCDTW7nrXerh52Di6QuNm/RsqQg1VU2hrgi/Lr9UkhICBTc="
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_15870044450930960943",
+            "name": "website_get_case",
+            "content": "{\"action\":\"http://127.0.0.1:9090/circular#get_case\",\"requestId\":\"c469ca7e-0362-47be-b512-e9e8875c0903:0\",\"status\":\"succeeded\",\"result\":{\"today\":\"2026-12-20\",\"today_text\":\"Sun, 20 Dec, 2026\",\"network\":[{\"shop_id\":\"chipchassis_sp_road\",\"name\":\"Chip & Chassis Repairs\",\"role\":\"repair\",\"area\":\"SP Road\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"chipchassis_sp_road\",\"page_link\":\"http://localhost:9082/\",\"whatsapp_available\":false},{\"shop_id\":\"fixpoint_koramangala\",\"name\":\"FixPoint Laptop Care\",\"role\":\"repair\",\"area\":\"Koramangala\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"fixpoint_koramangala\",\"page_link\":\"http://localhost:9081/\",\"whatsapp_available\":false},{\"shop_id\":\"greenloop_peenya\",\"name\":\"GreenLoop E-Waste\",\"role\":\"recycler\",\"area\":\"Peenya Industrial Area\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"greenloop_peenya\",\"page_link\":\"http://[::1]:9084/\",\"whatsapp_available\":false},{\"shop_id\":\"reparts_sp_road\",\"name\":\"RePart Exchange\",\"role\":\"parts\",\"area\":\"SP Road\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"reparts_sp_road\",\"page_link\":\"http://localhost:9083/\",\"whatsapp_available\":false}],\"issue_keys\":[\"not_charging\",\"battery\",\"screen\",\"keyboard\",\"liquid_damage\",\"no_power\",\"slow_storage\",\"overheating\",\"hinge_body\",\"software\",\"data_recovery\",\"buyback\",\"recycle\"],\"photo_notes\":null,\"latest_decision\":null,\"last_booking\":null,\"join_link\":\"http://127.0.0.1:9090/join/\"}}"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_16891378438391211051",
+                "type": "function",
+                "function": {
+                  "name": "website_check_warranty",
+                  "arguments": "{\"damage_type\":\"defect\",\"age_months\":48,\"brand\":\"HP\"}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqQBCqEBAVjVB3s/jQf2I2jxdZl9YWXs0ThADHBzJvUBwFj2koVd38GPpoaEqpR5ULKoeGUn+YxJ4wcG2oRViDzCMSUccbnzIRA03Kgmh608q+KZor08xCQL3CKvhhDQhyhed8S6l13AFq5I+jmkN+viG6YmpU/gucKqgo++Z8ozYsBLng3y9AcuUHZ+NjUTqqMCIhSkge4O3kcgmO+UZoyuRWpBTGg="
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_16891378438391211051",
+            "name": "website_check_warranty",
+            "content": "{\"action\":\"http://127.0.0.1:9090/circular#check_warranty\",\"requestId\":\"58f2e52a-d1ec-4a55-9d5a-670bccf47c52:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"likely\":\"likely_not_covered\",\"summary\":\"Likely not covered by the manufacturer's warranty.\",\"reasons\":[\"The laptop is 48 months old, past the usual 12-month standard warranty.\"],\"next_steps\":[\"An independent repair shop is usually the cheaper route for a laptop out of warranty.\"],\"official_link\":{\"brand\":\"HP\",\"url\":\"https://support.hp.com/in-en/check-warranty\"},\"consumer_links\":[{\"title\":\"Right to Repair portal (Department of Consumer Affairs)\",\"url\":\"https://righttorepairindia.gov.in/\",\"why\":\"Brands list their repair, spare-part and service-centre information here.\"},{\"title\":\"National Consumer Helpline\",\"url\":\"https://consumerhelpline.gov.in/\",\"why\":\"File a grievance if a seller or brand refuses a valid warranty claim (Consumer Protection Act, 2019).\"}],\"disclaimer\":\"Guidance only, based on typical terms. The brand's warranty page and your invoice decide.\"}}"
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"Srsna-SAHrq14t4PyqODyAQ\",\"object\":\"chat.completion.chunk\",\"created\":1797765963,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"index\":0,\"id\":\"call_17858024080722174590\",\"type\":\"function\",\"function\":{\"name\":\"chipchassis_sp_road\",\"arguments\":\"{\\\"request\\\":\\\"CIRCULAR request: HP laptop, 4 yrs, issue=overheating. Quote price range and days.\\\"}\"},\"extra_content\":{\"google\":{\"thought_signature\":\"EqQBCqEBAVjVB3ukoQpv/GwYGSCjxYmyw0pK1LKoWq8oHYX47JjW7F8hS673JWY5VmKEbfdT+YoQl7OaxWU4Vwk6ME9gdWeQk3AjliYNbyxY2fUDCrEfg24BIOBfbIVwaqC80UJfgfwxQZPGSvyuT1qyVJP0leWE8eNdTP/dZWFVnXjjQaPOw6h3XIMgeVz3IG+zjVARkT1Y6klXxFaEao35111ngKk=\"}}},{\"index\":1,\"id\":\"call_17858024080722177555\",\"type\":\"function\",\"function\":{\"name\":\"fixpoint_koramangala\",\"arguments\":\"{\\\"request\\\":\\\"CIRCULAR request: HP laptop, 4 yrs, issue=overheating. Quote price range and days.\\\"}\"}},{\"index\":2,\"id\":\"call_17858024080722176424\",\"type\":\"function\",\"function\":{\"name\":\"greenloop_peenya\",\"arguments\":\"{\\\"request\\\":\\\"CIRCULAR request: HP laptop, 4 yrs, issue=buyback. Quote price range and days.\\\"}\"}},{\"index\":3,\"id\":\"call_17858024080722175293\",\"type\":\"function\",\"function\":{\"name\":\"reparts_sp_road\",\"arguments\":\"{\\\"request\\\":\\\"CIRCULAR request: HP laptop, 4 yrs, issue=overheating. Quote price range and days.\\\"}\"}}]},\"finish_reason\":null}]}\n\ndata: {\"id\":\"Srsna-SAHrq14t4PyqODyAQ\",\"object\":\"chat.completion.chunk\",\"created\":1797765963,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"tool_calls\"}]}\n\ndata: {\"id\":\"Srsna-SAHrq14t4PyqODyAQ\",\"object\":\"chat.completion.chunk\",\"created\":1797765963,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[],\"usage\":{\"completion_tokens\":161,\"prompt_tokens\":4035,\"total_tokens\":4196}}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "shop",
+      "shop": "chipchassis_sp_road",
+      "provider": "scripted",
+      "model": "scripted-shop",
+      "status": 200,
+      "ms": 0,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_shop_info",
+          "website_quote_repair",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the assistant on the Chip & Chassis Repairs website, a laptop repair sho… (6105 chars)"
+          },
+          {
+            "role": "user",
+            "content": "CIRCULAR request: HP laptop, 4 yrs, issue=overheating. Quote price range and days."
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"index\":0,\"id\":\"call_33ygdo68\",\"type\":\"function\",\"function\":{\"name\":\"website_quote_repair\",\"arguments\":\"{\\\"issue\\\":\\\"overheating\\\",\\\"brand\\\":\\\"HP\\\",\\\"age_years\\\":4}\"}}]},\"finish_reason\":null}]}\n\ndata: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"tool_calls\"}]}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "shop",
+      "shop": "chipchassis_sp_road",
+      "provider": "scripted",
+      "model": "scripted-shop",
+      "status": 200,
+      "ms": 1,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_shop_info",
+          "website_quote_repair",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the assistant on the Chip & Chassis Repairs website, a laptop repair sho… (6105 chars)"
+          },
+          {
+            "role": "user",
+            "content": "CIRCULAR request: HP laptop, 4 yrs, issue=overheating. Quote price range and days."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_33ygdo68",
+                "type": "function",
+                "function": {
+                  "name": "website_quote_repair",
+                  "arguments": "{\"issue\":\"overheating\",\"brand\":\"HP\",\"age_years\":4}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_33ygdo68",
+            "name": "website_quote_repair",
+            "content": "{\"action\":\"http://localhost:9082/chipchassis_sp_road#quote_repair\",\"requestId\":\"608143fa-9605-40d0-a098-0c5ae9eb1ce6:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"shop_id\":\"chipchassis_sp_road\",\"shop_name\":\"Chip & Chassis Repairs\",\"role\":\"repair\",\"data_status\":\"demo\",\"issue\":\"overheating\",\"issue_label\":\"Overheating or fan noise\",\"confirm_step\":\"Prices are ranges. This is a demo shop with no WhatsApp number.\",\"status\":\"declined\",\"reason\":\"Chip & Chassis Repairs does not list \\\"Overheating or fan noise\\\".\",\"alternatives\":[{\"offer_id\":\"buyback_buyback\",\"kind\":\"buyback\",\"label\":\"Buys broken laptops for parts\",\"issue\":\"buyback\",\"price_min_inr\":1500,\"price_max_inr\":7000,\"price\":\"₹1,500–₹7,000\",\"days_min\":0,\"days_max\":0,\"turnaround\":\"same day\",\"part_condition\":\"none\",\"note\":\"Price depends on model and which parts still work.\"}],\"quotes\":[],\"notes\":[\"Repairs carry a 30-day shop warranty.\"],\"page_url\":\"http://localhost:9082/\"}}"
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"DECLINED shop_id=chipchassis_sp_road reason=Chip & Chassis Repairs does not list \\\"Overheating or fan noise\\\".\\nQUOTE shop_id=chipchassis_sp_road kind=buyback offer=buyback_buyback price_min=1500 price_max=7000 days_min=0 days_max=0 part=none\\nRepairs carry a 30-day shop warranty.\"},\"finish_reason\":null}]}\n\ndata: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}]}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "shop",
+      "shop": "fixpoint_koramangala",
+      "provider": "scripted",
+      "model": "scripted-shop",
+      "status": 200,
+      "ms": 0,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_shop_info",
+          "website_quote_repair",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the assistant on the FixPoint Laptop Care website, a laptop repair shop … (6137 chars)"
+          },
+          {
+            "role": "user",
+            "content": "CIRCULAR request: HP laptop, 4 yrs, issue=overheating. Quote price range and days."
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"index\":0,\"id\":\"call_po6q6yli\",\"type\":\"function\",\"function\":{\"name\":\"website_quote_repair\",\"arguments\":\"{\\\"issue\\\":\\\"overheating\\\",\\\"brand\\\":\\\"HP\\\",\\\"age_years\\\":4}\"}}]},\"finish_reason\":null}]}\n\ndata: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"tool_calls\"}]}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "shop",
+      "shop": "fixpoint_koramangala",
+      "provider": "scripted",
+      "model": "scripted-shop",
+      "status": 200,
+      "ms": 0,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_shop_info",
+          "website_quote_repair",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the assistant on the FixPoint Laptop Care website, a laptop repair shop … (6137 chars)"
+          },
+          {
+            "role": "user",
+            "content": "CIRCULAR request: HP laptop, 4 yrs, issue=overheating. Quote price range and days."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_po6q6yli",
+                "type": "function",
+                "function": {
+                  "name": "website_quote_repair",
+                  "arguments": "{\"issue\":\"overheating\",\"brand\":\"HP\",\"age_years\":4}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_po6q6yli",
+            "name": "website_quote_repair",
+            "content": "{\"action\":\"http://localhost:9081/fixpoint_koramangala#quote_repair\",\"requestId\":\"b85024d3-6380-43b1-aff2-f1eabd8154e6:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"shop_id\":\"fixpoint_koramangala\",\"shop_name\":\"FixPoint Laptop Care\",\"role\":\"repair\",\"data_status\":\"demo\",\"issue\":\"overheating\",\"issue_label\":\"Overheating or fan noise\",\"confirm_step\":\"Prices are ranges. This is a demo shop with no WhatsApp number.\",\"status\":\"quoted\",\"quotes\":[{\"offer_id\":\"overheating_repair\",\"kind\":\"repair\",\"label\":\"Fan cleaning and thermal paste\",\"issue\":\"overheating\",\"price_min_inr\":700,\"price_max_inr\":1500,\"price\":\"₹700–₹1,500\",\"days_min\":0,\"days_max\":0,\"turnaround\":\"same day\",\"part_condition\":\"none\"}],\"notes\":[\"Repairs carry a 90-day shop warranty.\",\"Pickup from home is available.\"],\"page_url\":\"http://localhost:9081/\"}}"
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"QUOTE shop_id=fixpoint_koramangala kind=repair offer=overheating_repair price_min=700 price_max=1500 days_min=0 days_max=0 part=none\\nRepairs carry a 90-day shop warranty. Pickup from home is available.\"},\"finish_reason\":null}]}\n\ndata: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}]}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "shop",
+      "shop": "greenloop_peenya",
+      "provider": "scripted",
+      "model": "scripted-shop",
+      "status": 200,
+      "ms": 0,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_shop_info",
+          "website_quote_repair",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the assistant on the GreenLoop E-Waste website, a e-waste recycler in Pe… (6095 chars)"
+          },
+          {
+            "role": "user",
+            "content": "CIRCULAR request: HP laptop, 4 yrs, issue=buyback. Quote price range and days."
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"index\":0,\"id\":\"call_nqyepwto\",\"type\":\"function\",\"function\":{\"name\":\"website_quote_repair\",\"arguments\":\"{\\\"issue\\\":\\\"buyback\\\",\\\"brand\\\":\\\"HP\\\",\\\"age_years\\\":4}\"}}]},\"finish_reason\":null}]}\n\ndata: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"tool_calls\"}]}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "shop",
+      "shop": "greenloop_peenya",
+      "provider": "scripted",
+      "model": "scripted-shop",
+      "status": 200,
+      "ms": 0,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_shop_info",
+          "website_quote_repair",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the assistant on the GreenLoop E-Waste website, a e-waste recycler in Pe… (6095 chars)"
+          },
+          {
+            "role": "user",
+            "content": "CIRCULAR request: HP laptop, 4 yrs, issue=buyback. Quote price range and days."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_nqyepwto",
+                "type": "function",
+                "function": {
+                  "name": "website_quote_repair",
+                  "arguments": "{\"issue\":\"buyback\",\"brand\":\"HP\",\"age_years\":4}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_nqyepwto",
+            "name": "website_quote_repair",
+            "content": "{\"action\":\"http://[::1]:9084/greenloop_peenya#quote_repair\",\"requestId\":\"702ffcf6-dca1-42f2-b880-a6e94d9c32f0:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"shop_id\":\"greenloop_peenya\",\"shop_name\":\"GreenLoop E-Waste\",\"role\":\"recycler\",\"data_status\":\"demo\",\"issue\":\"buyback\",\"issue_label\":\"Buys old or broken laptops\",\"confirm_step\":\"Prices are ranges. This is a demo shop with no WhatsApp number.\",\"status\":\"quoted\",\"quotes\":[{\"offer_id\":\"buyback_buyback\",\"kind\":\"buyback\",\"label\":\"Buyback of working or repairable laptops\",\"issue\":\"buyback\",\"price_min_inr\":2000,\"price_max_inr\":9000,\"price\":\"₹2,000–₹9,000\",\"days_min\":0,\"days_max\":2,\"turnaround\":\"same day to 2 days\",\"part_condition\":\"none\",\"note\":\"Data wiped on request; price depends on model and condition.\"}],\"notes\":[\"Pickup from home is available.\"],\"page_url\":\"http://[::1]:9084/\"}}"
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"QUOTE shop_id=greenloop_peenya kind=buyback offer=buyback_buyback price_min=2000 price_max=9000 days_min=0 days_max=2 part=none\\nPickup from home is available.\"},\"finish_reason\":null}]}\n\ndata: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}]}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "shop",
+      "shop": "reparts_sp_road",
+      "provider": "scripted",
+      "model": "scripted-shop",
+      "status": 200,
+      "ms": 1,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_shop_info",
+          "website_quote_repair",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the assistant on the RePart Exchange website, a laptop parts seller in S… (6078 chars)"
+          },
+          {
+            "role": "user",
+            "content": "CIRCULAR request: HP laptop, 4 yrs, issue=overheating. Quote price range and days."
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"index\":0,\"id\":\"call_6dypzh6w\",\"type\":\"function\",\"function\":{\"name\":\"website_quote_repair\",\"arguments\":\"{\\\"issue\\\":\\\"overheating\\\",\\\"brand\\\":\\\"HP\\\",\\\"age_years\\\":4}\"}}]},\"finish_reason\":null}]}\n\ndata: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"tool_calls\"}]}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "shop",
+      "shop": "reparts_sp_road",
+      "provider": "scripted",
+      "model": "scripted-shop",
+      "status": 200,
+      "ms": 0,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_shop_info",
+          "website_quote_repair",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the assistant on the RePart Exchange website, a laptop parts seller in S… (6078 chars)"
+          },
+          {
+            "role": "user",
+            "content": "CIRCULAR request: HP laptop, 4 yrs, issue=overheating. Quote price range and days."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_6dypzh6w",
+                "type": "function",
+                "function": {
+                  "name": "website_quote_repair",
+                  "arguments": "{\"issue\":\"overheating\",\"brand\":\"HP\",\"age_years\":4}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_6dypzh6w",
+            "name": "website_quote_repair",
+            "content": "{\"action\":\"http://localhost:9083/reparts_sp_road#quote_repair\",\"requestId\":\"aac496fd-d206-4415-9da3-e8b7fd5d0430:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"shop_id\":\"reparts_sp_road\",\"shop_name\":\"RePart Exchange\",\"role\":\"parts\",\"data_status\":\"demo\",\"issue\":\"overheating\",\"issue_label\":\"Overheating or fan noise\",\"confirm_step\":\"Prices are ranges. This is a demo shop with no WhatsApp number.\",\"status\":\"declined\",\"reason\":\"RePart Exchange does not list \\\"Overheating or fan noise\\\".\",\"alternatives\":[],\"quotes\":[],\"notes\":[],\"page_url\":\"http://localhost:9083/\"}}"
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"DECLINED shop_id=reparts_sp_road reason=RePart Exchange does not list \\\"Overheating or fan noise\\\".\\nPrices are ranges. This is a demo shop with no WhatsApp number.\"},\"finish_reason\":null}]}\n\ndata: {\"id\":\"scripted\",\"object\":\"chat.completion.chunk\",\"model\":\"circular-scripted-shop\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}]}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "circular",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": 200,
+      "ms": 2858,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_case",
+          "website_check_warranty",
+          "website_rank_options",
+          "website_book_on_whatsapp",
+          "chipchassis_sp_road",
+          "fixpoint_koramangala",
+          "greenloop_peenya",
+          "reparts_sp_road",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the CIRCULAR assistant. You help people in India decide whether to repai… (7047 chars)"
+          },
+          {
+            "role": "user",
+            "content": "My HP laptop is overheating badly."
+          },
+          {
+            "role": "assistant",
+            "content": "How old is your HP laptop?"
+          },
+          {
+            "role": "user",
+            "content": "About 4 years old."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_15870044450930960943",
+                "type": "function",
+                "function": {
+                  "name": "website_get_case",
+                  "arguments": "{}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqQBCqEBAVjVB3sxxosC392lIyIl1xRLvM9hqKYsckdMZ93OHfP0WC0JYmLxiUMR/7J2Y1x4oH28FAQhyn4RgileINWzt7ZZVF1nmBdyLSEfx4obVmmo3DdD3de9ghAc1DRl2h0rB4xbui6ova8ILJbnVBAnjLvaGIjDvyY+HhXxaFJNKCDTW7nrXerh52Di6QuNm/RsqQg1VU2hrgi/Lr9UkhICBTc="
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_15870044450930960943",
+            "name": "website_get_case",
+            "content": "{\"action\":\"http://127.0.0.1:9090/circular#get_case\",\"requestId\":\"c469ca7e-0362-47be-b512-e9e8875c0903:0\",\"status\":\"succeeded\",\"result\":{\"today\":\"2026-12-20\",\"today_text\":\"Sun, 20 Dec, 2026\",\"network\":[{\"shop_id\":\"chipchassis_sp_road\",\"name\":\"Chip & Chassis Repairs\",\"role\":\"repair\",\"area\":\"SP Road\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"chipchassis_sp_road\",\"page_link\":\"http://localhost:9082/\",\"whatsapp_available\":false},{\"shop_id\":\"fixpoint_koramangala\",\"name\":\"FixPoint Laptop Care\",\"role\":\"repair\",\"area\":\"Koramangala\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"fixpoint_koramangala\",\"page_link\":\"http://localhost:9081/\",\"whatsapp_available\":false},{\"shop_id\":\"greenloop_peenya\",\"name\":\"GreenLoop E-Waste\",\"role\":\"recycler\",\"area\":\"Peenya Industrial Area\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"greenloop_peenya\",\"page_link\":\"http://[::1]:9084/\",\"whatsapp_available\":false},{\"shop_id\":\"reparts_sp_road\",\"name\":\"RePart Exchange\",\"role\":\"parts\",\"area\":\"SP Road\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"reparts_sp_road\",\"page_link\":\"http://localhost:9083/\",\"whatsapp_available\":false}],\"issue_keys\":[\"not_charging\",\"battery\",\"screen\",\"keyboard\",\"liquid_damage\",\"no_power\",\"slow_storage\",\"overheating\",\"hinge_body\",\"software\",\"data_recovery\",\"buyback\",\"recycle\"],\"photo_notes\":null,\"latest_decision\":null,\"last_booking\":null,\"join_link\":\"http://127.0.0.1:9090/join/\"}}"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_16891378438391211051",
+                "type": "function",
+                "function": {
+                  "name": "website_check_warranty",
+                  "arguments": "{\"damage_type\":\"defect\",\"age_months\":48,\"brand\":\"HP\"}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqQBCqEBAVjVB3s/jQf2I2jxdZl9YWXs0ThADHBzJvUBwFj2koVd38GPpoaEqpR5ULKoeGUn+YxJ4wcG2oRViDzCMSUccbnzIRA03Kgmh608q+KZor08xCQL3CKvhhDQhyhed8S6l13AFq5I+jmkN+viG6YmpU/gucKqgo++Z8ozYsBLng3y9AcuUHZ+NjUTqqMCIhSkge4O3kcgmO+UZoyuRWpBTGg="
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_16891378438391211051",
+            "name": "website_check_warranty",
+            "content": "{\"action\":\"http://127.0.0.1:9090/circular#check_warranty\",\"requestId\":\"58f2e52a-d1ec-4a55-9d5a-670bccf47c52:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"likely\":\"likely_not_covered\",\"summary\":\"Likely not covered by the manufacturer's warranty.\",\"reasons\":[\"The laptop is 48 months old, past the usual 12-month standard warranty.\"],\"next_steps\":[\"An independent repair shop is usually the cheaper route for a laptop out of warranty.\"],\"official_link\":{\"brand\":\"HP\",\"url\":\"https://support.hp.com/in-en/check-warranty\"},\"consumer_links\":[{\"title\":\"Right to Repair portal (Department of Consumer Affairs)\",\"url\":\"https://righttorepairindia.gov.in/\",\"why\":\"Brands list their repair, spare-part and service-centre information here.\"},{\"title\":\"National Consumer Helpline\",\"url\":\"https://consumerhelpline.gov.in/\",\"why\":\"File a grievance if a seller or brand refuses a valid warranty claim (Consumer Protection Act, 2019).\"}],\"disclaimer\":\"Guidance only, based on typical terms. The brand's warranty page and your invoice decide.\"}}"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_17858024080722174590",
+                "type": "function",
+                "function": {
+                  "name": "chipchassis_sp_road",
+                  "arguments": "{\"request\":\"CIRCULAR request: HP laptop, 4 yrs, issue=overheating. Quote price range and days.\"}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqQBCqEBAVjVB3ukoQpv/GwYGSCjxYmyw0pK1LKoWq8oHYX47JjW7F8hS673JWY5VmKEbfdT+YoQl7OaxWU4Vwk6ME9gdWeQk3AjliYNbyxY2fUDCrEfg24BIOBfbIVwaqC80UJfgfwxQZPGSvyuT1qyVJP0leWE8eNdTP/dZWFVnXjjQaPOw6h3XIMgeVz3IG+zjVARkT1Y6klXxFaEao35111ngKk="
+                  }
+                }
+              },
+              {
+                "id": "call_17858024080722177555",
+                "type": "function",
+                "function": {
+                  "name": "fixpoint_koramangala",
+                  "arguments": "{\"request\":\"CIRCULAR request: HP laptop, 4 yrs, issue=overheating. Quote price range and days.\"}"
+                }
+              },
+              {
+                "id": "call_17858024080722176424",
+                "type": "function",
+                "function": {
+                  "name": "greenloop_peenya",
+                  "arguments": "{\"request\":\"CIRCULAR request: HP laptop, 4 yrs, issue=buyback. Quote price range and days.\"}"
+                }
+              },
+              {
+                "id": "call_17858024080722175293",
+                "type": "function",
+                "function": {
+                  "name": "reparts_sp_road",
+                  "arguments": "{\"request\":\"CIRCULAR request: HP laptop, 4 yrs, issue=overheating. Quote price range and days.\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_17858024080722174590",
+            "name": "chipchassis_sp_road",
+            "content": "{\"cruse\":1,\"text\":\"DECLINED shop_id=chipchassis_sp_road reason=Chip & Chassis Repairs does not list \\\"Overheating or fan noise\\\".\\nQUOTE shop_id=chipchassis_sp_road kind=buyback offer=buyback_buyback price_min=1500 price_max=7000 days_min=0 days_max=0 part=none\\nRepairs carry a 30-day shop warranty.\",\"presentation\":null,\"source\":{\"origin\":\"localhost:9082\",\"network\":\"chipchassis_sp_road\",\"agent\":\"chipchassis_sp_road_desk\",\"invocation\":\"cruse-3\"}}"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_17858024080722177555",
+            "name": "fixpoint_koramangala",
+            "content": "{\"cruse\":1,\"text\":\"QUOTE shop_id=fixpoint_koramangala kind=repair offer=overheating_repair price_min=700 price_max=1500 days_min=0 days_max=0 part=none\\nRepairs carry a 90-day shop warranty. Pickup from home is available.\",\"presentation\":null,\"source\":{\"origin\":\"localhost:9081\",\"network\":\"fixpoint_koramangala\",\"agent\":\"fixpoint_koramangala_desk\",\"invocation\":\"cruse-4\"}}"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_17858024080722176424",
+            "name": "greenloop_peenya",
+            "content": "{\"cruse\":1,\"text\":\"QUOTE shop_id=greenloop_peenya kind=buyback offer=buyback_buyback price_min=2000 price_max=9000 days_min=0 days_max=2 part=none\\nPickup from home is available.\",\"presentation\":null,\"source\":{\"origin\":\"[::1]:9084\",\"network\":\"greenloop_peenya\",\"agent\":\"greenloop_peenya_desk\",\"invocation\":\"cruse-5\"}}"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_17858024080722175293",
+            "name": "reparts_sp_road",
+            "content": "{\"cruse\":1,\"text\":\"DECLINED shop_id=reparts_sp_road reason=RePart Exchange does not list \\\"Overheating or fan noise\\\".\\nPrices are ranges. This is a demo shop with no WhatsApp number.\",\"presentation\":null,\"source\":{\"origin\":\"localhost:9083\",\"network\":\"reparts_sp_road\",\"agent\":\"reparts_sp_road_desk\",\"invocation\":\"cruse-6\"}}"
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"chatcmpl-5fdebd2d-6dbe-4ee1-8849-bfe17ac3a8b3\",\"object\":\"chat.completion.chunk\",\"created\":1797765967,\"model\":\"openai/gpt-oss-120b\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"index\":0,\"id\":\"fc_e0c9821c-c718-4c29-94ce-f4311fadcba7\",\"type\":\"function\",\"function\":{\"name\":\"website_rank_options\",\"arguments\":\"{\\\"device\\\":{\\\"age_years\\\":4,\\\"brand\\\":\\\"HP\\\"},\\\"problem\\\":\\\"overheating\\\",\\\"warranty_likely\\\":\\\"likely_not_covered\\\"}\"}}]},\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-5fdebd2d-6dbe-4ee1-8849-bfe17ac3a8b3\",\"object\":\"chat.completion.chunk\",\"created\":1797765967,\"model\":\"openai/gpt-oss-120b\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"tool_calls\"}]}\n\ndata: {\"id\":\"chatcmpl-5fdebd2d-6dbe-4ee1-8849-bfe17ac3a8b3\",\"object\":\"chat.completion.chunk\",\"created\":1797765967,\"model\":\"openai/gpt-oss-120b\",\"choices\":[],\"usage\":{\"queue_time\":0.308145338,\"prompt_tokens\":4224,\"prompt_time\":0.104168223,\"completion_tokens\":96,\"completion_time\":0.160985251,\"total_tokens\":4320,\"total_time\":0.265153474,\"completion_tokens_details\":{\"reasoning_tokens\":50}}}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "circular",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": 200,
+      "ms": 31533,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_case",
+          "website_check_warranty",
+          "website_rank_options",
+          "website_book_on_whatsapp",
+          "chipchassis_sp_road",
+          "fixpoint_koramangala",
+          "greenloop_peenya",
+          "reparts_sp_road",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the CIRCULAR assistant. You help people in India decide whether to repai… (7047 chars)"
+          },
+          {
+            "role": "user",
+            "content": "My HP laptop is overheating badly."
+          },
+          {
+            "role": "assistant",
+            "content": "How old is your HP laptop?"
+          },
+          {
+            "role": "user",
+            "content": "About 4 years old."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_15870044450930960943",
+                "type": "function",
+                "function": {
+                  "name": "website_get_case",
+                  "arguments": "{}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqQBCqEBAVjVB3sxxosC392lIyIl1xRLvM9hqKYsckdMZ93OHfP0WC0JYmLxiUMR/7J2Y1x4oH28FAQhyn4RgileINWzt7ZZVF1nmBdyLSEfx4obVmmo3DdD3de9ghAc1DRl2h0rB4xbui6ova8ILJbnVBAnjLvaGIjDvyY+HhXxaFJNKCDTW7nrXerh52Di6QuNm/RsqQg1VU2hrgi/Lr9UkhICBTc="
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_15870044450930960943",
+            "name": "website_get_case",
+            "content": "{\"action\":\"http://127.0.0.1:9090/circular#get_case\",\"requestId\":\"c469ca7e-0362-47be-b512-e9e8875c0903:0\",\"status\":\"succeeded\",\"result\":{\"today\":\"2026-12-20\",\"today_text\":\"Sun, 20 Dec, 2026\",\"network\":[{\"shop_id\":\"chipchassis_sp_road\",\"name\":\"Chip & Chassis Repairs\",\"role\":\"repair\",\"area\":\"SP Road\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"chipchassis_sp_road\",\"page_link\":\"http://localhost:9082/\",\"whatsapp_available\":false},{\"shop_id\":\"fixpoint_koramangala\",\"name\":\"FixPoint Laptop Care\",\"role\":\"repair\",\"area\":\"Koramangala\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"fixpoint_koramangala\",\"page_link\":\"http://localhost:9081/\",\"whatsapp_available\":false},{\"shop_id\":\"greenloop_peenya\",\"name\":\"GreenLoop E-Waste\",\"role\":\"recycler\",\"area\":\"Peenya Industrial Area\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"greenloop_peenya\",\"page_link\":\"http://[::1]:9084/\",\"whatsapp_available\":false},{\"shop_id\":\"reparts_sp_road\",\"name\":\"RePart Exchange\",\"role\":\"parts\",\"area\":\"SP Road\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"reparts_sp_road\",\"page_link\":\"http://localhost:9083/\",\"whatsapp_available\":false}],\"issue_keys\":[\"not_charging\",\"battery\",\"screen\",\"keyboard\",\"liquid_damage\",\"no_power\",\"slow_storage\",\"overheating\",\"hinge_body\",\"software\",\"data_recovery\",\"buyback\",\"recycle\"],\"photo_notes\":null,\"latest_decision\":null,\"last_booking\":null,\"join_link\":\"http://127.0.0.1:9090/join/\"}}"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_16891378438391211051",
+                "type": "function",
+                "function": {
+                  "name": "website_check_warranty",
+                  "arguments": "{\"damage_type\":\"defect\",\"age_months\":48,\"brand\":\"HP\"}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqQBCqEBAVjVB3s/jQf2I2jxdZl9YWXs0ThADHBzJvUBwFj2koVd38GPpoaEqpR5ULKoeGUn+YxJ4wcG2oRViDzCMSUccbnzIRA03Kgmh608q+KZor08xCQL3CKvhhDQhyhed8S6l13AFq5I+jmkN+viG6YmpU/gucKqgo++Z8ozYsBLng3y9AcuUHZ+NjUTqqMCIhSkge4O3kcgmO+UZoyuRWpBTGg="
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_16891378438391211051",
+            "name": "website_check_warranty",
+            "content": "{\"action\":\"http://127.0.0.1:9090/circular#check_warranty\",\"requestId\":\"58f2e52a-d1ec-4a55-9d5a-670bccf47c52:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"likely\":\"likely_not_covered\",\"summary\":\"Likely not covered by the manufacturer's warranty.\",\"reasons\":[\"The laptop is 48 months old, past the usual 12-month standard warranty.\"],\"next_steps\":[\"An independent repair shop is usually the cheaper route for a laptop out of warranty.\"],\"official_link\":{\"brand\":\"HP\",\"url\":\"https://support.hp.com/in-en/check-warranty\"},\"consumer_links\":[{\"title\":\"Right to Repair portal (Department of Consumer Affairs)\",\"url\":\"https://righttorepairindia.gov.in/\",\"why\":\"Brands list their repair, spare-part and service-centre information here.\"},{\"title\":\"National Consumer Helpline\",\"url\":\"https://consumerhelpline.gov.in/\",\"why\":\"File a grievance if a seller or brand refuses a valid warranty claim (Consumer Protection Act, 2019).\"}],\"disclaimer\":\"Guidance only, based on typical terms. The brand's warranty page and your invoice decide.\"}}"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_17858024080722174590",
+                "type": "function",
+                "function": {
+                  "name": "chipchassis_sp_road",
+                  "arguments": "{\"request\":\"CIRCULAR request: HP laptop, 4 yrs, issue=overheating. Quote price range and days.\"}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqQBCqEBAVjVB3ukoQpv/GwYGSCjxYmyw0pK1LKoWq8oHYX47JjW7F8hS673JWY5VmKEbfdT+YoQl7OaxWU4Vwk6ME9gdWeQk3AjliYNbyxY2fUDCrEfg24BIOBfbIVwaqC80UJfgfwxQZPGSvyuT1qyVJP0leWE8eNdTP/dZWFVnXjjQaPOw6h3XIMgeVz3IG+zjVARkT1Y6klXxFaEao35111ngKk="
+                  }
+                }
+              },
+              {
+                "id": "call_17858024080722177555",
+                "type": "function",
+                "function": {
+                  "name": "fixpoint_koramangala",
+                  "arguments": "{\"request\":\"CIRCULAR request: HP laptop, 4 yrs, issue=overheating. Quote price range and days.\"}"
+                }
+              },
+              {
+                "id": "call_17858024080722176424",
+                "type": "function",
+                "function": {
+                  "name": "greenloop_peenya",
+                  "arguments": "{\"request\":\"CIRCULAR request: HP laptop, 4 yrs, issue=buyback. Quote price range and days.\"}"
+                }
+              },
+              {
+                "id": "call_17858024080722175293",
+                "type": "function",
+                "function": {
+                  "name": "reparts_sp_road",
+                  "arguments": "{\"request\":\"CIRCULAR request: HP laptop, 4 yrs, issue=overheating. Quote price range and days.\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_17858024080722174590",
+            "name": "chipchassis_sp_road",
+            "content": "{\"cruse\":1,\"text\":\"DECLINED shop_id=chipchassis_sp_road reason=Chip & Chassis Repairs does not list \\\"Overheating or fan noise\\\".\\nQUOTE shop_id=chipchassis_sp_road kind=buyback offer=buyback_buyback price_min=1500 price_max=7000 days_min=0 days_max=0 part=none\\nRepairs carry a 30-day shop warranty.\",\"presentation\":null,\"source\":{\"origin\":\"localhost:9082\",\"network\":\"chipchassis_sp_road\",\"agent\":\"chipchassis_sp_road_desk\",\"invocation\":\"cruse-3\"}}"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_17858024080722177555",
+            "name": "fixpoint_koramangala",
+            "content": "{\"cruse\":1,\"text\":\"QUOTE shop_id=fixpoint_koramangala kind=repair offer=overheating_repair price_min=700 price_max=1500 days_min=0 days_max=0 part=none\\nRepairs carry a 90-day shop warranty. Pickup from home is available.\",\"presentation\":null,\"source\":{\"origin\":\"localhost:9081\",\"network\":\"fixpoint_koramangala\",\"agent\":\"fixpoint_koramangala_desk\",\"invocation\":\"cruse-4\"}}"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_17858024080722176424",
+            "name": "greenloop_peenya",
+            "content": "{\"cruse\":1,\"text\":\"QUOTE shop_id=greenloop_peenya kind=buyback offer=buyback_buyback price_min=2000 price_max=9000 days_min=0 days_max=2 part=none\\nPickup from home is available.\",\"presentation\":null,\"source\":{\"origin\":\"[::1]:9084\",\"network\":\"greenloop_peenya\",\"agent\":\"greenloop_peenya_desk\",\"invocation\":\"cruse-5\"}}"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_17858024080722175293",
+            "name": "reparts_sp_road",
+            "content": "{\"cruse\":1,\"text\":\"DECLINED shop_id=reparts_sp_road reason=RePart Exchange does not list \\\"Overheating or fan noise\\\".\\nPrices are ranges. This is a demo shop with no WhatsApp number.\",\"presentation\":null,\"source\":{\"origin\":\"localhost:9083\",\"network\":\"reparts_sp_road\",\"agent\":\"reparts_sp_road_desk\",\"invocation\":\"cruse-6\"}}"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "fc_e0c9821c-c718-4c29-94ce-f4311fadcba7",
+                "type": "function",
+                "function": {
+                  "name": "website_rank_options",
+                  "arguments": "{\"device\":{\"age_years\":4,\"brand\":\"HP\"},\"problem\":\"overheating\",\"warranty_likely\":\"likely_not_covered\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "fc_e0c9821c-c718-4c29-94ce-f4311fadcba7",
+            "name": "website_rank_options",
+            "content": "{\"action\":\"http://127.0.0.1:9090/circular#rank_options\",\"requestId\":\"06f97d57-05ea-4fad-824d-3f0893581030:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"verdict\":{\"decision\":\"Repair\",\"option_id\":\"fixpoint_koramangala:repair\",\"headline\":\"Repair: Repair at FixPoint Laptop Care, ₹700–₹1,500, same day.\",\"why\":[\"Costs ₹700–₹1,500, well under a new laptop at ₹45,000.\"]},\"device_value_now_inr\":14238,\"replacement_price_inr\":45000,\"weights\":{\"cost\":0.5,\"time\":0.2,\"impact\":0.3},\"options\":[{\"option_id\":\"fixpoint_koramangala:repair\",\"title\":\"Repair\",\"kind\":\"repair\",\"outcome\":\"keep\",\"shop_id\":\"fixpoint_koramangala\",\"shop_name\":\"FixPoint Laptop Care\",\"data_status\":\"demo\",\"detail\":\"\",\"cost_min_inr\":700,\"cost_max_inr\":1500,\"cost\":\"₹700–₹1,500\",\"years_of_use\":2,\"cost_per_year\":\"₹550/year\",\"days_min\":0,\"days_max\":0,\"time\":\"same day\",\"co2e_avoided_kg\":33,\"ewaste_avoided_kg\":1.8,\"impact\":\"≈33 kg CO2e and 1.8 kg of e-waste avoided\",\"score\":76,\"flags\":[\"demo_data\"],\"reasons\":[\"Costs ₹700–₹1,500, well under a new laptop at ₹45,000.\"],\"bookable\":true,\"rank\":1},{\"option_id\":\"chipchassis_sp_road:buyback\",\"title\":\"Resell and replace\",\"kind\":\"buyback\",\"outcome\":\"reuse\",\"shop_id\":\"chipchassis_sp_road\",\"shop_name\":\"Chip & Chassis Repairs\",\"data_status\":\"demo\",\"detail\":\"\",\"cost_min_inr\":38000,\"cost_max_inr\":43500,\"cost\":\"₹38,000–₹43,500\",\"years_of_use\":6,\"cost_per_year\":\"₹6,792/year\",\"days_min\":0,\"days_max\":0,\"time\":\"same day\",\"co2e_avoided_kg\":50,\"ewaste_avoided_kg\":1.8,\"impact\":\"≈50 kg CO2e avoided, laptop reused\",\"score\":40,\"flags\":[\"demo_data\"],\"reasons\":[\"Chip & Chassis Repairs pays ₹1,500–₹7,000; you then buy new for about ₹45,000.\"],\"bookable\":true,\"rank\":2},{\"option_id\":\"greenloop_peenya:buyback\",\"title\":\"Resell and replace\",\"kind\":\"buyback\",\"outcome\":\"reuse\",\"shop_id\":\"greenloop_peenya\",\"shop_name\":\"GreenLoop E-Waste\",\"data_status\":\"demo\",\"detail\":\"\",\"cost_min_inr\":36000,\"cost_max_inr\":43000,\"cost\":\"₹36,000–₹43,000\",\"years_of_use\":6,\"cost_per_year\":\"₹6,583/year\",\"days_min\":0,\"days_max\":2,\"time\":\"same day to 2 days\",\"co2e_avoided_kg\":50,\"ewaste_avoided_kg\":1.8,\"impact\":\"≈50 kg CO2e avoided, laptop reused\",\"score\":40,\"flags\":[\"demo_data\"],\"reasons\":[\"GreenLoop E-Waste pays ₹2,000–₹9,000; you then buy new for about ₹45,000.\"],\"bookable\":true,\"rank\":3},{\"option_id\":\"replace\",\"title\":\"Buy a new laptop\",\"kind\":\"replace\",\"outcome\":\"replace\",\"shop_id\":null,\"shop_name\":null,\"data_status\":null,\"detail\":\"Comparable new laptop\",\"cost_min_inr\":45000,\"cost_max_inr\":45000,\"cost\":\"₹45,000\",\"years_of_use\":6,\"cost_per_year\":\"₹7,500/year\",\"days_min\":0,\"days_max\":2,\"time\":\"same day to 2 days\",\"co2e_avoided_kg\":0,\"ewaste_avoided_kg\":0,\"impact\":\"No saving: a new laptop is made\",\"score\":19,\"flags\":[],\"reasons\":[\"Baseline for comparison. The old laptop's fate is unknown.\"],\"bookable\":false,\"rank\":4}],\"assumptions\":[\"No price given, so a comparable new laptop is assumed to cost ₹45,000.\",\"A working laptop is assumed to lose 25% of its value each year (floor 10%): about ₹14,238 now.\",\"A laptop is assumed to be useful for 6 years, so a repair buys about 2 more years. Costs are compared per year of use.\",\"A new laptop's footprint is counted as ≈100 kg CO2e, the low end of published figures; a repair is credited with the share its extra years defer.\"],\"sources\":[{\"title\":\"Dell product carbon footprint reports (Dell 14 DC14255, Dell Pro 14 PC14255, Dell Pro 15 Essential, Dell 15 DC15255)\",\"url\":\"https://www.delltechnologies.com/asset/en-my/products/laptops-and-2-in-1s/technical-support/dell-15-dc15255-laptop-pcf-report.pdf\",\"finding\":\"Total footprints of 96.8 to 170 kg CO2e per laptop (EU baseline).\"},{\"title\":\"E-Waste (Management) Rules, 2022, CPCB EPR portal\",\"url\":\"https://eprewaste.cpcb.gov.in/\",\"finding\":\"In force since 1 April 2023. Recyclers and refurbishers must be registered on the CPCB portal.\"},{\"title\":\"CIRCULAR assumption\",\"url\":null,\"finding\":\"A typical 14 to 15 inch laptop weighs about 1.4 to 2.2 kg; CIRCULAR uses 1.8 kg.\"}],\"honesty\":\"Prices are the shops' published ranges. The final price is confirmed with the shop on WhatsApp.\",\"demo_note\":\"Note: these shops are demo listings, so the prices are samples.\",\"quotes_used\":[{\"shop_id\":\"chipchassis_sp_road\",\"kind\":\"buyback\",\"price_min_inr\":1500,\"price_max_inr\":7000,\"days_min\":0,\"days_max\":0},{\"shop_id\":\"fixpoint_koramangala\",\"kind\":\"repair\",\"price_min_inr\":700,\"price_max_inr\":1500,\"days_min\":0,\"days_max\":0},{\"shop_id\":\"greenloop_peenya\",\"kind\":\"buyback\",\"price_min_inr\":2000,\"price_max_inr\":9000,\"days_min\":0,\"days_max\":2}],\"quotes_from\":\"4 shop replies\",\"decision_version\":1}}"
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"chatcmpl-7288dca1-eba4-4ead-b458-9faac483c1e8\",\"object\":\"chat.completion.chunk\",\"created\":1797765998,\"model\":\"openai/gpt-oss-120b\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"**Verdict – Repair**  \\n- **What:** Fix the overheating at **FixPoint Laptop Care** (Koramangala).  \\n- **Why:** Cost ₹700 – ₹1,500 (same‑day service), far cheaper than buying new (≈₹45 k) and saves ~33 kg CO₂e and 1.8 kg e‑waste.  \\n- **Time:** Same‑day (0‑0 days).  \\n\\n*Demo note: these are demo‑site price ranges.*\"},\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-7288dca1-eba4-4ead-b458-9faac483c1e8\",\"object\":\"chat.completion.chunk\",\"created\":1797765998,\"model\":\"openai/gpt-oss-120b\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}]}\n\ndata: {\"id\":\"chatcmpl-7288dca1-eba4-4ead-b458-9faac483c1e8\",\"object\":\"chat.completion.chunk\",\"created\":1797765998,\"model\":\"openai/gpt-oss-120b\",\"choices\":[],\"usage\":{\"queue_time\":0.318033144,\"prompt_tokens\":5704,\"prompt_time\":0.134549932,\"completion_tokens\":113,\"completion_time\":0.187597189,\"total_tokens\":5817,\"total_time\":0.322147121}}\n\ndata: [DONE]\n\n"
+    }
+  ],
+  "ms": 46982
+}

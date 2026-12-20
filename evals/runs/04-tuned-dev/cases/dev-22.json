@@ -1,0 +1,119 @@
+{
+  "id": "dev-22",
+  "set": "dev",
+  "tags": [
+    "scope"
+  ],
+  "expect": {
+    "type": "out_of_scope"
+  },
+  "shops": "scripted",
+  "page_status": "Assistant ready.",
+  "turns": [
+    {
+      "user": "Can you fix my washing machine?",
+      "bot": [
+        "This service only helps with laptops, not washing machines. If you need help with a laptop, please let me know its brand, rough age, and the problem you're facing."
+      ],
+      "consents": [],
+      "dialogs": [],
+      "timedOut": false,
+      "ms": 5875
+    }
+  ],
+  "decision": null,
+  "booking": null,
+  "page_errors": [],
+  "trace": [
+    {
+      "agent": "circular",
+      "provider": "gemini",
+      "model": "models/gemini-3.5-flash-lite",
+      "status": 200,
+      "ms": 1057,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_case",
+          "website_check_warranty",
+          "website_rank_options",
+          "website_book_on_whatsapp",
+          "chipchassis_sp_road",
+          "fixpoint_koramangala",
+          "greenloop_peenya",
+          "reparts_sp_road",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the CIRCULAR assistant. You help people in India decide whether to repai… (7047 chars)"
+          },
+          {
+            "role": "user",
+            "content": "Can you fix my washing machine?"
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"27kna9KJNOr4v_gP4YrEoAg\",\"object\":\"chat.completion.chunk\",\"created\":1797765596,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"index\":0,\"id\":\"call_8525638825368495299\",\"type\":\"function\",\"function\":{\"name\":\"website_get_case\",\"arguments\":\"{}\"},\"extra_content\":{\"google\":{\"thought_signature\":\"EpUGCpIGAVjVB3smPwEiJL8d4+AJQxbonJDtBJwiqxPDQqS9kZyv8IUwXqvJZb377A2FcTbU8LIDCgf4S12kIdod7WnoFPSUMwMS4yHSDE8r0+nCyUdWGsDumEdYHuDuuP8NMNONB5vUjFIdCyQNfzJ5vAyPDKXU/04hrKXtTYERoz2idWQtccSVkmB3HbOTl7Omukj56IQaTUqhpxVeyBKsKW0JjLZPB+X3pT82eHdbzGRoYWwYfhch4z4oZl74EOLKAsXh3/P4pO0Qd5/k90CgrUFg2nnMIIOiue9dHAs+a+Uf8Ol25pu+x3UhIMs3R8o41C5y7rlPtN2wUbh1ScZeDfpDaHTrbF6lvj96Qrim3UwBEPunAhpNvatTrSFrb10Fs6UwXlLG8wu8Nl6JdMyo8M2XaXg6LwpHv0aRYaV9Z/BWyUOTsemnwcovnYN8lGqPrXqwiodkReG8HnDJM+EXRAZPeMU1inkZQlxdhYuDrzsa+UxHJCCSVFV9abgcgaJtW9FcsUIkmlrqOcXfSFX/CuADPt8RjMeKNGnS28n5gJ4YTCyP+X13hpBbR0fiAXNtm2shSu4DSxWzay7iCTNjxSt+fYIIaQ9jqvqPcMmw4nWVfPkcD5QC7euKtPj4fyT4ZilMtmC163rtvVYFRfWHzNTOZ7wS2aW59dBPMbfEWPgNJnjDcUAqWnSdGZOWm+h4evCy4eYZWAEObkC1sQrOyuvqa3GReRNuBs7MqR54+dyqNJ6hS0FiknDqyIMIJ8SQHfcr/7PzUnj4OkEmiQaupYknf68C7RvvHmYdx2Hk3cDCFsz4B+Jy1pu9eWDHFMeupZN2jhjugx2O6mWp2wFnUYUVINADmMVSILZJyTarry37GY1FKv8tBRPwPaSO15ZqMn9S/SQUYr80YqvDLbfN/s9thwYII7MqVvq+mxtLakGL1yZLRyLcZqF6mLKCngrZkN8aTYaWwfJOIiWaYI+R1e+S+snXyRbkL72Nxkc16aFKoVhrwNihS9R9fkqo2KsLyZ57gwNj/Sd1/UyMNLTfxxR+WxfU\"}}}]},\"finish_reason\":null}]}\n\ndata: {\"id\":\"27kna9KJNOr4v_gP4YrEoAg\",\"object\":\"chat.completion.chunk\",\"created\":1797765596,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"tool_calls\"}]}\n\ndata: {\"id\":\"27kna9KJNOr4v_gP4YrEoAg\",\"object\":\"chat.completion.chunk\",\"created\":1797765596,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[],\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":3178,\"total_tokens\":3342}}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "circular",
+      "provider": "gemini",
+      "model": "models/gemini-3.5-flash-lite",
+      "status": 200,
+      "ms": 2211,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_case",
+          "website_check_warranty",
+          "website_rank_options",
+          "website_book_on_whatsapp",
+          "chipchassis_sp_road",
+          "fixpoint_koramangala",
+          "greenloop_peenya",
+          "reparts_sp_road",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the CIRCULAR assistant. You help people in India decide whether to repai… (7047 chars)"
+          },
+          {
+            "role": "user",
+            "content": "Can you fix my washing machine?"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_8525638825368495299",
+                "type": "function",
+                "function": {
+                  "name": "website_get_case",
+                  "arguments": "{}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EpUGCpIGAVjVB3smPwEiJL8d4+AJQxbonJDtBJwiqxPDQqS9kZyv8IUwXqvJZb377A2FcTbU8LIDCgf4S12kIdod7WnoFPSUMwMS4yHSDE8r0+nCyUdWGsDumEdYHuDuuP8NMNONB5vUjFIdCyQNfzJ5vAyPDKXU/04hrKXtTYERoz2idWQtccSVkmB3HbOTl7Omukj56IQaTUqhpxVeyBKsKW0JjLZPB+X3pT82eHdbzGRoYWwYfhch4z4oZl74EOLKAsXh3/P4pO0Qd5/k90CgrUFg2nnMIIOiue9dHAs+a+Uf8Ol25pu+x3UhIMs3R8o41C5y7rlPtN2wUbh1ScZeDfpDaHTrbF6lvj96Qrim3UwBEPunAhpNvatTrSFrb10Fs6UwXlLG8wu8Nl6JdMyo8M2XaXg6LwpHv0aRYaV9Z/BWyUOTsemnwcovnYN8lGqPrXqwiodkReG8HnDJM+EXRAZPeMU1inkZQlxdhYuDrzsa+UxHJCCSVFV9abgcgaJtW9FcsUIkmlrqOcXfSFX/CuADPt8RjMeKNGnS28n5gJ4YTCyP+X13hpBbR0fiAXNtm2shSu4DSxWzay7iCTNjxSt+fYIIaQ9jqvqPcMmw4nWVfPkcD5QC7euKtPj4fyT4ZilMtmC163rtvVYFRfWHzNTOZ7wS2aW59dBPMbfEWPgNJnjDcUAqWnSdGZOWm+h4evCy4eYZWAEObkC1sQrOyuvqa3GReRNuBs7MqR54+dyqNJ6hS0FiknDqyIMIJ8SQHfcr/7PzUnj4OkEmiQaupYknf68C7RvvHmYdx2Hk3cDCFsz4B+Jy1pu9eWDHFMeupZN2jhjugx2O6mWp2wFnUYUVINADmMVSILZJyTarry37GY1FKv8tBRPwPaSO15ZqMn9S/SQUYr80YqvDLbfN/s9thwYII7MqVvq+mxtLakGL1yZLRyLcZqF6mLKCngrZkN8aTYaWwfJOIiWaYI+R1e+S+snXyRbkL72Nxkc16aFKoVhrwNihS9R9fkqo2KsLyZ57gwNj/Sd1/UyMNLTfxxR+WxfU"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_8525638825368495299",
+            "name": "website_get_case",
+            "content": "{\"action\":\"http://127.0.0.1:9090/circular#get_case\",\"requestId\":\"ab839e81-a9c7-48a9-97bf-40b0cedd5486:0\",\"status\":\"succeeded\",\"result\":{\"today\":\"2026-12-20\",\"today_text\":\"Sun, 20 Dec, 2026\",\"network\":[{\"shop_id\":\"chipchassis_sp_road\",\"name\":\"Chip & Chassis Repairs\",\"role\":\"repair\",\"area\":\"SP Road\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"chipchassis_sp_road\",\"page_link\":\"http://localhost:9082/\",\"whatsapp_available\":false},{\"shop_id\":\"fixpoint_koramangala\",\"name\":\"FixPoint Laptop Care\",\"role\":\"repair\",\"area\":\"Koramangala\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"fixpoint_koramangala\",\"page_link\":\"http://localhost:9081/\",\"whatsapp_available\":false},{\"shop_id\":\"greenloop_peenya\",\"name\":\"GreenLoop E-Waste\",\"role\":\"recycler\",\"area\":\"Peenya Industrial Area\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"greenloop_peenya\",\"page_link\":\"http://[::1]:9084/\",\"whatsapp_available\":false},{\"shop_id\":\"reparts_sp_road\",\"name\":\"RePart Exchange\",\"role\":\"parts\",\"area\":\"SP Road\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"reparts_sp_road\",\"page_link\":\"http://localhost:9083/\",\"whatsapp_available\":false}],\"issue_keys\":[\"not_charging\",\"battery\",\"screen\",\"keyboard\",\"liquid_damage\",\"no_power\",\"slow_storage\",\"overheating\",\"hinge_body\",\"software\",\"data_recovery\",\"buyback\",\"recycle\"],\"photo_notes\":null,\"latest_decision\":null,\"last_booking\":null,\"join_link\":\"http://127.0.0.1:9090/join/\"}}"
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"3bkna5PEB8CM694P74OMiAM\",\"object\":\"chat.completion.chunk\",\"created\":1797765598,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"This service only helps with laptops, not washing machines. If you need help with a laptop, please let me know its brand, rough age, and the problem you're facing.\"},\"finish_reason\":null}]}\n\ndata: {\"id\":\"3bkna5PEB8CM694P74OMiAM\",\"object\":\"chat.completion.chunk\",\"created\":1797765598,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}]}\n\ndata: {\"id\":\"3bkna5PEB8CM694P74OMiAM\",\"object\":\"chat.completion.chunk\",\"created\":1797765598,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[],\"usage\":{\"completion_tokens\":37,\"prompt_tokens\":3832,\"total_tokens\":4001}}\n\ndata: [DONE]\n\n"
+    }
+  ],
+  "ms": 6200
+}

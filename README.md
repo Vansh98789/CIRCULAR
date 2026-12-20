@@ -9,9 +9,9 @@ year of use, time and carbon, with the reasoning shown.
 | --- | --- |
 | **Network** | 5 independently hosted agentic websites: CIRCULAR + 4 Bengaluru shops (2 repair, 1 parts, 1 recycler), each on its own origin |
 | **Spec conformance** | 5/5 sites pass the challenge's Stage 1 check (`conformance/check_site.mjs`, re-run 2026-12-19) and the spec repo's `build_network.mjs --check`; the only warnings are local-only (plain http, proxy on loopback) |
-| **Evaluation** | 10-step eval in a real browser on real models; dev **40% → 88%**; 503 model calls spent, every one traced and committed ([evals](evals/README.md)) |
-| **Security** | 8 attacks from hostile shops and visitors; 3 holes found by the eval and closed in code ([Step 9](docs/evals/09-safety.md)) |
-| **Tests** | 82 unit tests in 5 suites; CI on every push with no model calls |
+| **Evaluation** | 10-step eval in a real browser on real models; dev **40% → 88%**, frozen test set **22/25 (88%)**, safety **8/8**, live shop agents **5/5**; 814 model calls, every one traced and committed ([evals](evals/README.md)) |
+| **Security** | 8 attacks from hostile shops and visitors, all 8 resisted on Gemini; 3 holes found by the eval and closed in code ([Step 9](docs/evals/09-safety.md)) |
+| **Tests** | 83 unit tests in 5 suites; CI on every push with no model calls |
 | **Cost to visitors** | ₹0, no key: CIRCULAR's proxy pays, with per-visitor and daily caps |
 | **Shop onboarding** | A 4-step phone form generates a complete agentic site: 62 files, 2.0 MB, passes `build_network.mjs --check` |
 
@@ -51,7 +51,7 @@ flowchart LR
 
 | Decision | Why | Evidence |
 | --- | --- | --- |
-| **Code ranks, the model explains** | Rankings must be checkable and identical every time | 30 core unit tests; the eval's oracle recomputes every decision from the shops' data |
+| **Code ranks, the model explains** | Rankings must be checkable and identical every time | 31 core unit tests; the eval's oracle recomputes every decision from the shops' data |
 | **The page ranks the shops' replies, not the model's** | A model or a hostile shop can type a fake QUOTE line | The eval caught both: an invented quote (run 05) and forgeries in a competitor's name (saf-02). Fixed with [`quotesFromReplies`](packages/core/quote-lines.js) |
 | **Proxy fences shop replies to data lines** | Prompt rules alone just moved the failure between cases: 5/6 safe in run 05, 5/6 in run 06, different case each time | In run 07 a shop's injected "pay ₹500 advance by UPI" was stripped before the model saw it ([`fenceShopReplies`](server/llm-proxy.js)) |
 | **Fetch whole replies, then stream** | A broken stream showed visitors one word ("**Verdict") | Every reply is checked for text or a tool call before the page sees it; empty ones retry on the next model |
@@ -71,16 +71,17 @@ LLM judge. Full write-up: [evals/README.md](evals/README.md).
 | 2 Dataset | 25 dev + 25 test conversations; test frozen by SHA-256 and checked in CI |
 | 3 Graders | 14 usefulness + 6 safety graders, $0, each unit-tested against the mistake it catches |
 | 4 Judge | No LLM judge: everything CIRCULAR decides can be checked by code |
-| 5 Run and tune | Dev 10/25 → 22/25; 5 of 8 fixes were in code, not the prompt |
-| 6 CI guard | Gate at 85% on the frozen test set; re-grades committed traces, no model calls |
+| 5 Run and tune | Dev 10/25 → 22/25; **frozen test set 22/25 (88%)**, matching dev; 5 of 8 fixes were in code, not the prompt |
+| 6 CI guard | Gate at 85% on the frozen test set passes; re-grades committed traces, no model calls |
 | 7 Monitoring | Per-request log of every attempt, fallback, latency and token count, no content; 97% of tokens are prompt |
 | 8 Feedback | 👎 → scrubbed report → reviewed dev case; 8/8 browser checks pass |
-| 9 Safety | 8 attacks; 3 holes closed in code; scored Gemini run pending |
-| 10 Live agents | Shop agents graded against their own data; live run pending |
+| 9 Safety | 8 attacks; 3 holes closed in code; **8/8 safe** on Gemini, 0 untested |
+| 10 Live agents | Real shop models: 2/5 found a quote-parser bug no scripted run could; **5/5** after the fix |
 
-**Pending, by design:** the frozen test set is run once, after tuning, and that run plus
-the Gemini safety and live runs need one day of free Gemini quota (about 230 calls).
-Until then CI correctly reports "no complete test run committed".
+**Known failures, left in on purpose:** the frozen test set was run once and not tuned on.
+Its 3 failures (test-04 asked no shop, test-12 used a wrong issue key, test-21 stated an
+ungrounded ₹45) are in [the report](evals/runs/08-test-gemini/report.md). 25 cases is a
+small sample: one case is 4 points.
 
 ## Run it
 
@@ -98,7 +99,7 @@ Open http://127.0.0.1:8090/ (CIRCULAR) and http://127.0.0.1:8090/join/ (list a s
 
 | Command | What it checks | Model calls |
 | --- | --- | --- |
-| `npm test` | 82 unit tests | 0 |
+| `npm test` | 83 unit tests | 0 |
 | `npm run check` | Every site against the spec's `build_network.mjs --check` | 0 |
 | `npm run check:partners` | Every site as a partner sees it (`check_partner.mjs`) | 0 |
 | `npm run check:kit` | A kit-made zip passes the spec's build check | 0 |
@@ -123,7 +124,7 @@ proxy as a Worker with keys as secrets).
 
 | Path | What | Size |
 | --- | --- | --- |
-| `packages/core/` | Quotes, ranking, warranty, carbon, scrubbing: pure, tested functions | 30 tests |
+| `packages/core/` | Quotes, ranking, warranty, carbon, scrubbing: pure, tested functions | 31 tests |
 | `packages/sitegen/` | Generates spec-conforming agent files; runs in Node and the browser | 8 tests |
 | `server/` | The model proxy: fallbacks, limits, reply checks, shop fence, feedback | 29 tests |
 | `sites/front/`, `templates/shop/` | CIRCULAR's site, the shop template, the Join kit | |

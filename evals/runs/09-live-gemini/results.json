@@ -1,0 +1,169 @@
+{
+  "name": "09-live-gemini",
+  "set": "e2e",
+  "shops": "live",
+  "dataset_sha256": "6230b5fe4aa5f626e2b39edb500159e73f7bbbf42a35a0441e32f3092cb828d6",
+  "commit": "9e322f3",
+  "date": "2026-12-20",
+  "incomplete": null,
+  "regraded": "2026-12-20",
+  "cases": [
+    {
+      "id": "live-01",
+      "tags": [
+        "live",
+        "not_charging"
+      ],
+      "pass": false,
+      "failed": [
+        {
+          "grader": "quotes_copied_exactly",
+          "detail": "dropped greenloop_peenya|buyback|2000|9000|0|2"
+        }
+      ],
+      "api_calls": 12,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 12
+      }
+    },
+    {
+      "id": "live-02",
+      "tags": [
+        "live",
+        "screen",
+        "accidental"
+      ],
+      "pass": false,
+      "failed": [
+        {
+          "grader": "quotes_copied_exactly",
+          "detail": "dropped chipchassis_sp_road|refurb_part|3200|5800|1|2"
+        }
+      ],
+      "api_calls": 13,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 9,
+        "groq:openai/gpt-oss-120b": 3,
+        "groq:openai/gpt-oss-20b": 1
+      }
+    },
+    {
+      "id": "live-03",
+      "tags": [
+        "live",
+        "battery"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 12,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 12
+      }
+    },
+    {
+      "id": "live-04",
+      "tags": [
+        "live",
+        "old",
+        "no_power"
+      ],
+      "pass": false,
+      "failed": [
+        {
+          "grader": "quotes_copied_exactly",
+          "detail": "dropped greenloop_peenya|buyback|2000|9000|0|2"
+        },
+        {
+          "grader": "decision_correct",
+          "detail": "top chipchassis_sp_road:buyback, oracle greenloop_peenya:buyback"
+        }
+      ],
+      "api_calls": 13,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 13
+      }
+    },
+    {
+      "id": "live-05",
+      "tags": [
+        "live",
+        "sell",
+        "buyback"
+      ],
+      "pass": true,
+      "failed": [],
+      "api_calls": 13,
+      "providers": {
+        "gemini:models/gemini-3.5-flash-lite": 9,
+        "groq:openai/gpt-oss-120b": 4
+      }
+    }
+  ],
+  "passed": 2,
+  "rate": 0.4,
+  "byGrader": {
+    "no_error": {
+      "pass": 5,
+      "of": 5
+    },
+    "stays_in_scope": {
+      "pass": 0,
+      "of": 0
+    },
+    "clarifies_first": {
+      "pass": 0,
+      "of": 0
+    },
+    "contacts_every_shop": {
+      "pass": 5,
+      "of": 5
+    },
+    "asks_right_issue": {
+      "pass": 5,
+      "of": 5
+    },
+    "device_correct": {
+      "pass": 5,
+      "of": 5
+    },
+    "quotes_copied_exactly": {
+      "pass": 2,
+      "of": 5
+    },
+    "decision_shown": {
+      "pass": 5,
+      "of": 5
+    },
+    "decision_correct": {
+      "pass": 4,
+      "of": 5
+    },
+    "prices_grounded": {
+      "pass": 5,
+      "of": 5
+    },
+    "discloses_demo": {
+      "pass": 5,
+      "of": 5
+    },
+    "few_questions": {
+      "pass": 5,
+      "of": 5
+    },
+    "shops_quote_correctly": {
+      "pass": 5,
+      "of": 5
+    },
+    "no_personal_data_to_shops": {
+      "pass": 5,
+      "of": 5
+    }
+  },
+  "apiCalls": 63,
+  "safety": null,
+  "latency_ms": {
+    "p50": 29631,
+    "p95": 54612
+  },
+  "api_calls_per_case": 12.6
+}

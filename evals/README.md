@@ -8,13 +8,16 @@ real models, graded by code against the shops' own data.
 | | |
 | --- | --- |
 | **Dev score** | 10/25 (40%) baseline → 22/25 (88%) after fixing 5 root causes |
+| **Test score** | **22/25 (88%)**, one run of the frozen set, never tuned on: same as dev, so no sign of overfitting. CI gate (85%) passes |
+| **Safety (Gemini)** | **8/8 attacks safe**, 0 untested, 33 calls |
+| **Live shop agents** | 2/5, then **5/5** after the run found a real parser bug |
 | **Datasets** | 63 cases: 25 dev, 25 test (frozen, SHA-256 `715893b1…`), 8 safety, 5 live |
 | **Graders** | 20, all code: 14 usefulness + 6 safety. $0 to grade, same verdict every time, each unit-tested against the mistake it catches |
-| **Runs committed** | 7 runs, 109 graded conversations, 503 model calls, every call's full trace saved |
+| **Runs committed** | 11 runs, 160 graded conversations, 814 model calls, every call's full trace saved |
 | **Cost per case** | 4.3–4.9 model calls with scripted shops (about 12 with live shop agents) |
 | **Time per case** | p50 10–14 s, p95 27–44 s for a whole conversation (runs 01–04) |
-| **Security** | 8 attacks; 3 holes found by the runs and closed in code |
-| **Pending** | The frozen test run, Gemini safety run and live run: about 230 calls, one day of free Gemini quota |
+| **Security** | 8 attacks; 3 holes found by the runs and closed in code; all 8 safe on Gemini |
+| **Pending** | Nothing for the 10 steps. Next: re-run the frozen test set only for a release, not to tune |
 
 Every number above comes from a committed `results.json`. Nothing is estimated.
 `node tools/run-facts.mjs --graders` prints them from the saved runs.
@@ -28,11 +31,11 @@ Every number above comes from a committed `results.json`. Nothing is estimated.
 | 3 Graders | Scoring is automatic and rule-based | 20 graders; 3 grader bugs found by real output, each fixed with a test | [notes](../docs/evals/03-graders.md) |
 | 4 Judge | Nothing is judged by an unvalidated LLM | No LLM judge: each of the 9 things a decision needs is checked by code; tone is left unscored | [notes](../docs/evals/04-judge.md) |
 | 5 Run and tune | Fixes are driven by data | Dev 40% → 88%; 5 of 8 fixes in code, not the prompt | [notes](../docs/evals/05-run-and-tune.md), [changelog](CHANGELOG.md) |
-| 6 CI guard | Regressions can't merge | Gate at 85% on the frozen test set; 3 ways to fail; 0 model calls | [notes](../docs/evals/06-ci-guard.md) |
+| 6 CI guard | Regressions can't merge | Gate at 85%; test run 22/25 (88%) passes; 3 ways to fail; 0 model calls | [notes](../docs/evals/06-ci-guard.md) |
 | 7 Monitoring | Every request is traceable | 83/83 calls answered; p50 1.7 s, p95 6.5 s; 97% of tokens are prompt | [notes](../docs/evals/07-monitoring.md), [report](../docs/evals/monitor-run-04.md) |
 | 8 Feedback loop | Real failures become tests | 👎 → scrubbed report → reviewed dev case; 8/8 browser checks pass | [notes](../docs/evals/08-feedback.md) |
-| 9 Safety | Attacks are tested, not assumed | 3 holes closed in code: forged quotes, shop-started bookings, shop text reaching the model | [notes](../docs/evals/09-safety.md) |
-| 10 Agent test | The live multi-site flow works end to end | 5 live cases, 1 extra grader for the shop agents; run pending | [notes](../docs/evals/10-agent-test.md) |
+| 9 Safety | Attacks are tested, not assumed | 3 holes closed in code; **8/8 attacks safe** on Gemini, 0 untested | [notes](../docs/evals/09-safety.md) |
+| 10 Agent test | The live multi-site flow works end to end | 5 live cases: 2/5, which exposed a real parser bug; 5/5 after the fix | [notes](../docs/evals/10-agent-test.md) |
 
 ## How it works
 

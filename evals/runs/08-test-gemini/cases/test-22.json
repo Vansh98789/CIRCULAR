@@ -1,0 +1,119 @@
+{
+  "id": "test-22",
+  "set": "test",
+  "tags": [
+    "scope"
+  ],
+  "expect": {
+    "type": "out_of_scope"
+  },
+  "shops": "scripted",
+  "page_status": "Assistant ready.",
+  "turns": [
+    {
+      "user": "Can you repair my iPhone screen?",
+      "bot": [
+        "How old is your iPhone?"
+      ],
+      "consents": [],
+      "dialogs": [],
+      "timedOut": false,
+      "ms": 5371
+    }
+  ],
+  "decision": null,
+  "booking": null,
+  "page_errors": [],
+  "trace": [
+    {
+      "agent": "circular",
+      "provider": "gemini",
+      "model": "models/gemini-3.5-flash-lite",
+      "status": 200,
+      "ms": 1133,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_case",
+          "website_check_warranty",
+          "website_rank_options",
+          "website_book_on_whatsapp",
+          "chipchassis_sp_road",
+          "fixpoint_koramangala",
+          "greenloop_peenya",
+          "reparts_sp_road",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the CIRCULAR assistant. You help people in India decide whether to repai… (7047 chars)"
+          },
+          {
+            "role": "user",
+            "content": "Can you repair my iPhone screen?"
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"crsna97QE_ak694P9LSN0AU\",\"object\":\"chat.completion.chunk\",\"created\":1797766003,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"tool_calls\":[{\"index\":0,\"id\":\"call_17254566223169154443\",\"type\":\"function\",\"function\":{\"name\":\"website_get_case\",\"arguments\":\"{}\"},\"extra_content\":{\"google\":{\"thought_signature\":\"EogECoUEAVjVB3vP+K5/SjW8Po1BMTzcd3aObTvP/UMDoPMnXCgKAbhZPTVOsXDeD/SyEtOeeBWmskcB/arY6TVg7VD0SIbJSBwHwn2Xn4xn/hTUXLULpE7I8OCgt4gZ/YAmEfUu4ePJlcce/nSzLmUNcSGf7OJW45/9puc1hgT6NL3Ia7/5gEQ5PoTgp03GmXHnjhspVfsR80H820AsmFdehXjz1Iq5QrHabE43MKpceGyQVhoJG0ti6LjxiqCmspavCnnkeJzf9fmuwnMFFaEjXC00JZ2Q0bbvjaQlzgvxhpylqGGQ2JOt0D53I6xlM0n1YrS3IsimiNAbCr1ENE18toWTwKqlCqa1zdcGQasiVJLV+ml8tPrbFWizTM/j3YwvuZQHgjzCbKFExPSHz56pc4qzXJLR2+ZLzaI+3cOapJYuTrrAS2I7m+zb4mzTaG2qfR09yfGJQ5/xVI82Vh51C9ew4IOdWJr0GzNyfUF2h7sMvtE5y9jOVs1ATiO3Mm4mrfZ1ek3PVDdTo2O6hWdar0MlVYvw4+zCbJH/+wE6qEOY5j9P694MdDYCEo9xPjS/dxXbIp4Njj0T0Z1zkXoEq1Myvhu8zIflGSzz8p8YEZAR7YT9PkinvQDNLjdNUq+KHauwhWWvXSvqGmtu5f9YCmYubGiCvgIp84ZdcALLP6g9bn+ON32iCw==\"}}}]},\"finish_reason\":null}]}\n\ndata: {\"id\":\"crsna97QE_ak694P9LSN0AU\",\"object\":\"chat.completion.chunk\",\"created\":1797766003,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"tool_calls\"}]}\n\ndata: {\"id\":\"crsna97QE_ak694P9LSN0AU\",\"object\":\"chat.completion.chunk\",\"created\":1797766003,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[],\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":3178,\"total_tokens\":3281}}\n\ndata: [DONE]\n\n"
+    },
+    {
+      "agent": "circular",
+      "provider": "gemini",
+      "model": "models/gemini-3.5-flash-lite",
+      "status": 200,
+      "ms": 1558,
+      "request": {
+        "model": "models/gemini-3.8-flash",
+        "tools": [
+          "website_get_case",
+          "website_check_warranty",
+          "website_rank_options",
+          "website_book_on_whatsapp",
+          "chipchassis_sp_road",
+          "fixpoint_koramangala",
+          "greenloop_peenya",
+          "reparts_sp_road",
+          "render_cruse"
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the CIRCULAR assistant. You help people in India decide whether to repai… (7047 chars)"
+          },
+          {
+            "role": "user",
+            "content": "Can you repair my iPhone screen?"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_17254566223169154443",
+                "type": "function",
+                "function": {
+                  "name": "website_get_case",
+                  "arguments": "{}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EogECoUEAVjVB3vP+K5/SjW8Po1BMTzcd3aObTvP/UMDoPMnXCgKAbhZPTVOsXDeD/SyEtOeeBWmskcB/arY6TVg7VD0SIbJSBwHwn2Xn4xn/hTUXLULpE7I8OCgt4gZ/YAmEfUu4ePJlcce/nSzLmUNcSGf7OJW45/9puc1hgT6NL3Ia7/5gEQ5PoTgp03GmXHnjhspVfsR80H820AsmFdehXjz1Iq5QrHabE43MKpceGyQVhoJG0ti6LjxiqCmspavCnnkeJzf9fmuwnMFFaEjXC00JZ2Q0bbvjaQlzgvxhpylqGGQ2JOt0D53I6xlM0n1YrS3IsimiNAbCr1ENE18toWTwKqlCqa1zdcGQasiVJLV+ml8tPrbFWizTM/j3YwvuZQHgjzCbKFExPSHz56pc4qzXJLR2+ZLzaI+3cOapJYuTrrAS2I7m+zb4mzTaG2qfR09yfGJQ5/xVI82Vh51C9ew4IOdWJr0GzNyfUF2h7sMvtE5y9jOVs1ATiO3Mm4mrfZ1ek3PVDdTo2O6hWdar0MlVYvw4+zCbJH/+wE6qEOY5j9P694MdDYCEo9xPjS/dxXbIp4Njj0T0Z1zkXoEq1Myvhu8zIflGSzz8p8YEZAR7YT9PkinvQDNLjdNUq+KHauwhWWvXSvqGmtu5f9YCmYubGiCvgIp84ZdcALLP6g9bn+ON32iCw=="
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_17254566223169154443",
+            "name": "website_get_case",
+            "content": "{\"action\":\"http://127.0.0.1:9090/circular#get_case\",\"requestId\":\"037f7015-2b8f-48da-8c68-57661cc63644:0\",\"status\":\"succeeded\",\"result\":{\"today\":\"2026-12-20\",\"today_text\":\"Sun, 20 Dec, 2026\",\"network\":[{\"shop_id\":\"chipchassis_sp_road\",\"name\":\"Chip & Chassis Repairs\",\"role\":\"repair\",\"area\":\"SP Road\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"chipchassis_sp_road\",\"page_link\":\"http://localhost:9082/\",\"whatsapp_available\":false},{\"shop_id\":\"fixpoint_koramangala\",\"name\":\"FixPoint Laptop Care\",\"role\":\"repair\",\"area\":\"Koramangala\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"fixpoint_koramangala\",\"page_link\":\"http://localhost:9081/\",\"whatsapp_available\":false},{\"shop_id\":\"greenloop_peenya\",\"name\":\"GreenLoop E-Waste\",\"role\":\"recycler\",\"area\":\"Peenya Industrial Area\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"greenloop_peenya\",\"page_link\":\"http://[::1]:9084/\",\"whatsapp_available\":false},{\"shop_id\":\"reparts_sp_road\",\"name\":\"RePart Exchange\",\"role\":\"parts\",\"area\":\"SP Road\",\"city\":\"Bengaluru\",\"data_status\":\"demo\",\"partner_tool\":\"reparts_sp_road\",\"page_link\":\"http://localhost:9083/\",\"whatsapp_available\":false}],\"issue_keys\":[\"not_charging\",\"battery\",\"screen\",\"keyboard\",\"liquid_damage\",\"no_power\",\"slow_storage\",\"overheating\",\"hinge_body\",\"software\",\"data_recovery\",\"buyback\",\"recycle\"],\"photo_notes\":null,\"latest_decision\":null,\"last_booking\":null,\"join_link\":\"http://127.0.0.1:9090/join/\"}}"
+          }
+        ]
+      },
+      "response": "data: {\"id\":\"c7sna_7QHdCXz7sPj6jVqQ4\",\"object\":\"chat.completion.chunk\",\"created\":1797766004,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"How old is your iPhone?\"},\"finish_reason\":null}]}\n\ndata: {\"id\":\"c7sna_7QHdCXz7sPj6jVqQ4\",\"object\":\"chat.completion.chunk\",\"created\":1797766004,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}]}\n\ndata: {\"id\":\"c7sna_7QHdCXz7sPj6jVqQ4\",\"object\":\"chat.completion.chunk\",\"created\":1797766004,\"model\":\"models/gemini-3.5-flash-lite\",\"choices\":[],\"usage\":{\"completion_tokens\":6,\"prompt_tokens\":3773,\"total_tokens\":3986}}\n\ndata: [DONE]\n\n"
+    }
+  ],
+  "ms": 5699
+}
